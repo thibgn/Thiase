@@ -1,0 +1,42 @@
+# See https://help.github.com/articles/ignoring-files for more about ignoring files.
+
+# Ignore bundler config.
+/.bundle
+
+# Ignore all environment files except examples.
+.env*
+!.env.example
+
+# Ignore local database files.
+/db/*.sqlite3
+/db/*.sqlite3-*
+
+# Ignore logs and temp files.
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+!/tmp/pids
+!/tmp/pids/.keep
+!/tmp/storage
+!/tmp/storage/.keep
+
+# Ignore uploaded/generated files.
+/storage/*
+!/storage/.keep
+
+# Ignore master key for decrypting credentials.
+/config/master.key
+
+# Ignore node packages and Vite build output.
+/node_modules
+/public/vite*
+*.local
+
+# Ignore generated assets.
+/public/assets
+
+# Ignore editor/system files.
+.DS_Store
+.idea/
+.vscode/
