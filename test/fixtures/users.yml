@@ -1,0 +1,14 @@
+admin:
+  instagram_handle: thiase.admin
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  role: admin
+
+member:
+  instagram_handle: marin.member
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  role: profile
+
+junior:
+  instagram_handle: junior.member
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  role: profile

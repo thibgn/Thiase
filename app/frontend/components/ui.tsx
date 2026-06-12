@@ -1,0 +1,205 @@
+import type { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, SelectHTMLAttributes } from 'react'
+import { Link, usePage } from '@inertiajs/react'
+import type { FlashData } from '@/types'
+
+export function Wordmark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
+  const sizes = { sm: 'text-h2', md: 'text-h1', lg: 'text-wordmark' }
+  return (
+    <span className={`font-display italic text-ink ${sizes[size]}`}>Thiase</span>
+  )
+}
+
+export function SectionLabel({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return (
+    <p className={`text-label uppercase tracking-[0.18em] text-muted ${className}`}>{children}</p>
+  )
+}
+
+export function Divider({ className = '' }: { className?: string }) {
+  return <hr className={`border-0 border-t border-line ${className}`} />
+}
+
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: 'primary' | 'quiet' | 'danger'
+  full?: boolean
+  processing?: boolean
+}
+
+export function Button({ variant = 'primary', full, processing, className = '', children, disabled, ...rest }: ButtonProps) {
+  const base =
+    'inline-flex items-center justify-center rounded-sm px-6 py-3 text-body-sm uppercase tracking-[0.14em] transition-colors duration-200 disabled:opacity-40 disabled:cursor-default min-h-[44px]'
+  const variants = {
+    primary: 'bg-ink text-paper hover:bg-ink/85',
+    quiet: 'bg-paper text-ink border border-line-strong hover:border-ink',
+    danger: 'bg-paper text-danger border border-line hover:border-danger',
+  }
+  return (
+    <button
+      className={`${base} ${variants[variant]} ${full ? 'w-full' : ''} ${className}`}
+      disabled={disabled || processing}
+      {...rest}
+    >
+      {processing ? '…' : children}
+    </button>
+  )
+}
+
+export function ButtonLink({
+  href,
+  variant = 'primary',
+  full,
+  children,
+}: {
+  href: string
+  variant?: 'primary' | 'quiet'
+  full?: boolean
+  children: ReactNode
+}) {
+  const base =
+    'inline-flex items-center justify-center rounded-sm px-6 py-3 text-body-sm uppercase tracking-[0.14em] transition-colors duration-200 min-h-[44px]'
+  const variants = {
+    primary: 'bg-ink text-paper hover:bg-ink/85',
+    quiet: 'bg-paper text-ink border border-line-strong hover:border-ink',
+  }
+  return (
+    <Link href={href} className={`${base} ${variants[variant]} ${full ? 'w-full' : ''}`}>
+      {children}
+    </Link>
+  )
+}
+
+function FieldShell({ label, error, hint, children }: { label: string; error?: string[] | string; hint?: string; children: ReactNode }) {
+  const message = Array.isArray(error) ? error[0] : error
+  return (
+    <label className="block">
+      <span className="text-label uppercase tracking-[0.18em] text-muted">{label}</span>
+      <div className="mt-1">{children}</div>
+      {hint && !message && <p className="mt-1 text-micro text-whisper">{hint}</p>}
+      {message && <p className="mt-1 text-body-sm text-danger">{message}</p>}
+    </label>
+  )
+}
+
+const inputClasses =
+  'block w-full border-0 border-b border-line bg-transparent px-0 py-2 font-serif text-body text-ink placeholder:text-whisper focus:border-ink focus:ring-0'
+
+type InputFieldProps = InputHTMLAttributes<HTMLInputElement> & {
+  label: string
+  error?: string[] | string
+  hint?: string
+}
+
+export function InputField({ label, error, hint, className = '', ...rest }: InputFieldProps) {
+  return (
+    <FieldShell label={label} error={error} hint={hint}>
+      <input className={`${inputClasses} ${className}`} {...rest} />
+    </FieldShell>
+  )
+}
+
+type TextAreaFieldProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  label: string
+  error?: string[] | string
+  hint?: string
+}
+
+export function TextAreaField({ label, error, hint, className = '', ...rest }: TextAreaFieldProps) {
+  return (
+    <FieldShell label={label} error={error} hint={hint}>
+      <textarea rows={3} className={`${inputClasses} resize-y ${className}`} {...rest} />
+    </FieldShell>
+  )
+}
+
+type SelectFieldProps = SelectHTMLAttributes<HTMLSelectElement> & {
+  label: string
+  error?: string[] | string
+}
+
+export function SelectField({ label, error, className = '', children, ...rest }: SelectFieldProps) {
+  return (
+    <FieldShell label={label} error={error}>
+      <select className={`${inputClasses} pr-8 ${className}`} {...rest}>
+        {children}
+      </select>
+    </FieldShell>
+  )
+}
+
+export function ChoiceRow({
+  label,
+  hint,
+  selected,
+  onToggle,
+}: {
+  label: string
+  hint?: string
+  selected: boolean
+  onToggle: () => void
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onToggle}
+      aria-pressed={selected}
+      className="flex w-full items-center justify-between gap-4 border-b border-line py-3 text-left transition-colors"
+    >
+      <span>
+        <span className={`block text-body ${selected ? 'text-ink' : 'text-muted'}`}>{label}</span>
+        {hint && <span className="block text-micro text-whisper">{hint}</span>}
+      </span>
+      <span
+        aria-hidden
+        className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-none border text-[9px] ${
+          selected ? 'border-ink text-ink' : 'border-line-strong text-transparent'
+        }`}
+      >
+        ✕
+      </span>
+    </button>
+  )
+}
+
+const STATUS_TONES: Record<string, string> = {
+  invited: 'text-gold border-gold-soft',
+  active: 'text-success border-line-strong',
+  pending: 'text-muted border-line',
+  archived: 'text-whisper border-line',
+  approved: 'text-success border-line-strong',
+  rejected: 'text-danger border-line',
+  claimed: 'text-ink border-line-strong',
+  expired: 'text-whisper border-line',
+  revoked: 'text-whisper border-line',
+}
+
+export function StatusChip({ status, label }: { status: string; label: string }) {
+  const tone = STATUS_TONES[status] ?? 'text-muted border-line'
+  return (
+    <span className={`inline-block rounded-lg border px-2.5 py-1 text-micro uppercase tracking-[0.1em] ${tone}`}>
+      {label}
+    </span>
+  )
+}
+
+export function FlashBanner() {
+  const { flash } = usePage().props as { flash?: FlashData }
+  if (!flash?.notice && !flash?.alert) return null
+  return (
+    <div className="mb-6 space-y-2">
+      {flash.notice && (
+        <p className="border-b border-line pb-3 text-center text-body-sm italic text-success">{flash.notice}</p>
+      )}
+      {flash.alert && (
+        <p className="border-b border-line pb-3 text-center text-body-sm italic text-danger">{flash.alert}</p>
+      )}
+    </div>
+  )
+}
+
+export function EmptyState({ children }: { children: ReactNode }) {
+  return (
+    <div className="border-y border-line py-10 text-center">
+      <p className="text-body-sm italic text-whisper">{children}</p>
+    </div>
+  )
+}

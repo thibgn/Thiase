@@ -1,0 +1,20 @@
+member:
+  user: member
+  rank: olympe
+  instagram_handle: marin.member
+  full_name: Marin
+  status: active
+  experience_preferences: []
+
+junior:
+  user: junior
+  rank: menades
+  instagram_handle: junior.member
+  status: active
+  experience_preferences: []
+
+invited:
+  rank: menades
+  instagram_handle: invited.person
+  status: invited
+  experience_preferences: []

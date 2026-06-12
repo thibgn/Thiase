@@ -1,0 +1,11 @@
+menades:
+  name: Ménades
+  description: The first circle.
+  position: 1
+  weekly_invitation_quota: 0
+
+olympe:
+  name: Olympe
+  description: The inner table.
+  position: 4
+  weekly_invitation_quota: 3

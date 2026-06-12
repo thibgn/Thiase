@@ -1,0 +1,111 @@
+{
+    "theme": {
+        "extend": {
+            "colors": {
+                "primary": "#0c0b09",
+                "secondary": "#9e9890",
+                "tertiary": "#9b7a3e",
+                "neutral": "#ffffff",
+                "ink": "#0c0b09",
+                "paper": "#ffffff",
+                "mist": "#f7f6f3",
+                "line": "#e8e5df",
+                "lineStrong": "#d6d0c7",
+                "muted": "#9e9890",
+                "whisper": "#c9c3bb",
+                "gold": "#9b7a3e",
+                "goldSoft": "#d8c7a0",
+                "danger": "#7a2e24",
+                "success": "#3f5f46"
+            },
+            "fontFamily": {
+                "wordmark": [
+                    "Playfair Display"
+                ],
+                "h1": [
+                    "Playfair Display"
+                ],
+                "h2": [
+                    "Playfair Display"
+                ],
+                "label": [
+                    "EB Garamond"
+                ],
+                "body": [
+                    "EB Garamond"
+                ],
+                "body-sm": [
+                    "EB Garamond"
+                ],
+                "micro": [
+                    "EB Garamond"
+                ]
+            },
+            "fontSize": {
+                "wordmark": [
+                    "3rem",
+                    {
+                        "letterSpacing": "0.06em",
+                        "fontWeight": "400"
+                    }
+                ],
+                "h1": [
+                    "2.25rem",
+                    {
+                        "letterSpacing": "0.02em",
+                        "fontWeight": "400"
+                    }
+                ],
+                "h2": [
+                    "1.5rem",
+                    {
+                        "letterSpacing": "0.02em",
+                        "fontWeight": "400"
+                    }
+                ],
+                "label": [
+                    "0.625rem",
+                    {
+                        "letterSpacing": "0.18em",
+                        "fontWeight": "400"
+                    }
+                ],
+                "body": [
+                    "0.875rem",
+                    {
+                        "letterSpacing": "0.03em",
+                        "fontWeight": "400"
+                    }
+                ],
+                "body-sm": [
+                    "0.75rem",
+                    {
+                        "letterSpacing": "0.04em",
+                        "fontWeight": "400"
+                    }
+                ],
+                "micro": [
+                    "0.625rem",
+                    {
+                        "letterSpacing": "0.1em",
+                        "fontWeight": "400"
+                    }
+                ]
+            },
+            "borderRadius": {
+                "none": "0px",
+                "sm": "2px",
+                "md": "6px",
+                "lg": "14px"
+            },
+            "spacing": {
+                "xs": "4px",
+                "sm": "8px",
+                "md": "16px",
+                "lg": "24px",
+                "xl": "40px",
+                "xxl": "64px"
+            }
+        }
+    }
+}

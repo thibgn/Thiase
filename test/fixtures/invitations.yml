@@ -1,0 +1,16 @@
+open_admin_invite:
+  profile: invited
+  instagram_handle: invited.person
+  status: approved
+  source: admin
+  requires_admin_approval: false
+  approved_at: <%= Time.current %>
+  approved_by: admin
+  created_by: admin
+
+pending_request:
+  instagram_handle: hopeful.person
+  invited_by_profile: member
+  status: pending
+  source: user
+  requires_admin_approval: true
