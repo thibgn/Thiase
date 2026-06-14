@@ -1,6 +1,24 @@
 require "test_helper"
 
 class AuthenticationFlowTest < ActionDispatch::IntegrationTest
+  test "known handle advances to password step" do
+    post login_path, params: { instagram_handle: "@Marin.Member" }
+    assert_redirected_to login_path
+
+    follow_redirect!
+    assert_response :success
+    assert_includes response.body, "marin.member"
+  end
+
+  test "unknown handle is refused before password" do
+    post login_path, params: { instagram_handle: "nobody.here" }
+    assert_redirected_to login_path
+
+    follow_redirect!
+    assert_response :success
+    assert_includes response.body, "We didn't find You yet."
+  end
+
   test "member logs in with handle and password" do
     post login_path, params: { instagram_handle: "@Marin.Member", password: "password123" }
     assert_redirected_to member_profile_path
