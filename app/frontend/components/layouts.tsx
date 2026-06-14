@@ -16,7 +16,7 @@ export function AuthLayout({ title, contextLabel, children }: { title: string; c
         <FlashBanner />
         <div className="flex-1">{children}</div>
         <footer className="py-10 text-center">
-          <p className="text-micro uppercase tracking-[0.1em] text-whisper">Paris · By invitation</p>
+          <p className="text-micro uppercase tracking-[0.1em] text-whisper">By invitation</p>
         </footer>
       </main>
     </>
@@ -45,7 +45,7 @@ export function MemberLayout({ title, children }: { title: string; children: Rea
             Invite
           </Link>
           <span className="text-whisper">·</span>
-          <Link href="/logout" method="delete" as="button" className="text-micro uppercase tracking-[0.1em] text-muted hover:text-ink">
+          <Link href="/logout" method="delete" as="button" className="text-micro uppercase tracking-[0.1em] text-danger hover:text-ink">
             Sign out
           </Link>
         </footer>
@@ -82,11 +82,11 @@ export function AdminLayout({
             </Link>
             <SectionLabel className="mt-2">Administration</SectionLabel>
           </div>
-          <div className="flex items-center gap-4 pb-1">
+          <div className="flex flex-col items-end gap-1 pb-1">
             {auth?.user && (
-              <span className="hidden text-body-sm text-whisper sm:inline">@{auth.user.instagram_handle}</span>
+              <span className="text-body-sm text-muted">@{auth.user.instagram_handle}</span>
             )}
-            <Link href="/logout" method="delete" as="button" className="text-micro uppercase tracking-[0.1em] text-muted hover:text-ink">
+            <Link href="/logout" method="delete" as="button" className="text-micro uppercase tracking-[0.1em] text-danger hover:text-ink">
               Sign out
             </Link>
           </div>

@@ -161,21 +161,21 @@ export function ChoiceRow({
 }
 
 const STATUS_TONES: Record<string, string> = {
-  invited: 'text-gold border-gold-soft',
-  active: 'text-success border-line-strong',
-  pending: 'text-gold border-gold-soft',
-  archived: 'text-muted border-line',
-  approved: 'text-success border-line-strong',
-  rejected: 'text-danger border-line-strong',
-  claimed: 'text-ink border-line-strong',
-  expired: 'text-muted border-line',
-  revoked: 'text-muted border-line',
+  invited: 'border-gold text-gold bg-gold/10 hover:bg-gold hover:text-paper',
+  active: 'border-success text-success bg-success/10 hover:bg-success hover:text-paper',
+  pending: 'border-gold text-gold bg-gold/10 hover:bg-gold hover:text-paper',
+  archived: 'border-muted text-muted bg-muted/10 hover:bg-muted hover:text-paper',
+  approved: 'border-success text-success bg-success/10 hover:bg-success hover:text-paper',
+  rejected: 'border-danger text-danger bg-danger/10 hover:bg-danger hover:text-paper',
+  claimed: 'border-ink text-ink bg-ink/10 hover:bg-ink hover:text-paper',
+  expired: 'border-muted text-muted bg-muted/10 hover:bg-muted hover:text-paper',
+  revoked: 'border-muted text-muted bg-muted/10 hover:bg-muted hover:text-paper',
 }
 
 export function StatusChip({ status, label }: { status: string; label: string }) {
-  const tone = STATUS_TONES[status] ?? 'text-muted border-line'
+  const tone = STATUS_TONES[status] ?? 'border-muted text-muted bg-muted/10 hover:bg-muted hover:text-paper'
   return (
-    <span className={`inline-block rounded-lg border px-2.5 py-1 text-micro uppercase tracking-[0.1em] ${tone}`}>
+    <span className={`inline-block rounded-lg border px-2.5 py-1 text-micro uppercase tracking-[0.1em] transition-colors duration-200 ${tone}`}>
       {label}
     </span>
   )
@@ -198,7 +198,7 @@ export function FlashBanner() {
   if (!message || !visible) return null
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-6">
+    <div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:inset-x-auto sm:top-auto sm:right-6 sm:bottom-6 sm:justify-end sm:px-0">
       <div
         role="status"
         aria-live="polite"
