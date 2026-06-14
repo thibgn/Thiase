@@ -1,4 +1,4 @@
-import type { ReactNode, ButtonHTMLAttributes, InputHTMLAttributes, TextareaHTMLAttributes, SelectHTMLAttributes } from 'react'
+import { useEffect, useState, type ReactNode, type ButtonHTMLAttributes, type InputHTMLAttributes, type TextareaHTMLAttributes, type SelectHTMLAttributes } from 'react'
 import { Link, usePage } from '@inertiajs/react'
 import type { FlashData } from '@/types'
 
@@ -27,7 +27,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 export function Button({ variant = 'primary', full, processing, className = '', children, disabled, ...rest }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center rounded-sm px-6 py-3 text-body-sm uppercase tracking-[0.14em] transition-colors duration-200 disabled:opacity-40 disabled:cursor-default min-h-[44px]'
+    'inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-sm px-6 py-3 text-body-sm uppercase tracking-[0.14em] transition-colors duration-200 disabled:cursor-default disabled:opacity-40'
   const variants = {
     primary: 'bg-ink text-paper hover:bg-ink/85',
     quiet: 'bg-paper text-ink border border-line-strong hover:border-ink',
@@ -56,7 +56,7 @@ export function ButtonLink({
   children: ReactNode
 }) {
   const base =
-    'inline-flex items-center justify-center rounded-sm px-6 py-3 text-body-sm uppercase tracking-[0.14em] transition-colors duration-200 min-h-[44px]'
+    'inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-sm px-6 py-3 text-body-sm uppercase tracking-[0.14em] transition-colors duration-200'
   const variants = {
     primary: 'bg-ink text-paper hover:bg-ink/85',
     quiet: 'bg-paper text-ink border border-line-strong hover:border-ink',
@@ -119,7 +119,7 @@ type SelectFieldProps = SelectHTMLAttributes<HTMLSelectElement> & {
 export function SelectField({ label, error, className = '', children, ...rest }: SelectFieldProps) {
   return (
     <FieldShell label={label} error={error}>
-      <select className={`${inputClasses} pr-8 ${className}`} {...rest}>
+      <select className={`${inputClasses} cursor-pointer pr-8 ${className}`} {...rest}>
         {children}
       </select>
     </FieldShell>
@@ -142,7 +142,7 @@ export function ChoiceRow({
       type="button"
       onClick={onToggle}
       aria-pressed={selected}
-      className="flex w-full items-center justify-between gap-4 border-b border-line py-3 text-left transition-colors"
+      className="flex w-full cursor-pointer items-center justify-between gap-4 border-b border-line py-3 text-left transition-colors hover:border-line-strong"
     >
       <span>
         <span className={`block text-body ${selected ? 'text-ink' : 'text-muted'}`}>{label}</span>
@@ -163,13 +163,13 @@ export function ChoiceRow({
 const STATUS_TONES: Record<string, string> = {
   invited: 'text-gold border-gold-soft',
   active: 'text-success border-line-strong',
-  pending: 'text-muted border-line',
-  archived: 'text-whisper border-line',
+  pending: 'text-gold border-gold-soft',
+  archived: 'text-muted border-line',
   approved: 'text-success border-line-strong',
-  rejected: 'text-danger border-line',
+  rejected: 'text-danger border-line-strong',
   claimed: 'text-ink border-line-strong',
-  expired: 'text-whisper border-line',
-  revoked: 'text-whisper border-line',
+  expired: 'text-muted border-line',
+  revoked: 'text-muted border-line',
 }
 
 export function StatusChip({ status, label }: { status: string; label: string }) {
@@ -183,23 +183,37 @@ export function StatusChip({ status, label }: { status: string; label: string })
 
 export function FlashBanner() {
   const { flash } = usePage().props as { flash?: FlashData }
-  if (!flash?.notice && !flash?.alert) return null
+  const [visible, setVisible] = useState(Boolean(flash?.notice || flash?.alert))
+  const message = flash?.alert || flash?.notice
+  const tone = flash?.alert ? 'border-danger text-danger' : 'border-success text-success'
+
+  useEffect(() => {
+    setVisible(Boolean(message))
+    if (!message) return
+
+    const timeout = window.setTimeout(() => setVisible(false), 5200)
+    return () => window.clearTimeout(timeout)
+  }, [message])
+
+  if (!message || !visible) return null
+
   return (
-    <div className="mb-6 space-y-2">
-      {flash.notice && (
-        <p className="border-b border-line pb-3 text-center text-body-sm italic text-success">{flash.notice}</p>
-      )}
-      {flash.alert && (
-        <p className="border-b border-line pb-3 text-center text-body-sm italic text-danger">{flash.alert}</p>
-      )}
+    <div className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-6">
+      <div
+        role="status"
+        aria-live="polite"
+        className={`pointer-events-auto max-w-[360px] border bg-paper/95 px-4 py-3 text-center text-body-sm italic shadow-[0_18px_60px_rgba(12,11,9,0.10)] backdrop-blur ${tone}`}
+      >
+        {message}
+      </div>
     </div>
   )
 }
 
 export function EmptyState({ children }: { children: ReactNode }) {
   return (
-    <div className="border-y border-line py-10 text-center">
-      <p className="text-body-sm italic text-whisper">{children}</p>
+    <div className="border-y border-line py-8 text-center">
+      <p className="text-body-sm italic text-muted">{children}</p>
     </div>
   )
 }

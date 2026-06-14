@@ -14,10 +14,20 @@ function DetailRow({ label, value }: { label: string; value: string | null }) {
   return (
     <div className="flex items-baseline justify-between gap-4 border-b border-line py-3">
       <span className="text-label uppercase tracking-[0.18em] text-muted">{label}</span>
-      <span className={`text-right text-body ${value ? 'text-ink' : 'italic text-whisper'}`}>
-        {value || 'Not shared'}
+      <span className={`text-right text-body ${value ? 'text-ink' : 'italic text-muted'}`}>
+        {value || 'Optional — not shared'}
       </span>
     </div>
+  )
+}
+
+function InvitationQuota({ quota }: { quota: Quota }) {
+  if (quota.weekly <= 0) return <>Invitations open at the next rank.</>
+
+  return (
+    <>
+      {quota.remaining} of {quota.weekly} invitation{quota.weekly > 1 ? 's' : ''} remaining this week.
+    </>
   )
 }
 
@@ -37,33 +47,26 @@ export default function MemberProfile({ profile, quota, sent_invitations }: Prop
       </div>
 
       {profile.rank && (
-        <div className="mt-10 rounded-lg bg-mist px-6 py-7 text-center">
-          <SectionLabel>Your circle</SectionLabel>
+        <div className="mt-8 rounded-lg bg-mist px-6 py-7 text-center">
+          <SectionLabel>Your rank</SectionLabel>
           <p className="mt-3 font-display text-h2 italic text-gold">{profile.rank.name}</p>
           {profile.rank.description && (
             <p className="mx-auto mt-2 max-w-[280px] text-body-sm italic text-muted">{profile.rank.description}</p>
           )}
-          <div className="mx-auto mt-5 h-px w-10 bg-gold-soft" />
-          <p className="mt-4 text-body-sm text-muted">
-            {quota.weekly > 0 ? (
-              <>
-                {quota.remaining} of {quota.weekly} invitation{quota.weekly > 1 ? 's' : ''} remaining this week
-              </>
-            ) : (
-              <>Invitations open at the next circle</>
-            )}
-          </p>
         </div>
       )}
 
-      <section className="mt-12">
-        <div className="flex items-baseline justify-between">
+      <section className="mt-10">
+        <div className="flex items-center justify-between gap-4">
           <SectionLabel>Details</SectionLabel>
-          <Link href="/member/profile/edit" className="text-micro uppercase tracking-[0.1em] text-muted underline decoration-line-strong underline-offset-4 hover:text-ink">
+          <Link
+            href="/member/profile/edit"
+            className="inline-flex min-h-[36px] items-center border border-line-strong px-3 py-1.5 text-micro uppercase tracking-[0.1em] text-muted transition-colors hover:border-ink hover:text-ink"
+          >
             Edit
           </Link>
         </div>
-        <div className="mt-2">
+        <div className="mt-3">
           <DetailRow label="City" value={profile.city} />
           <DetailRow label="Email" value={profile.email} />
           <DetailRow label="Phone" value={profile.phone_number} />
@@ -71,9 +74,12 @@ export default function MemberProfile({ profile, quota, sent_invitations }: Prop
         </div>
       </section>
 
-      <section className="mt-12">
-        <SectionLabel>Your invitations</SectionLabel>
-        <div className="mt-2">
+      <section className="mt-10">
+        <SectionLabel>Inner circle</SectionLabel>
+        <p className="mt-2 text-body-sm italic text-muted">
+          <InvitationQuota quota={quota} />
+        </p>
+        <div className="mt-3">
           {sent_invitations.length === 0 ? (
             <EmptyState>You have not put anyone forward yet.</EmptyState>
           ) : (
@@ -81,7 +87,7 @@ export default function MemberProfile({ profile, quota, sent_invitations }: Prop
               <div key={invitation.id} className="flex items-center justify-between gap-4 border-b border-line py-3">
                 <div>
                   <p className="text-body text-ink">@{invitation.instagram_handle}</p>
-                  <p className="text-micro text-whisper">{formatDate(invitation.created_at)}</p>
+                  <p className="text-micro text-muted">Requested {formatDate(invitation.created_at)}</p>
                 </div>
                 <StatusChip status={invitation.status} label={INVITATION_STATUS_LABELS[invitation.status]} />
               </div>
@@ -89,7 +95,10 @@ export default function MemberProfile({ profile, quota, sent_invitations }: Prop
           )}
         </div>
         {quota.remaining > 0 && (
-          <div className="mt-8">
+          <div className="mt-7">
+            <p className="mb-3 text-center text-body-sm italic text-muted">
+              Invite someone into your circle for review.
+            </p>
             <ButtonLink href="/member/invitations/new" full>
               Put someone forward
             </ButtonLink>

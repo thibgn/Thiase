@@ -30,11 +30,7 @@ function InvitationList({ items, empty }: { items: Invitation[]; empty: string }
         <div key={invitation.id} className="flex items-center justify-between gap-4 border-b border-line py-3">
           <div>
             <p className="text-body text-ink">@{invitation.instagram_handle}</p>
-            <p className="text-micro text-whisper">
-              {invitation.source === 'admin' ? 'By the house' : `Via @${invitation.invited_by?.instagram_handle ?? '?'}`}
-              {' · '}
-              {formatDate(invitation.created_at)}
-            </p>
+            <p className="text-micro text-muted">Requested {formatDate(invitation.created_at)}</p>
           </div>
           <StatusChip status={invitation.status} label={INVITATION_STATUS_LABELS[invitation.status]} />
         </div>
@@ -43,9 +39,19 @@ function InvitationList({ items, empty }: { items: Invitation[]; empty: string }
   )
 }
 
+function invitationOriginLabel(invitations: Invitation[]) {
+  const originInvitation = [...invitations].sort(
+    (a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime(),
+  )[0]
+
+  if (!originInvitation) return 'Invited by admin'
+  if (originInvitation.source === 'admin') return 'Invited by admin'
+
+  return `Invited by @${originInvitation.invited_by?.instagram_handle ?? 'another profile'}`
+}
+
 export default function AdminProfileShow({ profile, ranks, statuses, experience_options, invitations, sent_invitations }: Props) {
   const form = useForm({
-    instagram_handle: profile.instagram_handle,
     full_name: profile.full_name ?? '',
     phone_number: profile.phone_number ?? '',
     email: profile.email ?? '',
@@ -69,6 +75,8 @@ export default function AdminProfileShow({ profile, ranks, statuses, experience_
     form.patch(`/admin/profiles/${profile.id}`)
   }
 
+  const originLabel = invitationOriginLabel(invitations)
+
   return (
     <AdminLayout title={`@${profile.instagram_handle}`} active="profiles">
       <Link href="/admin/profiles" className="text-micro uppercase tracking-[0.1em] text-muted hover:text-ink">
@@ -77,11 +85,9 @@ export default function AdminProfileShow({ profile, ranks, statuses, experience_
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-h2 italic text-ink">
-            {profile.full_name || `@${profile.instagram_handle}`}
-          </h1>
+          <h1 className="font-display text-h2 italic text-ink">@{profile.instagram_handle}</h1>
           <p className="mt-1 text-body-sm text-muted">
-            @{profile.instagram_handle} · {profile.claimed ? 'Account claimed' : 'Not yet claimed'}
+            {profile.full_name ? `${profile.full_name} · ` : ''}{originLabel}
           </p>
         </div>
         <StatusChip status={profile.status} label={PROFILE_STATUS_LABELS[profile.status]} />
@@ -89,15 +95,45 @@ export default function AdminProfileShow({ profile, ranks, statuses, experience_
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[1fr_380px]">
         <form onSubmit={submit} className="space-y-10">
+          <section className="space-y-6 rounded-lg bg-mist p-6">
+            <SectionLabel>Standing</SectionLabel>
+            <div className="grid gap-6 sm:grid-cols-2">
+              <SelectField
+                label="Status"
+                value={form.data.status}
+                onChange={(e) => form.setData('status', e.target.value)}
+                error={form.errors.status}
+              >
+                {statuses.map((s) => (
+                  <option key={s} value={s}>
+                    {PROFILE_STATUS_LABELS[s] ?? s}
+                  </option>
+                ))}
+              </SelectField>
+              <SelectField
+                label="Rank"
+                value={form.data.rank_id}
+                onChange={(e) => form.setData('rank_id', e.target.value)}
+                error={form.errors.rank_id}
+              >
+                <option value="">None</option>
+                {ranks.map((r) => (
+                  <option key={r.id} value={String(r.id)}>
+                    {r.name}
+                  </option>
+                ))}
+              </SelectField>
+            </div>
+            <TextAreaField
+              label="Notes — internal"
+              value={form.data.admin_notes}
+              onChange={(e) => form.setData('admin_notes', e.target.value)}
+              error={form.errors.admin_notes}
+            />
+          </section>
+
           <section className="space-y-6">
             <SectionLabel>Identity</SectionLabel>
-            <InputField
-              label="Instagram handle"
-              autoCapitalize="none"
-              value={form.data.instagram_handle}
-              onChange={(e) => form.setData('instagram_handle', e.target.value)}
-              error={form.errors.instagram_handle}
-            />
             <div className="grid gap-6 sm:grid-cols-2">
               <InputField
                 label="Full name"
@@ -128,43 +164,6 @@ export default function AdminProfileShow({ profile, ranks, statuses, experience_
             </div>
           </section>
 
-          <section className="space-y-6 rounded-lg bg-mist p-6">
-            <SectionLabel>Standing</SectionLabel>
-            <div className="grid gap-6 sm:grid-cols-2">
-              <SelectField
-                label="Status"
-                value={form.data.status}
-                onChange={(e) => form.setData('status', e.target.value)}
-                error={form.errors.status}
-              >
-                {statuses.map((s) => (
-                  <option key={s} value={s}>
-                    {PROFILE_STATUS_LABELS[s] ?? s}
-                  </option>
-                ))}
-              </SelectField>
-              <SelectField
-                label="Circle"
-                value={form.data.rank_id}
-                onChange={(e) => form.setData('rank_id', e.target.value)}
-                error={form.errors.rank_id}
-              >
-                <option value="">None</option>
-                {ranks.map((r) => (
-                  <option key={r.id} value={String(r.id)}>
-                    {r.name}
-                  </option>
-                ))}
-              </SelectField>
-            </div>
-            <TextAreaField
-              label="Notes — internal"
-              value={form.data.admin_notes}
-              onChange={(e) => form.setData('admin_notes', e.target.value)}
-              error={form.errors.admin_notes}
-            />
-          </section>
-
           <section>
             <SectionLabel>Experiences</SectionLabel>
             <div className="mt-2">
@@ -185,15 +184,9 @@ export default function AdminProfileShow({ profile, ranks, statuses, experience_
           </Button>
         </form>
 
-        <aside className="space-y-10">
+        <aside>
           <section>
-            <SectionLabel>Invitations for this profile</SectionLabel>
-            <div className="mt-2">
-              <InvitationList items={invitations} empty="No invitations." />
-            </div>
-          </section>
-          <section>
-            <SectionLabel>Invitations they sent</SectionLabel>
+            <SectionLabel>People invited by this profile</SectionLabel>
             <div className="mt-2">
               <InvitationList items={sent_invitations} empty="They have not put anyone forward." />
             </div>
