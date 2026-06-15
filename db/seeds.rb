@@ -5,16 +5,16 @@
 #   Member  — handle: marin.olympe   password: ENV["SEED_MEMBER_PASSWORD"] (default "thiase-demo-member")
 
 RANKS = [
-  { name: "Ménades",   position: 1, weekly_invitation_quota: 0,
-    description: "The first circle. Newly initiated, observing the rites." },
-  { name: "Thyades",   position: 2, weekly_invitation_quota: 1,
-    description: "Trusted attendees. One door may be opened each week." },
-  { name: "Renegades", position: 3, weekly_invitation_quota: 2,
-    description: "Those who shape the night rather than follow it." },
-  { name: "Olympe",    position: 4, weekly_invitation_quota: 3,
-    description: "The inner table. Their word carries weight." },
-  { name: "Thiase",    position: 5, weekly_invitation_quota: 5,
-    description: "The circle itself. Few are named, fewer remain." }
+  { name: "Ménades",   position: 1, weekly_invitation_quota: 1,
+    description: "You just arrived. The cortège begins." },
+  { name: "Thyades",   position: 2, weekly_invitation_quota: 2,
+    description: "Initiated. Validated. Active." },
+  { name: "Renegades", position: 3, weekly_invitation_quota: 3,
+    description: "At the heart of the circle." },
+  { name: "Olympe",    position: 4, weekly_invitation_quota: 100,
+    description: "Untouchable. The visible summit." },
+  { name: "Thiase",    position: 5, weekly_invitation_quota: 100,
+    description: "You are Thiase." }
 ].freeze
 
 RANKS.each do |attrs|

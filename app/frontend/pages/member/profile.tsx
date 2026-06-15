@@ -2,6 +2,7 @@ import { Link } from '@inertiajs/react'
 import { MemberLayout } from '@/components/layouts'
 import { ButtonLink, SectionLabel, Divider, StatusChip, EmptyState } from '@/components/ui'
 import { EXPERIENCE_LABELS, INVITATION_STATUS_LABELS, formatDate } from '@/lib/labels'
+import { RANK_GUIDES, type RankGuide } from '@/lib/ranks'
 import type { Profile, Quota, Invitation } from '@/types'
 
 type Props = {
@@ -22,6 +23,7 @@ function DetailRow({ label, value }: { label: string; value: string | null }) {
 }
 
 function InvitationQuota({ quota }: { quota: Quota }) {
+  if (quota.weekly >= 100) return <>Unlimited invitations.</>
   if (quota.weekly <= 0) return <>Invitations open at the next rank.</>
 
   return (
@@ -31,10 +33,80 @@ function InvitationQuota({ quota }: { quota: Quota }) {
   )
 }
 
+function RankPill({ children, muted = false }: { children: string; muted?: boolean }) {
+  return (
+    <span
+      className={`inline-flex border px-2.5 py-1 text-micro uppercase tracking-[0.1em] ${
+        muted ? 'border-line text-whisper' : 'border-gold text-gold bg-gold/10'
+      }`}
+    >
+      {children}
+    </span>
+  )
+}
+
+function RankGuideCard({ guide }: { guide: RankGuide }) {
+  if (guide.special) {
+    return <p className="mt-6 text-body-sm italic text-muted">{guide.description}</p>
+  }
+
+  return (
+    <div className="mt-7 space-y-6 text-left">
+      <div>
+        <SectionLabel>Perks now</SectionLabel>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {guide.unlocked.map((perk) => (
+            <RankPill key={perk}>{perk}</RankPill>
+          ))}
+          {guide.locked.map((perk) => (
+            <RankPill key={perk} muted>
+              {perk}
+            </RankPill>
+          ))}
+        </div>
+        <div className="mt-4 space-y-2 border-y border-line py-3 text-body-sm text-muted">
+          {guide.invitations && (
+            <p>
+              <span className="text-ink">Invitations</span> {guide.invitations}
+            </p>
+          )}
+          {guide.charis && (
+            <p>
+              <span className="text-ink">Charis</span> {guide.charis}
+            </p>
+          )}
+        </div>
+      </div>
+
+      {guide.next && (
+        <div className="border-t border-line pt-5">
+          <SectionLabel>Next — {guide.next}</SectionLabel>
+          {guide.nextPreview && <p className="mt-2 text-body-sm italic text-muted">{guide.nextPreview}</p>}
+        </div>
+      )}
+
+      {guide.rise && (
+        <div className="border-t border-line pt-5">
+          <SectionLabel>How to rise</SectionLabel>
+          <div className="mt-3 space-y-3">
+            {guide.rise.map((item) => (
+              <div key={item} className="flex gap-3 border-b border-line/70 pb-3 text-body-sm text-muted">
+                <span className="text-whisper">—</span>
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
 export default function MemberProfile({ profile, quota, sent_invitations }: Props) {
   const preferences = profile.experience_preferences
     .map((key) => EXPERIENCE_LABELS[key]?.label ?? key)
     .join(' · ')
+  const rankGuide = profile.rank ? RANK_GUIDES[profile.rank.name] : null
 
   return (
     <MemberLayout title="Your profile">
@@ -50,9 +122,12 @@ export default function MemberProfile({ profile, quota, sent_invitations }: Prop
         <div className="mt-8 rounded-lg bg-mist px-6 py-7 text-center">
           <SectionLabel>Your rank</SectionLabel>
           <p className="mt-3 font-display text-h2 italic text-gold">{profile.rank.name}</p>
-          {profile.rank.description && (
-            <p className="mx-auto mt-2 max-w-[280px] text-body-sm italic text-muted">{profile.rank.description}</p>
+          {(rankGuide?.description || profile.rank.description) && (
+            <p className="mx-auto mt-2 max-w-[280px] text-body-sm italic text-muted">
+              {rankGuide?.description || profile.rank.description}
+            </p>
           )}
+          {rankGuide && <RankGuideCard guide={rankGuide} />}
         </div>
       )}
 
