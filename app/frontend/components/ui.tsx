@@ -11,7 +11,7 @@ export function Wordmark({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
 
 export function SectionLabel({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <p className={`text-label uppercase tracking-[0.18em] text-muted ${className}`}>{children}</p>
+    <p className={`text-section font-medium uppercase tracking-[0.16em] text-ink ${className}`}>{children}</p>
   )
 }
 
@@ -81,7 +81,7 @@ function FieldShell({ label, error, hint, children }: { label: string; error?: s
 }
 
 const inputClasses =
-  'block w-full border-0 border-b border-line bg-transparent px-0 py-2 font-serif text-body text-ink placeholder:text-whisper focus:border-ink focus:ring-0'
+  'block w-full border-0 border-b border-line bg-transparent px-0 py-2.5 font-serif text-body text-ink placeholder:text-whisper focus:border-ink focus:ring-0'
 
 type InputFieldProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string
