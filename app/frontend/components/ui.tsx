@@ -160,6 +160,91 @@ export function ChoiceRow({
   )
 }
 
+export function AutocompleteMultiSelect({
+  label,
+  options,
+  labels,
+  selected,
+  onChange,
+  error,
+  placeholder = 'Type to search…',
+}: {
+  label: string
+  options: string[]
+  labels: Record<string, string>
+  selected: string[]
+  onChange: (next: string[]) => void
+  error?: string[] | string
+  placeholder?: string
+}) {
+  const [query, setQuery] = useState('')
+  const [open, setOpen] = useState(false)
+
+  const available = options.filter(
+    (key) => !selected.includes(key) && (labels[key] ?? key).toLowerCase().includes(query.toLowerCase()),
+  )
+
+  function add(key: string) {
+    onChange([...selected, key])
+    setQuery('')
+  }
+
+  function remove(key: string) {
+    onChange(selected.filter((k) => k !== key))
+  }
+
+  return (
+    <FieldShell label={label} error={error}>
+      <div className="relative">
+        {selected.length > 0 && (
+          <div className="mb-2 flex flex-wrap gap-2">
+            {selected.map((key) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => remove(key)}
+                className="inline-flex items-center gap-1.5 border border-line-strong px-2.5 py-1 text-micro uppercase tracking-[0.1em] text-ink transition-colors hover:border-danger hover:text-danger"
+              >
+                {labels[key] ?? key}
+                <span aria-hidden>✕</span>
+              </button>
+            ))}
+          </div>
+        )}
+        <input
+          className={inputClasses}
+          value={query}
+          placeholder={placeholder}
+          onChange={(e) => {
+            setQuery(e.target.value)
+            setOpen(true)
+          }}
+          onFocus={() => setOpen(true)}
+          onBlur={() => window.setTimeout(() => setOpen(false), 120)}
+        />
+        {open && available.length > 0 && (
+          <ul className="absolute z-10 mt-1 max-h-48 w-full overflow-auto border border-line-strong bg-paper shadow-[0_18px_60px_rgba(12,11,9,0.10)]">
+            {available.map((key) => (
+              <li key={key}>
+                <button
+                  type="button"
+                  onMouseDown={(e) => {
+                    e.preventDefault()
+                    add(key)
+                  }}
+                  className="block w-full cursor-pointer px-3 py-2 text-left text-body-sm text-ink hover:bg-mist"
+                >
+                  {labels[key] ?? key}
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </FieldShell>
+  )
+}
+
 const STATUS_TONES: Record<string, string> = {
   invited: 'border-gold text-gold bg-gold/10 hover:bg-gold hover:text-paper',
   active: 'border-success text-success bg-success/10 hover:bg-success hover:text-paper',

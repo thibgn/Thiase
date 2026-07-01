@@ -21,7 +21,11 @@ module Member
     def edit
       render inertia: "member/edit", props: {
         profile: serialize_profile(@profile),
-        experience_options: Profile::EXPERIENCE_OPTIONS
+        experience_options: Profile::EXPERIENCE_OPTIONS,
+        cities: Profile::CITIES,
+        disabled_cities: Profile::DISABLED_CITIES,
+        languages: Profile::LANGUAGES,
+        follower_ranges: Profile::FOLLOWER_RANGES
       }
     end
 
@@ -41,7 +45,8 @@ module Member
     end
 
     def profile_params
-      params.permit(:full_name, :phone_number, :email, :city, experience_preferences: [])
+      params.permit(:full_name, :phone_number, :email, :ville_principale, :ville_secondaire,
+        :followers_range, experience_preferences: [], languages: [])
     end
   end
 end

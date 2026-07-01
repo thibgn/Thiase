@@ -43,7 +43,8 @@ class InvitationFlowTest < ActionDispatch::IntegrationTest
     post claim_path, params: {
       instagram_handle: "hopeful.person",
       password: "secret-pass-1",
-      password_confirmation: "secret-pass-1"
+      password_confirmation: "secret-pass-1",
+      ville_principale: "paris"
     }
     assert_redirected_to member_profile_path
     assert_equal "claimed", invitation.reload.status

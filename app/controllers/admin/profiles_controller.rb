@@ -60,6 +60,10 @@ module Admin
         ranks: Rank.ordered.map { |r| serialize_rank(r) },
         statuses: Profile::STATUSES,
         experience_options: Profile::EXPERIENCE_OPTIONS,
+        cities: Profile::CITIES,
+        disabled_cities: Profile::DISABLED_CITIES,
+        languages: Profile::LANGUAGES,
+        follower_ranges: Profile::FOLLOWER_RANGES,
         invitations: profile.invitations.order(created_at: :desc).map { |i| serialize_invitation(i) },
         sent_invitations: profile.sent_invitations.order(created_at: :desc).map { |i| serialize_invitation(i) }
       }
@@ -78,8 +82,8 @@ module Admin
     private
 
     def profile_params
-      params.permit(:instagram_handle, :full_name, :phone_number, :email, :city,
-        :status, :rank_id, :admin_notes, experience_preferences: [])
+      params.permit(:instagram_handle, :full_name, :phone_number, :email, :ville_principale, :ville_secondaire,
+        :status, :rank_id, :admin_notes, :followers_range, experience_preferences: [], languages: [])
     end
   end
 end

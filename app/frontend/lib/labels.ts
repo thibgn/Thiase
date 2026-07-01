@@ -7,6 +7,35 @@ export const EXPERIENCE_LABELS: Record<string, { label: string; hint: string }> 
   dj_booth: { label: 'DJ booth', hint: 'Behind the decks' },
 }
 
+export const CITY_LABELS: Record<string, string> = {
+  paris: 'Paris',
+  st_tropez: 'St Tropez',
+  cannes: 'Cannes',
+  monaco: 'Monaco',
+  london: 'London',
+  los_angeles: 'Los Angeles',
+}
+
+export const LANGUAGE_LABELS: Record<string, string> = {
+  french: 'French',
+  english: 'English',
+  spanish: 'Spanish',
+  italian: 'Italian',
+  arabic: 'Arabic',
+  russian: 'Russian',
+  portuguese: 'Portuguese',
+  german: 'German',
+  mandarin: 'Mandarin',
+}
+
+export const FOLLOWERS_RANGE_LABELS: Record<string, string> = {
+  under_1k: 'Under 1K',
+  from_1k_to_10k: '1K – 10K',
+  from_10k_to_50k: '10K – 50K',
+  from_50k_to_100k: '50K – 100K',
+  over_100k: '100K+',
+}
+
 export const PROFILE_STATUS_LABELS: Record<string, string> = {
   invited: 'Invited',
   active: 'Active',

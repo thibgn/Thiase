@@ -12,9 +12,7 @@ RANKS = [
   { name: "Renegades", position: 3, weekly_invitation_quota: 3,
     description: "At the heart of the circle." },
   { name: "Olympe",    position: 4, weekly_invitation_quota: 100,
-    description: "Untouchable. The visible summit." },
-  { name: "Thiase",    position: 5, weekly_invitation_quota: 100,
-    description: "You are Thiase." }
+    description: "Untouchable. The visible summit." }
 ].freeze
 
 RANKS.each do |attrs|
@@ -35,7 +33,7 @@ member_profile = Profile.find_or_initialize_by(instagram_handle: "marin.olympe")
 member_profile.update!(
   user: member_user,
   full_name: "Marin",
-  city: "Paris",
+  ville_principale: "paris",
   status: "active",
   rank: Rank.find_by!(name: "Olympe"),
   experience_preferences: %w[club private dj_booth],

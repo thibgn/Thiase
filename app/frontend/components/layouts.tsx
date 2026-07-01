@@ -16,7 +16,7 @@ export function AuthLayout({ title, contextLabel, children }: { title: string; c
         <FlashBanner />
         <div className="flex-1">{children}</div>
         <footer className="py-10 text-center">
-          <p className="text-micro uppercase tracking-[0.1em] text-whisper">By invitation</p>
+          <p className="text-micro uppercase tracking-[0.1em] text-whisper">By invitation only</p>
         </footer>
       </main>
     </>

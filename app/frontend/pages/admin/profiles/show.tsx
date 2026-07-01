@@ -6,11 +6,20 @@ import {
   SelectField,
   TextAreaField,
   ChoiceRow,
+  AutocompleteMultiSelect,
   SectionLabel,
   StatusChip,
   EmptyState,
 } from '@/components/ui'
-import { EXPERIENCE_LABELS, PROFILE_STATUS_LABELS, INVITATION_STATUS_LABELS, formatDate } from '@/lib/labels'
+import {
+  EXPERIENCE_LABELS,
+  CITY_LABELS,
+  LANGUAGE_LABELS,
+  FOLLOWERS_RANGE_LABELS,
+  PROFILE_STATUS_LABELS,
+  INVITATION_STATUS_LABELS,
+  formatDate,
+} from '@/lib/labels'
 import type { Profile, Rank, Invitation } from '@/types'
 
 type Props = {
@@ -18,6 +27,10 @@ type Props = {
   ranks: Rank[]
   statuses: string[]
   experience_options: string[]
+  cities: string[]
+  disabled_cities: string[]
+  languages: string[]
+  follower_ranges: string[]
   invitations: Invitation[]
   sent_invitations: Invitation[]
 }
@@ -50,16 +63,30 @@ function invitationOriginLabel(invitations: Invitation[]) {
   return `Invited by @${originInvitation.invited_by?.instagram_handle ?? 'another profile'}`
 }
 
-export default function AdminProfileShow({ profile, ranks, statuses, experience_options, invitations, sent_invitations }: Props) {
+export default function AdminProfileShow({
+  profile,
+  ranks,
+  statuses,
+  experience_options,
+  cities,
+  disabled_cities,
+  languages,
+  follower_ranges,
+  invitations,
+  sent_invitations,
+}: Props) {
   const form = useForm({
     full_name: profile.full_name ?? '',
     phone_number: profile.phone_number ?? '',
     email: profile.email ?? '',
-    city: profile.city ?? '',
+    ville_principale: profile.ville_principale ?? '',
+    ville_secondaire: profile.ville_secondaire ?? '',
+    followers_range: profile.followers_range ?? '',
     status: profile.status as string,
     rank_id: profile.rank ? String(profile.rank.id) : '',
     admin_notes: profile.admin_notes ?? '',
     experience_preferences: profile.experience_preferences,
+    languages: profile.languages,
   })
 
   function togglePreference(key: string) {
@@ -141,12 +168,34 @@ export default function AdminProfileShow({ profile, ranks, statuses, experience_
                 onChange={(e) => form.setData('full_name', e.target.value)}
                 error={form.errors.full_name}
               />
-              <InputField
-                label="City"
-                value={form.data.city}
-                onChange={(e) => form.setData('city', e.target.value)}
-                error={form.errors.city}
-              />
+              <SelectField
+                label="Ville principale"
+                value={form.data.ville_principale}
+                onChange={(e) => form.setData('ville_principale', e.target.value)}
+                error={form.errors.ville_principale}
+              >
+                <option value="">—</option>
+                {cities.map((key) => (
+                  <option key={key} value={key} disabled={disabled_cities.includes(key)}>
+                    {CITY_LABELS[key] ?? key}
+                    {disabled_cities.includes(key) ? ' (coming soon)' : ''}
+                  </option>
+                ))}
+              </SelectField>
+              <SelectField
+                label="Ville secondaire"
+                value={form.data.ville_secondaire}
+                onChange={(e) => form.setData('ville_secondaire', e.target.value)}
+                error={form.errors.ville_secondaire}
+              >
+                <option value="">—</option>
+                {cities.map((key) => (
+                  <option key={key} value={key} disabled={disabled_cities.includes(key)}>
+                    {CITY_LABELS[key] ?? key}
+                    {disabled_cities.includes(key) ? ' (coming soon)' : ''}
+                  </option>
+                ))}
+              </SelectField>
               <InputField
                 label="Email"
                 type="email"
@@ -160,6 +209,34 @@ export default function AdminProfileShow({ profile, ranks, statuses, experience_
                 value={form.data.phone_number}
                 onChange={(e) => form.setData('phone_number', e.target.value)}
                 error={form.errors.phone_number}
+              />
+              <SelectField
+                label="Instagram followers"
+                value={form.data.followers_range}
+                onChange={(e) => form.setData('followers_range', e.target.value)}
+                error={form.errors.followers_range}
+              >
+                <option value="">—</option>
+                {follower_ranges.map((key) => (
+                  <option key={key} value={key}>
+                    {FOLLOWERS_RANGE_LABELS[key] ?? key}
+                  </option>
+                ))}
+              </SelectField>
+            </div>
+          </section>
+
+          <section>
+            <SectionLabel>Languages</SectionLabel>
+            <div className="mt-2">
+              <AutocompleteMultiSelect
+                label="Languages"
+                options={languages}
+                labels={LANGUAGE_LABELS}
+                selected={form.data.languages}
+                onChange={(next) => form.setData('languages', next)}
+                error={form.errors.languages}
+                placeholder="Search a language…"
               />
             </div>
           </section>

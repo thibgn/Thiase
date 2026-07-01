@@ -1,31 +1,16 @@
 # frozen_string_literal: true
 
 # Claiming an invited profile: the invitee looks themselves up by Instagram
-# handle, then sets a password and completes their profile in one step.
+# handle on the login page, then sets a password and completes their profile
+# in one step, inline in that same flow.
 class ClaimsController < InertiaController
-  def show
-    handle = Profile.normalize_value_for(:instagram_handle, params[:handle])
-    profile = handle.present? ? claimable_profile(handle) : nil
-
-    render inertia: "auth/claim", props: {
-      handle: handle.presence,
-      lookup_done: handle.present?,
-      claimable: profile.present?,
-      profile: profile && {
-        instagram_handle: profile.instagram_handle,
-        full_name: profile.full_name,
-        rank_name: profile.rank&.name
-      },
-      experience_options: Profile::EXPERIENCE_OPTIONS
-    }
-  end
-
   def create
     handle = Profile.normalize_value_for(:instagram_handle, params[:instagram_handle])
-    profile = claimable_profile(handle)
+    profile = Profile.claimable_by_handle(handle)
 
     if profile.nil?
-      return redirect_to claim_path, inertia: { errors: { instagram_handle: [ "This handle has no open invitation." ] } }
+      session.delete(:claim_handle)
+      return redirect_to login_path, inertia: { errors: { instagram_handle: [ "This handle has no open invitation." ] } }
     end
 
     user = User.new(instagram_handle: handle, role: "profile",
@@ -41,23 +26,18 @@ class ClaimsController < InertiaController
       end
     end
 
+    session.delete(:claim_handle)
     sign_in(user)
     redirect_to member_profile_path, notice: "Welcome to Thiase."
   rescue ActiveRecord::RecordInvalid => e
-    redirect_to claim_path(handle:), inertia: { errors: e.record.errors.to_hash(true) }
+    session[:claim_handle] = handle
+    redirect_to login_path, inertia: { errors: e.record.errors.to_hash(true) }
   end
 
   private
 
-  def claimable_profile(handle)
-    return nil if handle.blank?
-
-    profile = Profile.includes(:rank).find_by(instagram_handle: handle)
-    profile if profile&.claimable? &&
-      profile.invitations.where(status: %w[pending approved]).exists?
-  end
-
   def claim_profile_params
-    params.permit(:full_name, :phone_number, :email, :city, experience_preferences: [])
+    params.permit(:full_name, :phone_number, :email, :ville_principale, :ville_secondaire,
+      :followers_range, experience_preferences: [], languages: [])
   end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_06_12_000004) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_01_120002) do
   create_table "invitations", force: :cascade do |t|
     t.datetime "accepted_at"
     t.datetime "approved_at"
@@ -36,17 +36,20 @@ ActiveRecord::Schema[8.1].define(version: 2026_06_12_000004) do
 
   create_table "profiles", force: :cascade do |t|
     t.text "admin_notes"
-    t.string "city"
     t.datetime "created_at", null: false
     t.string "email"
     t.json "experience_preferences", default: [], null: false
+    t.string "followers_range"
     t.string "full_name"
     t.string "instagram_handle", null: false
+    t.json "languages", default: [], null: false
     t.string "phone_number"
     t.integer "rank_id"
     t.string "status", default: "invited", null: false
     t.datetime "updated_at", null: false
     t.integer "user_id"
+    t.string "ville_principale"
+    t.string "ville_secondaire"
     t.index ["instagram_handle"], name: "index_profiles_on_instagram_handle", unique: true
     t.index ["rank_id"], name: "index_profiles_on_rank_id"
     t.index ["status"], name: "index_profiles_on_status"

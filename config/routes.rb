@@ -9,7 +9,6 @@ Rails.application.routes.draw do
   post "login",  to: "sessions#create"
   delete "logout", to: "sessions#destroy"
 
-  get  "claim", to: "claims#show"
   post "claim", to: "claims#create"
 
   namespace :member do

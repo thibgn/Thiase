@@ -7,7 +7,7 @@ class ClaimFlowTest < ActionDispatch::IntegrationTest
       password: "secret-pass-1",
       password_confirmation: "secret-pass-1",
       full_name: "Lou",
-      city: "Paris",
+      ville_principale: "paris",
       experience_preferences: %w[club private]
     }
     assert_redirected_to member_profile_path
@@ -32,7 +32,7 @@ class ClaimFlowTest < ActionDispatch::IntegrationTest
         password_confirmation: "secret-pass-1"
       }
     end
-    assert_redirected_to claim_path
+    assert_redirected_to login_path
   end
 
   test "already claimed profile cannot be claimed again" do
@@ -43,7 +43,7 @@ class ClaimFlowTest < ActionDispatch::IntegrationTest
         password_confirmation: "secret-pass-1"
       }
     end
-    assert_redirected_to claim_path
+    assert_redirected_to login_path
   end
 
   test "short password is refused and nothing is created" do

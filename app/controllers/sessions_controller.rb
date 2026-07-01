@@ -5,7 +5,22 @@ class SessionsController < InertiaController
     if current_user
       redirect_to(current_user.admin? ? admin_profiles_path : member_profile_path)
     else
-      render inertia: "auth/login", props: { pending_handle: session[:pending_login_handle] }
+      claim_profile = Profile.claimable_by_handle(session[:claim_handle])
+      session.delete(:claim_handle) if session[:claim_handle] && claim_profile.nil?
+
+      render inertia: "auth/login", props: {
+        pending_handle: session[:pending_login_handle],
+        claim_profile: claim_profile && {
+          instagram_handle: claim_profile.instagram_handle,
+          full_name: claim_profile.full_name,
+          rank_name: claim_profile.rank&.name
+        },
+        experience_options: Profile::EXPERIENCE_OPTIONS,
+        cities: Profile::CITIES,
+        disabled_cities: Profile::DISABLED_CITIES,
+        languages: Profile::LANGUAGES,
+        follower_ranges: Profile::FOLLOWER_RANGES
+      }
     end
   end
 
@@ -28,6 +43,7 @@ class SessionsController < InertiaController
   def destroy
     sign_out
     session.delete(:pending_login_handle)
+    session.delete(:claim_handle)
     redirect_to login_path, notice: "Signed out."
   end
 
@@ -36,9 +52,15 @@ class SessionsController < InertiaController
   def identify_handle(user, handle)
     if user
       session[:pending_login_handle] = handle
+      session.delete(:claim_handle)
+      redirect_to login_path
+    elsif Profile.claimable_by_handle(handle)
+      session[:claim_handle] = handle
+      session.delete(:pending_login_handle)
       redirect_to login_path
     else
       session.delete(:pending_login_handle)
+      session.delete(:claim_handle)
       redirect_to login_path, inertia: { errors: { instagram_handle: [ "We didn't find You yet." ] } }
     end
   end

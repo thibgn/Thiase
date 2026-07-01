@@ -1,7 +1,14 @@
 import { Link } from '@inertiajs/react'
 import { MemberLayout } from '@/components/layouts'
 import { ButtonLink, SectionLabel, Divider, StatusChip, EmptyState } from '@/components/ui'
-import { EXPERIENCE_LABELS, INVITATION_STATUS_LABELS, formatDate } from '@/lib/labels'
+import {
+  EXPERIENCE_LABELS,
+  CITY_LABELS,
+  LANGUAGE_LABELS,
+  FOLLOWERS_RANGE_LABELS,
+  INVITATION_STATUS_LABELS,
+  formatDate,
+} from '@/lib/labels'
 import { RANK_GUIDES, type RankGuide } from '@/lib/ranks'
 import type { Profile, Quota, Invitation } from '@/types'
 
@@ -106,6 +113,7 @@ export default function MemberProfile({ profile, quota, sent_invitations }: Prop
   const preferences = profile.experience_preferences
     .map((key) => EXPERIENCE_LABELS[key]?.label ?? key)
     .join(' · ')
+  const spokenLanguages = profile.languages.map((key) => LANGUAGE_LABELS[key] ?? key).join(' · ')
   const rankGuide = profile.rank ? RANK_GUIDES[profile.rank.name] : null
 
   return (
@@ -142,9 +150,15 @@ export default function MemberProfile({ profile, quota, sent_invitations }: Prop
           </Link>
         </div>
         <div className="mt-3">
-          <DetailRow label="City" value={profile.city} />
+          <DetailRow label="Ville principale" value={profile.ville_principale ? CITY_LABELS[profile.ville_principale] ?? profile.ville_principale : null} />
+          <DetailRow label="Ville secondaire" value={profile.ville_secondaire ? CITY_LABELS[profile.ville_secondaire] ?? profile.ville_secondaire : null} />
           <DetailRow label="Email" value={profile.email} />
           <DetailRow label="Phone" value={profile.phone_number} />
+          <DetailRow
+            label="Followers"
+            value={profile.followers_range ? FOLLOWERS_RANGE_LABELS[profile.followers_range] ?? profile.followers_range : null}
+          />
+          <DetailRow label="Languages" value={spokenLanguages || null} />
           <DetailRow label="Experiences" value={preferences || null} />
         </div>
       </section>

@@ -4,6 +4,7 @@ member:
   instagram_handle: marin.member
   full_name: Marin
   status: active
+  ville_principale: paris
   experience_preferences: []
 
 junior:
@@ -11,6 +12,7 @@ junior:
   rank: menades
   instagram_handle: junior.member
   status: active
+  ville_principale: paris
   experience_preferences: []
 
 invited:

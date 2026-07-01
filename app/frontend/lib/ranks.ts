@@ -14,7 +14,7 @@ export const RANK_GUIDES: Record<string, RankGuide> = {
   Ménades: {
     description: 'You just arrived. The cortège begins.',
     unlocked: ['Restaurant', 'Brunch'],
-    locked: ['Club', 'Festival', 'Private', 'DJ Boost'],
+    locked: ['Club', 'Festival', 'Private', 'DJ Booth'],
     invitations: '1 per week',
     charis: null,
     next: 'Thyades',
@@ -30,11 +30,11 @@ export const RANK_GUIDES: Record<string, RankGuide> = {
   Thyades: {
     description: 'Initiated. Validated. Active.',
     unlocked: ['Restaurant', 'Brunch', 'Club', 'Festival'],
-    locked: ['Private', 'DJ Boost'],
+    locked: ['Private', 'DJ Booth'],
     invitations: '2 per week',
     charis: 'Recognition gifts, quarterly',
     next: 'Renegades',
-    nextPreview: 'Private and DJ Boost access, 3 invitations, hotel nights, VIP access, direct line',
+    nextPreview: 'Private and DJ Booth access, 3 invitations, hotel nights, VIP access, direct line',
     rise: [
       'Be reliable. Confirm, show up, never disappear.',
       'Your invitations reflect on you. Choose wisely.',
@@ -45,7 +45,7 @@ export const RANK_GUIDES: Record<string, RankGuide> = {
   },
   Renegades: {
     description: 'At the heart of the circle.',
-    unlocked: ['Restaurant', 'Brunch', 'Club', 'Festival', 'Private', 'DJ Boost'],
+    unlocked: ['Restaurant', 'Brunch', 'Club', 'Festival', 'Private', 'DJ Booth'],
     locked: [],
     invitations: '3 per week',
     charis: 'Hotel nights via partners, permanent VIP access',
@@ -59,23 +59,12 @@ export const RANK_GUIDES: Record<string, RankGuide> = {
   },
   Olympe: {
     description: 'Untouchable. The visible summit.',
-    unlocked: ['Restaurant', 'Brunch', 'Club', 'Festival', 'Private', 'DJ Boost'],
+    unlocked: ['Restaurant', 'Brunch', 'Club', 'Festival', 'Private', 'DJ Booth'],
     locked: [],
     invitations: 'Unlimited',
     charis: 'Annual retreat, birthday venue, travel, Charis Safety Fund access',
-    next: 'Thiase',
-    nextPreview: 'By invitation only.',
-    rise: null,
-  },
-  Thiase: {
-    description: 'You are Thiase.',
-    unlocked: [],
-    locked: [],
-    invitations: null,
-    charis: null,
     next: null,
     nextPreview: null,
     rise: null,
-    special: true,
   },
 }

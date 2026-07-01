@@ -18,10 +18,13 @@ export type Profile = {
   full_name: string | null
   phone_number: string | null
   email: string | null
-  city: string | null
+  ville_principale: string | null
+  ville_secondaire: string | null
   status: ProfileStatus
   admin_notes: string | null
   experience_preferences: string[]
+  languages: string[]
+  followers_range: string | null
   rank: Rank | null
   claimed: boolean
   created_at: string
