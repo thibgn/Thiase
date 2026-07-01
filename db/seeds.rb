@@ -20,19 +20,19 @@ RANKS.each do |attrs|
   rank.update!(attrs)
 end
 
-admin_password = ENV.fetch("SEED_ADMIN_PASSWORD", "thiase-demo-admin")
-admin = User.find_or_initialize_by(instagram_handle: "thiase.admin")
+admin_password = ENV.fetch("SEED_ADMIN_PASSWORD", "password")
+admin = User.find_or_initialize_by(instagram_handle: "marin")
 admin.update!(role: "admin", password: admin_password, password_confirmation: admin_password)
 
 # A claimed, active member to log in with directly.
-member_password = ENV.fetch("SEED_MEMBER_PASSWORD", "thiase-demo-member")
-member_user = User.find_or_initialize_by(instagram_handle: "marin.olympe")
+member_password = ENV.fetch("SEED_MEMBER_PASSWORD", "password")
+member_user = User.find_or_initialize_by(instagram_handle: "thib")
 member_user.update!(role: "profile", password: member_password, password_confirmation: member_password)
 
-member_profile = Profile.find_or_initialize_by(instagram_handle: "marin.olympe")
+member_profile = Profile.find_or_initialize_by(instagram_handle: "thib")
 member_profile.update!(
   user: member_user,
-  full_name: "Marin",
+  full_name: "Thibaud",
   ville_principale: "paris",
   status: "active",
   rank: Rank.find_by!(name: "Olympe"),
@@ -58,6 +58,6 @@ member_profile.update!(
 end
 
 puts "Seeded #{Rank.count} ranks, #{User.count} users, #{Profile.count} profiles, #{Invitation.count} invitations."
-puts "Admin login:  thiase.admin / #{admin_password == 'thiase-demo-admin' ? 'thiase-demo-admin' : '(from SEED_ADMIN_PASSWORD)'}"
-puts "Member login: marin.olympe / #{member_password == 'thiase-demo-member' ? 'thiase-demo-member' : '(from SEED_MEMBER_PASSWORD)'}"
+puts "Admin login:  marin / #{admin_password == 'password' ? 'password' : '(from SEED_ADMIN_PASSWORD)'}"
+puts "Member login: thib / #{member_password == 'password' ? 'password' : '(from SEED_MEMBER_PASSWORD)'}"
 puts "Claimable invited handles: lou.menade, noe.thyade"
