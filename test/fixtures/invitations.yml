@@ -14,3 +14,13 @@ pending_request:
   status: pending
   source: user
   requires_admin_approval: true
+
+partner_invite:
+  instagram_handle: riva.collective
+  invitee_role: partner
+  status: approved
+  source: admin
+  requires_admin_approval: false
+  approved_at: <%= Time.current %>
+  approved_by: admin
+  created_by: admin

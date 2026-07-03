@@ -16,8 +16,29 @@ Rails.application.routes.draw do
     resources :invitations, only: %i[new create]
   end
 
+  namespace :partner do
+    post "claim", to: "claims#create"
+
+    root "dashboard#show"
+
+    resources :venues, only: %i[index create show update] do
+      member do
+        patch :toggle_status
+      end
+      resources :experiences, controller: "granted_experiences", only: %i[create destroy]
+    end
+  end
+
   namespace :admin do
     resources :profiles, only: %i[index new create show update]
+    resources :partners, only: %i[index new create] do
+      member do
+        post :act_as
+      end
+      collection do
+        delete :stop_acting
+      end
+    end
     resources :invitations, only: %i[index] do
       member do
         patch :approve

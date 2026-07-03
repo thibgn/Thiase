@@ -39,6 +39,55 @@ member_profile.update!(
   experience_preferences: %w[club private dj_booth],
 )
 
+# A partner (venue owner) — logs in at the shared door (/).
+partner_password = ENV.fetch("SEED_PARTNER_PASSWORD", "password")
+partner = User.find_or_initialize_by(instagram_handle: "aurige.group")
+partner.update!(role: "partner", password: partner_password, password_confirmation: partner_password)
+
+PARTNER_VENUES = [
+  { name: "Maison Aurige", city: "paris", kind: "restaurant", experiences: [
+    { time_slot: "dinner", offers: { "food" => true, "drink" => true },
+      desired_profiles: %w[international premium], people_per_day: { "tue" => 2, "wed" => 2, "thu" => 4 } },
+    { time_slot: "lunch", offers: { "food" => true },
+      desired_profiles: %w[regularity], people_per_day: { "wed" => 2, "fri" => 2 } }
+  ] },
+  { name: "Le Vantage", city: "paris", kind: "rooftop", experiences: [
+    { time_slot: "golden_hour", offers: { "drink" => true, "entry" => true },
+      desired_profiles: %w[international social_proof], people_per_day: { "thu" => 4, "fri" => 6, "sat" => 6 } },
+    { time_slot: "night", offers: { "entry" => true, "transport" => true },
+      desired_profiles: %w[premium discretion], people_per_day: { "fri" => 6, "sat" => 8 } }
+  ] },
+  { name: "Villa Ondine", city: "st_tropez", kind: "beach_club", experiences: [
+    { time_slot: "afternoon", offers: { "food" => true, "drink" => true, "entry" => true },
+      desired_profiles: %w[international social_proof], people_per_day: { "sat" => 6, "sun" => 6 } }
+  ] }
+].freeze
+
+PARTNER_VENUES.each do |attrs|
+  venue = Venue.find_or_initialize_by(partner_user: partner, name: attrs[:name])
+  venue.update!(city: attrs[:city], kind: attrs[:kind])
+
+  attrs[:experiences].each do |exp_attrs|
+    experience = venue.granted_experiences.find_or_initialize_by(time_slot: exp_attrs[:time_slot])
+    next if experience.persisted? # don't overwrite a partner's edits on redeploy
+
+    experience.update!(exp_attrs)
+  end
+end
+
+# An invited partner waiting to claim their access (try it at /).
+unless User.exists?(instagram_handle: "riva.collective") || Invitation.open_for("riva.collective").exists?
+  Invitation.create!(
+    instagram_handle: "riva.collective",
+    invitee_role: "partner",
+    source: "admin",
+    status: "approved",
+    approved_at: Time.current,
+    approved_by: admin,
+    created_by: admin,
+  )
+end
+
 # Invited profiles waiting to be claimed (try the claim flow with these handles).
 %w[lou.menade noe.thyade].each do |handle|
   profile = Profile.find_or_initialize_by(instagram_handle: handle)
@@ -57,7 +106,8 @@ member_profile.update!(
   )
 end
 
-puts "Seeded #{Rank.count} ranks, #{User.count} users, #{Profile.count} profiles, #{Invitation.count} invitations."
+puts "Seeded #{Rank.count} ranks, #{User.count} users, #{Profile.count} profiles, #{Invitation.count} invitations, #{Venue.count} venues."
 puts "Admin login:  marin / #{admin_password == 'password' ? 'password' : '(from SEED_ADMIN_PASSWORD)'}"
 puts "Member login: thib / #{member_password == 'password' ? 'password' : '(from SEED_MEMBER_PASSWORD)'}"
-puts "Claimable invited handles: lou.menade, noe.thyade"
+puts "Partner login (/): aurige.group / #{partner_password == 'password' ? 'password' : '(from SEED_PARTNER_PASSWORD)'}"
+puts "Claimable invited handles: lou.menade, noe.thyade (members) · riva.collective (partner)"

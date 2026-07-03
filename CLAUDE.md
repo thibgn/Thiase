@@ -25,7 +25,7 @@ There is no JS test runner — `npm run check` (TypeScript) is the only frontend
 
 ## Demo credentials (seeded, not secrets)
 
-Admin `thiase.admin` / `thiase-demo-admin`; member `marin.olympe` / `thiase-demo-member`. Claimable invited handles for `/claim`: `lou.menade`, `noe.thyade`. Override in prod with `SEED_ADMIN_PASSWORD` / `SEED_MEMBER_PASSWORD`.
+Admin `thiase.admin` / `thiase-demo-admin`; member `marin.olympe` / `thiase-demo-member`; partner `aurige.group` (everyone logs in at the shared door `/`). Claimable invited handles for `/claim`: `lou.menade`, `noe.thyade`. Override in prod with `SEED_ADMIN_PASSWORD` / `SEED_MEMBER_PASSWORD` / `SEED_PARTNER_PASSWORD`.
 
 ## Architecture
 
@@ -33,14 +33,15 @@ Admin `thiase.admin` / `thiase-demo-admin`; member `marin.olympe` / `thiase-demo
 
 **`InertiaController` is the shared base** (subclass it, not `ApplicationController`, for any page-rendering controller). It defines:
 - `inertia_share` for `flash` and `auth` (current user + profile) — available on every page as shared props.
-- `serialize_profile` / `serialize_invitation` / `serialize_rank` — the canonical JSON shapes sent to the frontend. **Keep these in sync with the TypeScript types in `app/frontend/types/index.ts`** whenever you change what's serialized.
+- `serialize_profile` / `serialize_invitation` / `serialize_rank` / `serialize_venue` / `serialize_granted_experience` — the canonical JSON shapes sent to the frontend. **Keep these in sync with the TypeScript types in `app/frontend/types/index.ts`** whenever you change what's serialized.
 
-**Authentication** (`app/controllers/concerns/authentication.rb`) is session-based via `has_secure_password`. `Current.user` / `Current.profile` (`app/models/current.rb`) hold the request-scoped identity. Use the `require_authentication` / `require_admin` / `require_member` before-actions to gate controllers; they redirect rather than raise.
+**Authentication** (`app/controllers/concerns/authentication.rb`) is session-based via `has_secure_password`. `Current.user` / `Current.profile` (`app/models/current.rb`) hold the request-scoped identity. Use the `require_authentication` / `require_admin` / `require_member` / `require_partner` before-actions to gate controllers; they redirect rather than raise (`home_path_for(user)` picks the right area per role).
 
-**Three audiences, three route namespaces:**
+**Four audiences, four route namespaces:**
 - public/auth — `sessions` (login at `/`), `claims` (`/claim`)
 - `member/*` — a claimed member's own profile + outgoing invitations
 - `admin/*` — profile management and the invitation approval queue
+- `partner/*` — venue owners (role `partner`; sign in at the shared door `/` like everyone else) configure per-venue weekly "granted experiences": `Venue` ⟷ `GrantedExperience` (one per `time_slot` per venue; `offers`/`desired_profiles`/`people_per_day` JSON). Admins invite partners from `admin/partners` (an `Invitation` with `invitee_role: "partner"`; the invitee claims by handle + password at the shared login `/`), and can enter any partner's portal in godmode via `session[:acting_partner_id]` (`Partner::BaseController#portal_partner`).
 
 ### Domain model and the core loop
 

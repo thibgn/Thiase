@@ -12,3 +12,13 @@ junior:
   instagram_handle: junior.member
   password_digest: <%= BCrypt::Password.create("password123") %>
   role: profile
+
+partner:
+  instagram_handle: aurige.group
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  role: partner
+
+other_partner:
+  instagram_handle: ondine.group
+  password_digest: <%= BCrypt::Password.create("password123") %>
+  role: partner

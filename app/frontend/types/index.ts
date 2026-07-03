@@ -43,6 +43,7 @@ export type Invitation = {
   instagram_handle: string
   status: InvitationStatus
   source: 'admin' | 'user'
+  invitee_role: 'profile' | 'partner'
   requires_admin_approval: boolean
   invited_by: { id: number; instagram_handle: string; full_name: string | null } | null
   created_at: string
@@ -56,12 +57,53 @@ export type Quota = {
   remaining: number
 }
 
+export type VenueKind = 'restaurant' | 'rooftop' | 'club' | 'beach_club' | 'hotel' | 'private_address'
+
+export type VenueStatus = 'active' | 'paused'
+
+export type TimeSlot = 'morning' | 'lunch' | 'afternoon' | 'golden_hour' | 'dinner' | 'night'
+
+export type OfferKey = 'food' | 'drink' | 'entry' | 'transport'
+
+export type DesiredProfileKey = 'international' | 'social_proof' | 'regularity' | 'discretion' | 'premium'
+
+export type DayKey = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun'
+
+export type GrantedExperience = {
+  id: number
+  time_slot: TimeSlot
+  offers: Partial<Record<OfferKey, boolean>>
+  desired_profiles: DesiredProfileKey[]
+  people_per_day: Partial<Record<DayKey, number>>
+  weekly_granted: number
+}
+
+export type Venue = {
+  id: number
+  name: string
+  city: string
+  kind: VenueKind
+  status: VenueStatus
+  weekly_granted: number
+  experiences_count: number
+  experiences?: GrantedExperience[]
+}
+
 export type Auth = {
-  user: { id: number; instagram_handle: string; role: 'admin' | 'profile' }
+  user: { id: number; instagram_handle: string; role: 'admin' | 'profile' | 'partner' }
   profile: { id: number; full_name: string | null; instagram_handle: string } | null
 } | null
+
+export type PartnerAccount = {
+  id: number
+  instagram_handle: string
+  venues_count: number
+  weekly_granted: number
+  created_at: string
+}
 
 export type SharedProps = {
   auth: Auth
   flash: FlashData
+  godmode?: { instagram_handle: string } | null
 }

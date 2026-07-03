@@ -33,15 +33,25 @@ module Authentication
     if current_user.nil?
       redirect_to login_path, alert: "Please sign in."
     elsif !current_user.admin?
-      redirect_to member_profile_path, alert: "This area is reserved."
+      redirect_to home_path_for(current_user), alert: "This area is reserved."
     end
   end
 
   def require_member
     if current_user.nil?
       redirect_to login_path, alert: "Please sign in."
-    elsif current_user.admin?
-      redirect_to admin_profiles_path
+    elsif current_user.role != "profile"
+      redirect_to home_path_for(current_user)
+    end
+  end
+
+  def home_path_for(user)
+    if user.admin?
+      admin_profiles_path
+    elsif user.partner?
+      partner_root_path
+    else
+      member_profile_path
     end
   end
 end

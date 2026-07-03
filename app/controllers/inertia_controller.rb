@@ -48,12 +48,38 @@ class InertiaController < ApplicationController
     }
   end
 
+  def serialize_venue(venue, experiences: false)
+    payload = {
+      id: venue.id,
+      name: venue.name,
+      city: venue.city,
+      kind: venue.kind,
+      status: venue.status,
+      weekly_granted: venue.weekly_granted,
+      experiences_count: venue.granted_experiences.size
+    }
+    payload[:experiences] = venue.granted_experiences.map { |exp| serialize_granted_experience(exp) } if experiences
+    payload
+  end
+
+  def serialize_granted_experience(experience)
+    {
+      id: experience.id,
+      time_slot: experience.time_slot,
+      offers: experience.offers,
+      desired_profiles: experience.desired_profiles,
+      people_per_day: experience.people_per_day,
+      weekly_granted: experience.weekly_granted
+    }
+  end
+
   def serialize_invitation(invitation)
     {
       id: invitation.id,
       instagram_handle: invitation.instagram_handle,
       status: invitation.status,
       source: invitation.source,
+      invitee_role: invitation.invitee_role,
       requires_admin_approval: invitation.requires_admin_approval,
       invited_by: invitation.invited_by_profile&.then { |p|
         { id: p.id, instagram_handle: p.instagram_handle, full_name: p.full_name }

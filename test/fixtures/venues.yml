@@ -1,0 +1,20 @@
+aurige:
+  partner_user: partner
+  name: Maison Aurige
+  city: paris
+  kind: restaurant
+  status: active
+
+vantage:
+  partner_user: partner
+  name: Le Vantage
+  city: paris
+  kind: rooftop
+  status: active
+
+other_venue:
+  partner_user: other_partner
+  name: Villa Ondine
+  city: st_tropez
+  kind: beach_club
+  status: active

@@ -10,7 +10,19 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_01_120002) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_03_000002) do
+  create_table "granted_experiences", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.json "desired_profiles", default: [], null: false
+    t.json "offers", default: {}, null: false
+    t.json "people_per_day", default: {}, null: false
+    t.string "time_slot", null: false
+    t.datetime "updated_at", null: false
+    t.integer "venue_id", null: false
+    t.index ["venue_id", "time_slot"], name: "index_granted_experiences_on_venue_id_and_time_slot", unique: true
+    t.index ["venue_id"], name: "index_granted_experiences_on_venue_id"
+  end
+
   create_table "invitations", force: :cascade do |t|
     t.datetime "accepted_at"
     t.datetime "approved_at"
@@ -20,6 +32,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_01_120002) do
     t.datetime "expires_at"
     t.string "instagram_handle", null: false
     t.integer "invited_by_profile_id"
+    t.string "invitee_role", default: "profile", null: false
     t.integer "profile_id"
     t.boolean "requires_admin_approval", default: false, null: false
     t.string "source", default: "admin", null: false
@@ -29,6 +42,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_01_120002) do
     t.index ["created_by_id"], name: "index_invitations_on_created_by_id"
     t.index ["instagram_handle"], name: "index_invitations_on_instagram_handle"
     t.index ["invited_by_profile_id"], name: "index_invitations_on_invited_by_profile_id"
+    t.index ["invitee_role"], name: "index_invitations_on_invitee_role"
     t.index ["profile_id"], name: "index_invitations_on_profile_id"
     t.index ["source"], name: "index_invitations_on_source"
     t.index ["status"], name: "index_invitations_on_status"
@@ -76,10 +90,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_01_120002) do
     t.index ["instagram_handle"], name: "index_users_on_instagram_handle", unique: true
   end
 
+  create_table "venues", force: :cascade do |t|
+    t.string "city", null: false
+    t.datetime "created_at", null: false
+    t.string "kind", null: false
+    t.string "name", null: false
+    t.integer "partner_user_id", null: false
+    t.string "status", default: "active", null: false
+    t.datetime "updated_at", null: false
+    t.index ["partner_user_id"], name: "index_venues_on_partner_user_id"
+  end
+
+  add_foreign_key "granted_experiences", "venues"
   add_foreign_key "invitations", "profiles"
   add_foreign_key "invitations", "profiles", column: "invited_by_profile_id"
   add_foreign_key "invitations", "users", column: "approved_by_id"
   add_foreign_key "invitations", "users", column: "created_by_id"
   add_foreign_key "profiles", "ranks"
   add_foreign_key "profiles", "users"
+  add_foreign_key "venues", "users", column: "partner_user_id"
 end

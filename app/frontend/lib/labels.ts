@@ -52,6 +52,54 @@ export const INVITATION_STATUS_LABELS: Record<string, string> = {
   revoked: 'Revoked',
 }
 
+export const VENUE_KIND_LABELS: Record<string, string> = {
+  restaurant: 'Restaurant',
+  rooftop: 'Rooftop',
+  club: 'Club',
+  beach_club: 'Beach club',
+  hotel: 'Hotel',
+  private_address: 'Private address',
+}
+
+export const VENUE_STATUS_LABELS: Record<string, string> = {
+  active: 'Active',
+  paused: 'Paused',
+}
+
+export const TIME_SLOT_LABELS: Record<string, string> = {
+  morning: 'Morning',
+  lunch: 'Lunch',
+  afternoon: 'Afternoon',
+  golden_hour: 'Golden hour',
+  dinner: 'Dinner',
+  night: 'Night',
+}
+
+export const OFFER_LABELS: Record<string, { label: string; hint: string }> = {
+  food: { label: 'Food', hint: 'Table & menu' },
+  drink: { label: 'Drink', hint: 'Bar & bottles' },
+  entry: { label: 'Entry', hint: 'Door & guest list' },
+  transport: { label: 'Transport', hint: 'Car & driver' },
+}
+
+export const DESIRED_PROFILE_LABELS: Record<string, { label: string; hint: string }> = {
+  international: { label: 'International', hint: 'Multilingual, from elsewhere' },
+  social_proof: { label: 'Social proof', hint: 'A following that carries' },
+  regularity: { label: 'Regularity', hint: 'Returns often, familiar' },
+  discretion: { label: 'Discretion', hint: 'Present, never performing' },
+  premium: { label: 'Premium', hint: 'The inner circle only' },
+}
+
+export const DAY_LABELS: Record<string, string> = {
+  mon: 'Mon',
+  tue: 'Tue',
+  wed: 'Wed',
+  thu: 'Thu',
+  fri: 'Fri',
+  sat: 'Sat',
+  sun: 'Sun',
+}
+
 export function formatDate(iso: string | null): string {
   if (!iso) return '—'
   return new Date(iso).toLocaleDateString('en-GB', {

@@ -1,9 +1,10 @@
 class User < ApplicationRecord
-  ROLES = %w[admin profile].freeze
+  ROLES = %w[admin profile partner].freeze
 
   has_secure_password
 
   has_one :profile, dependent: :nullify
+  has_many :venues, foreign_key: :partner_user_id, inverse_of: :partner_user, dependent: :destroy
 
   normalizes :instagram_handle, with: ->(handle) { handle.to_s.strip.delete_prefix("@").downcase }
 
@@ -13,4 +14,6 @@ class User < ApplicationRecord
   validates :password, length: { minimum: 8 }, allow_nil: true
 
   def admin? = role == "admin"
+
+  def partner? = role == "partner"
 end
