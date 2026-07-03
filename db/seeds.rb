@@ -91,10 +91,15 @@ end
 # Invited profiles waiting to be claimed (try the claim flow with these handles).
 %w[lou.menade noe.thyade].each do |handle|
   profile = Profile.find_or_initialize_by(instagram_handle: handle)
-  profile.update!(status: profile.user_id ? profile.status : "invited",
-    rank: profile.rank || Rank.entry_rank)
 
-  next if profile.invitations.exists? || profile.user_id
+  # If this handle was already claimed in this environment, leave the real
+  # profile untouched — never reset it back to "invited" (and never trip the
+  # stricter profile validations against legacy data).
+  next if profile.user_id
+
+  profile.update!(status: "invited", rank: profile.rank || Rank.entry_rank)
+
+  next if profile.invitations.exists?
 
   profile.invitations.create!(
     instagram_handle: handle,
