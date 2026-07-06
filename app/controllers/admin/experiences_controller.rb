@@ -59,7 +59,8 @@ module Admin
         days: week_days.map do |date|
           { key: GrantedExperience::DAY_KEYS[(date.wday + 6) % 7],
             date: date.iso8601,
-            label: "#{date.strftime('%a')} #{date.day}",
+            weekday: date.strftime("%a"),
+            day: date.day,
             today: date == Date.current }
         end
       }

@@ -40,8 +40,12 @@ type Week = {
   prev: string
   next: string
   label: string
-  days: { key: string; date: string; label: string; today: boolean }[]
+  days: { key: string; date: string; weekday: string; day: number; today: boolean }[]
 }
+
+// One shared grid template so the header row and every venue row line up. The
+// label column narrows on mobile; the seven day columns share the rest.
+const GRID_COLS = 'grid-cols-[112px_repeat(7,minmax(0,1fr))] md:grid-cols-[200px_repeat(7,minmax(0,1fr))]'
 
 type Props = {
   cities: string[]
@@ -82,7 +86,7 @@ export default function AdminExperiences(props: Props) {
   const activeRow = selected ? rows[selected.row] : null
 
   return (
-    <AdminLayout title="Experiences" active="experiences" pendingCount={props.pending_invitations_count} wide>
+    <AdminLayout title="Experiences" active="experiences" pendingCount={props.pending_invitations_count}>
       <div className="flex items-stretch">
         <div className="min-w-0 flex-1">
           {/* Header block */}
@@ -136,19 +140,17 @@ export default function AdminExperiences(props: Props) {
           </div>
 
           {/* Day header */}
-          <div
-            className="mt-6 grid border-b border-line"
-            style={{ gridTemplateColumns: '200px repeat(7, 1fr)' }}
-          >
+          <div className={`mt-6 grid border-b border-line ${GRID_COLS}`}>
             <div />
             {week.days.map((day) => (
               <div
                 key={day.key}
-                className={`pb-2.5 text-center text-[10px] uppercase tracking-[0.16em] ${
+                className={`flex flex-col items-center gap-0.5 pb-2.5 text-[10px] uppercase tracking-[0.14em] md:flex-row md:justify-center md:gap-1 md:tracking-[0.16em] ${
                   day.today ? 'text-ink' : 'text-muted'
                 }`}
               >
-                {day.label}
+                <span>{day.weekday}</span>
+                <span className={day.today ? 'text-ink' : 'text-whisper md:text-muted'}>{day.day}</span>
               </div>
             ))}
           </div>
@@ -162,15 +164,16 @@ export default function AdminExperiences(props: Props) {
             rows.map((row, rowIndex) => (
               <div
                 key={row.granted_experience_id}
-                className="grid"
+                className={`grid ${GRID_COLS}`}
                 style={{
-                  gridTemplateColumns: '200px repeat(7, 1fr)',
                   borderTop: `1px solid ${row.first ? 'var(--color-line)' : 'var(--color-line-faint)'}`,
                 }}
               >
-                <div className="py-3 pr-3">
-                  <div className="font-display text-[15px] italic text-ink">{row.venue.name}</div>
-                  <div className="mt-0.5 text-[10px] uppercase tracking-[0.14em] text-muted">
+                <div className="py-3 pr-2 md:pr-3">
+                  <div className="font-display text-[13px] italic leading-tight text-ink md:text-[15px]">
+                    {row.venue.name}
+                  </div>
+                  <div className="mt-0.5 text-[9px] uppercase tracking-[0.12em] text-muted md:text-[10px] md:tracking-[0.14em]">
                     {TIME_SLOT_LABELS[row.time_slot]}
                   </div>
                 </div>
@@ -303,12 +306,17 @@ function AssignmentPanel({
   const cityLabel = CITY_LABELS[city] ?? city
 
   return (
-    <div
-      className="flex w-[396px] flex-none flex-col border-l border-line bg-paper px-[30px] pb-7 pt-8"
-      style={{ boxShadow: '-24px 0 60px rgba(12,11,9,0.05)' }}
-    >
-      <div className="flex items-baseline justify-between">
-        <span className="text-[11px] uppercase tracking-[0.18em] text-muted">Assignment</span>
+    <>
+      {/* Backdrop for the mobile bottom sheet — a sidebar has none. */}
+      <div className="fixed inset-0 z-40 bg-ink/20 lg:hidden" onClick={onClose} aria-hidden />
+      <div
+        className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85vh] flex-col overflow-y-auto rounded-t-2xl border-t border-line bg-paper px-6 pb-8 pt-4 shadow-[0_-20px_60px_rgba(12,11,9,0.15)] lg:static lg:z-auto lg:max-h-none lg:w-[396px] lg:flex-none lg:overflow-visible lg:rounded-none lg:border-t-0 lg:border-l lg:px-[30px] lg:pb-7 lg:pt-8 lg:shadow-[-24px_0_60px_rgba(12,11,9,0.05)]"
+        role="dialog"
+        aria-label="Assignment"
+      >
+        <div className="mx-auto mb-3 h-1 w-10 shrink-0 rounded-full bg-line lg:hidden" />
+        <div className="flex items-baseline justify-between">
+          <span className="text-[11px] uppercase tracking-[0.18em] text-muted">Assignment</span>
         <button
           type="button"
           onClick={onClose}
@@ -421,7 +429,8 @@ function AssignmentPanel({
           })
         )}
       </div>
-    </div>
+      </div>
+    </>
   )
 }
 
