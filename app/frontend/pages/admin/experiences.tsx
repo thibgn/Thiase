@@ -11,6 +11,22 @@ import {
 } from '@/lib/labels'
 import type { DesiredProfileKey, OfferKey, TimeSlot } from '@/types'
 
+// Revised per design options 1a (desktop panel) and 5a (mobile) — see
+// design_handoff_experiences/README.md § "Revision — panel placement & mobile".
+//
+// What changed vs the first implementation:
+// - The assignment panel is no longer rendered inside the content area. It is
+//   passed to AdminLayout as `aside`, making it a full-height sibling of the
+//   whole page (header → footer, flush right), exactly as drawn in 1a.
+// - The page passes `wide` so the shell is always 1440px: the frame doesn't
+//   jump when the panel opens; only the grid reflows (push, not overlay).
+// - Mobile: the week grid lives in its own overflow-x-auto container
+//   (min-width 544px, columns 96px + 7 × minmax(64px, 1fr)) with the venue
+//   column pinned (sticky left, paper background). Day headers stay on one
+//   line; counts are whitespace-nowrap. The page itself never scrolls
+//   sideways (the tab nav fix lives in layouts.tsx).
+// - The bottom-sheet behavior on mobile is unchanged.
+
 type Cell = { date: string; capacity: number; accepted: number; pending: number }
 type Row = {
   granted_experience_id: number
@@ -43,9 +59,10 @@ type Week = {
   days: { key: string; date: string; weekday: string; day: number; today: boolean }[]
 }
 
-// One shared grid template so the header row and every venue row line up. The
-// label column narrows on mobile; the seven day columns share the rest.
-const GRID_COLS = 'grid-cols-[112px_repeat(7,minmax(0,1fr))] md:grid-cols-[200px_repeat(7,minmax(0,1fr))]'
+// One shared grid template so the header row and every venue row line up.
+// Mobile: fixed-ish columns inside a horizontal scroll container (the wrapper
+// enforces min-w-[544px]); desktop: 200px label + seven fluid columns.
+const GRID_COLS = 'grid-cols-[96px_repeat(7,minmax(64px,1fr))] md:grid-cols-[200px_repeat(7,minmax(0,1fr))]'
 
 type Props = {
   cities: string[]
@@ -86,71 +103,94 @@ export default function AdminExperiences(props: Props) {
   const activeRow = selected ? rows[selected.row] : null
 
   return (
-    <AdminLayout title="Experiences" active="experiences" pendingCount={props.pending_invitations_count}>
-      <div className="flex items-stretch">
-        <div className="min-w-0 flex-1">
-          {/* Header block */}
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h1 className="font-display text-h2 italic text-ink">Experiences</h1>
-              <p className="mt-1 text-body-sm text-muted">
-                {venues_granting === 0
-                  ? 'No addresses are granting here this week'
-                  : `${venues_granting} ${venues_granting === 1 ? 'address is' : 'addresses are'} granting this week`}
-              </p>
-            </div>
-            <div className="flex items-baseline gap-2.5 pb-0.5">
-              <button
-                type="button"
-                aria-label="Previous week"
-                onClick={() => navigate({ city, week: week.prev })}
-                className="min-h-[44px] cursor-pointer px-1 text-body-sm text-whisper hover:text-ink"
-              >
-                ‹
-              </button>
-              <span className="text-body-sm tracking-[0.04em] text-ink">Week of {week.label}</span>
-              <button
-                type="button"
-                aria-label="Next week"
-                onClick={() => navigate({ city, week: week.next })}
-                className="min-h-[44px] cursor-pointer px-1 text-body-sm text-whisper hover:text-ink"
-              >
-                ›
-              </button>
-            </div>
-          </div>
+    <AdminLayout
+      title="Experiences"
+      active="experiences"
+      pendingCount={props.pending_invitations_count}
+      wide
+      aside={
+        activeRow && selected ? (
+          <AssignmentPanel
+            row={activeRow}
+            date={selected.date}
+            city={city}
+            invitations={invitations}
+            members={members}
+            query={query}
+            setQuery={setQuery}
+            context={context}
+            mutationOpts={mutationOpts}
+            onClose={() => setSelected(null)}
+          />
+        ) : undefined
+      }
+    >
+      {/* Header block */}
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 className="font-display text-h2 italic text-ink">Experiences</h1>
+          <p className="mt-1 text-body-sm text-muted">
+            {venues_granting === 0
+              ? 'No addresses are granting here this week'
+              : `${venues_granting} ${venues_granting === 1 ? 'address is' : 'addresses are'} granting this week`}
+          </p>
+        </div>
+        <div className="flex items-baseline gap-2.5 pb-0.5">
+          <button
+            type="button"
+            aria-label="Previous week"
+            onClick={() => navigate({ city, week: week.prev })}
+            className="min-h-[44px] cursor-pointer px-1 text-body-sm text-whisper hover:text-ink"
+          >
+            ‹
+          </button>
+          <span className="text-body-sm tracking-[0.04em] text-ink">Week of {week.label}</span>
+          <button
+            type="button"
+            aria-label="Next week"
+            onClick={() => navigate({ city, week: week.next })}
+            className="min-h-[44px] cursor-pointer px-1 text-body-sm text-whisper hover:text-ink"
+          >
+            ›
+          </button>
+        </div>
+      </div>
 
-          {/* City tabs */}
-          <div className="mt-5 flex gap-6 border-b border-line">
-            {cities.map((c) => {
-              const current = c === city
-              return (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => !current && navigate({ city: c, week: week.start })}
-                  className={`-mb-px border-b pb-2.5 text-[11px] uppercase tracking-[0.16em] transition-colors ${
-                    current ? 'border-ink text-ink' : 'cursor-pointer border-transparent text-whisper hover:text-ink'
-                  }`}
-                >
-                  {CITY_LABELS[c] ?? c}
-                </button>
-              )
-            })}
-          </div>
+      {/* City tabs — scroll sideways rather than widening the page */}
+      <div className="mt-5 flex gap-5 overflow-x-auto border-b border-line sm:gap-6">
+        {cities.map((c) => {
+          const current = c === city
+          return (
+            <button
+              key={c}
+              type="button"
+              onClick={() => !current && navigate({ city: c, week: week.start })}
+              className={`-mb-px flex-none whitespace-nowrap border-b pb-2.5 text-[11px] uppercase tracking-[0.16em] transition-colors ${
+                current ? 'border-ink text-ink' : 'cursor-pointer border-transparent text-whisper hover:text-ink'
+              }`}
+            >
+              {CITY_LABELS[c] ?? c}
+            </button>
+          )
+        })}
+      </div>
 
+      {/* Week grid — its own horizontal scroll container on mobile so the
+          page never scrolls sideways. Venue column pinned via sticky. */}
+      <div className="mt-6 overflow-x-auto md:overflow-visible">
+        <div className="min-w-[544px] md:min-w-0">
           {/* Day header */}
-          <div className={`mt-6 grid border-b border-line ${GRID_COLS}`}>
-            <div />
+          <div className={`grid border-b border-line ${GRID_COLS}`}>
+            <div className="sticky left-0 z-[1] bg-paper md:static" />
             {week.days.map((day) => (
               <div
                 key={day.key}
-                className={`flex flex-col items-center gap-0.5 pb-2.5 text-[10px] uppercase tracking-[0.14em] md:flex-row md:justify-center md:gap-1 md:tracking-[0.16em] ${
+                className={`flex items-baseline justify-center gap-1 whitespace-nowrap pb-2.5 text-[10px] uppercase tracking-[0.12em] md:tracking-[0.16em] ${
                   day.today ? 'text-ink' : 'text-muted'
                 }`}
               >
                 <span>{day.weekday}</span>
-                <span className={day.today ? 'text-ink' : 'text-whisper md:text-muted'}>{day.day}</span>
+                <span className={day.today ? 'text-ink' : 'text-muted'}>{day.day}</span>
               </div>
             ))}
           </div>
@@ -169,7 +209,7 @@ export default function AdminExperiences(props: Props) {
                   borderTop: `1px solid ${row.first ? 'var(--color-line)' : 'var(--color-line-faint)'}`,
                 }}
               >
-                <div className="py-3 pr-2 md:pr-3">
+                <div className="sticky left-0 z-[1] bg-paper py-3 pr-2 md:static md:bg-transparent md:pr-3">
                   <div className="font-display text-[13px] italic leading-tight text-ink md:text-[15px]">
                     {row.venue.name}
                   </div>
@@ -199,13 +239,15 @@ export default function AdminExperiences(props: Props) {
                         <span className="text-[15px] text-[#DBD5CC]">—</span>
                       ) : (
                         <>
-                          <span className={`text-[15px] tracking-[0.04em] ${full ? 'text-whisper' : 'text-ink'}`}>
+                          <span
+                            className={`whitespace-nowrap text-[15px] tracking-[0.04em] ${full ? 'text-whisper' : 'text-ink'}`}
+                          >
                             {cell.accepted} / {cell.capacity}
                           </span>
                           <span
-                            className={`min-h-[14px] text-[10px] tracking-[0.1em] text-whisper ${full ? 'italic' : ''}`}
+                            className={`min-h-[14px] whitespace-nowrap text-[10px] tracking-[0.1em] text-whisper ${full ? 'italic' : ''}`}
                           >
-                            {full ? 'complet' : cell.pending > 0 ? `${cell.pending} pending` : ' '}
+                            {full ? 'complet' : cell.pending > 0 ? `${cell.pending} pending` : ' '}
                           </span>
                         </>
                       )}
@@ -217,21 +259,6 @@ export default function AdminExperiences(props: Props) {
           )}
           <div className="border-t border-line" />
         </div>
-
-        {activeRow && selected && (
-          <AssignmentPanel
-            row={activeRow}
-            date={selected.date}
-            city={city}
-            invitations={invitations}
-            members={members}
-            query={query}
-            setQuery={setQuery}
-            context={context}
-            mutationOpts={mutationOpts}
-            onClose={() => setSelected(null)}
-          />
-        )}
       </div>
     </AdminLayout>
   )
@@ -307,8 +334,10 @@ function AssignmentPanel({
 
   return (
     <>
-      {/* Backdrop for the mobile bottom sheet — a sidebar has none. */}
+      {/* Backdrop for the mobile bottom sheet — the desktop sidebar has none. */}
       <div className="fixed inset-0 z-40 bg-ink/20 lg:hidden" onClick={onClose} aria-hidden />
+      {/* On lg this is a direct child of AdminLayout's flex row (items-stretch),
+          so it spans the full page height — header to footer — per option 1a. */}
       <div
         className="fixed inset-x-0 bottom-0 z-50 flex max-h-[85vh] flex-col overflow-y-auto rounded-t-2xl border-t border-line bg-paper px-6 pb-8 pt-4 shadow-[0_-20px_60px_rgba(12,11,9,0.15)] lg:static lg:z-auto lg:max-h-none lg:w-[396px] lg:flex-none lg:overflow-visible lg:rounded-none lg:border-t-0 lg:border-l lg:px-[30px] lg:pb-7 lg:pt-8 lg:shadow-[-24px_0_60px_rgba(12,11,9,0.05)]"
         role="dialog"
@@ -317,118 +346,118 @@ function AssignmentPanel({
         <div className="mx-auto mb-3 h-1 w-10 shrink-0 rounded-full bg-line lg:hidden" />
         <div className="flex items-baseline justify-between">
           <span className="text-[11px] uppercase tracking-[0.18em] text-muted">Assignment</span>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="cursor-pointer text-body-sm text-whisper hover:text-ink"
-        >
-          ✕
-        </button>
-      </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close"
+            className="cursor-pointer text-body-sm text-whisper hover:text-ink"
+          >
+            ✕
+          </button>
+        </div>
 
-      <div className="mt-3.5 font-display text-[22px] italic leading-[1.15] text-ink">{row.venue.name}</div>
-      <div className="mt-[5px] text-[11px] uppercase tracking-[0.14em] text-muted">
-        {VENUE_KIND_LABELS[row.venue.kind] ?? row.venue.kind} · {TIME_SLOT_LABELS[row.time_slot]}
-      </div>
-      <div className="mt-0.5 text-body-sm italic text-muted">{formatExperienceDate(date)}</div>
+        <div className="mt-3.5 font-display text-[22px] italic leading-[1.15] text-ink">{row.venue.name}</div>
+        <div className="mt-[5px] text-[11px] uppercase tracking-[0.14em] text-muted">
+          {VENUE_KIND_LABELS[row.venue.kind] ?? row.venue.kind} · {TIME_SLOT_LABELS[row.time_slot]}
+        </div>
+        <div className="mt-0.5 text-body-sm italic text-muted">{formatExperienceDate(date)}</div>
 
-      <div className="my-3.5 h-px bg-line" />
+        <div className="my-3.5 h-px bg-line" />
 
-      <div className="flex flex-col gap-2">
-        <DefRow label="Offered" value={offerSummary(row.offers)} />
-        <DefRow
-          label="Hoping for"
-          value={
-            row.desired_profiles.length > 0
-              ? row.desired_profiles.map((k) => DESIRED_PROFILE_LABELS[k]?.label ?? k).join(' · ')
-              : 'Anyone in the circle'
-          }
-        />
-      </div>
+        <div className="flex flex-col gap-2">
+          <DefRow label="Offered" value={offerSummary(row.offers)} />
+          <DefRow
+            label="Hoping for"
+            value={
+              row.desired_profiles.length > 0
+                ? row.desired_profiles.map((k) => DESIRED_PROFILE_LABELS[k]?.label ?? k).join(' · ')
+                : 'Anyone in the circle'
+            }
+          />
+        </div>
 
-      <div className="mt-3.5 border-y border-line-faint py-2.5 text-[13px] italic text-muted">
-        {full
-          ? `Complet — ${cell.accepted} of ${cell.capacity} seats taken`
-          : `${cell.accepted} of ${cell.capacity} seats accepted${pendingCount > 0 ? ` · ${pendingCount} invited` : ''}`}
-      </div>
+        <div className="mt-3.5 border-y border-line-faint py-2.5 text-[13px] italic text-muted">
+          {full
+            ? `Complet — ${cell.accepted} of ${cell.capacity} seats taken`
+            : `${cell.accepted} of ${cell.capacity} seats accepted${pendingCount > 0 ? ` · ${pendingCount} invited` : ''}`}
+        </div>
 
-      <div className="mt-[22px] text-[11px] uppercase tracking-[0.18em] text-muted">Guest list</div>
-      <div className="mt-1">
-        {guests.length === 0 ? (
-          <div className="py-3.5 text-[13px] italic text-whisper">No one yet.</div>
-        ) : (
-          guests.map((g) => {
-            const status = GUEST_STATUS[g.status] ?? GUEST_STATUS.pending
-            const cancellable = ['pending', 'accepted'].includes(g.status)
-            return (
-              <div
-                key={g.id}
-                className="flex items-baseline justify-between gap-3 border-b border-line-faint py-2.5"
-              >
-                <div className="min-w-0">
-                  <span className="text-[15px] text-ink">{g.profile.full_name || `@${g.profile.instagram_handle}`}</span>{' '}
-                  <span className="text-[12px] text-whisper">@{g.profile.instagram_handle}</span>
-                </div>
-                <div className="flex flex-none items-baseline gap-3">
-                  <span className={`text-[10px] uppercase tracking-[0.12em] ${status.className}`}>
-                    {status.label}
-                  </span>
-                  {cancellable && (
-                    <button
-                      type="button"
-                      onClick={() => cancel(g.id)}
-                      aria-label="Withdraw invitation"
-                      className="cursor-pointer text-[10px] uppercase tracking-[0.12em] text-whisper hover:text-danger"
-                    >
-                      ✕
-                    </button>
-                  )}
-                </div>
-              </div>
-            )
-          })
-        )}
-      </div>
-
-      <div className="mt-6 text-[11px] uppercase tracking-[0.18em] text-muted">Invite from {cityLabel}</div>
-      <input
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder={`Search ${cityLabel} members`}
-        className="mt-1.5 w-full border-0 border-b border-line bg-transparent py-2 font-serif text-[15px] text-ink placeholder:text-whisper focus:border-ink focus:outline-none focus:ring-0"
-      />
-      <div className="mt-0.5">
-        {ranked.length === 0 ? (
-          <div className="py-3.5 text-[13px] italic text-whisper">No one by that name in {cityLabel}.</div>
-        ) : (
-          ranked.map(({ m, reason }) => {
-            const invited = invitedIds.has(m.id)
-            return (
-              <div key={m.id} className="flex items-center justify-between gap-3 border-b border-line-faint py-2.5">
-                <div className="min-w-0">
-                  <div className="text-[15px] text-ink">
-                    {m.full_name || `@${m.instagram_handle}`}{' '}
-                    <span className="text-[12px] text-whisper">@{m.instagram_handle}</span>
-                  </div>
-                  <div className="mt-px text-[11.5px] italic tracking-[0.04em] text-muted">{reason}</div>
-                </div>
-                <button
-                  type="button"
-                  disabled={invited}
-                  onClick={() => invite(m.id)}
-                  style={{ borderBottom: `1px solid ${invited ? 'transparent' : 'var(--color-line-strong)'}` }}
-                  className={`flex-none pb-0.5 text-[10px] uppercase tracking-[0.14em] ${
-                    invited ? 'cursor-default text-whisper' : 'cursor-pointer text-ink'
-                  }`}
+        <div className="mt-[22px] text-[11px] uppercase tracking-[0.18em] text-muted">Guest list</div>
+        <div className="mt-1">
+          {guests.length === 0 ? (
+            <div className="py-3.5 text-[13px] italic text-whisper">No one yet.</div>
+          ) : (
+            guests.map((g) => {
+              const status = GUEST_STATUS[g.status] ?? GUEST_STATUS.pending
+              const cancellable = ['pending', 'accepted'].includes(g.status)
+              return (
+                <div
+                  key={g.id}
+                  className="flex items-baseline justify-between gap-3 border-b border-line-faint py-2.5"
                 >
-                  {invited ? 'Invited' : 'Invite'}
-                </button>
-              </div>
-            )
-          })
-        )}
-      </div>
+                  <div className="min-w-0">
+                    <span className="text-[15px] text-ink">{g.profile.full_name || `@${g.profile.instagram_handle}`}</span>{' '}
+                    <span className="text-[12px] text-whisper">@{g.profile.instagram_handle}</span>
+                  </div>
+                  <div className="flex flex-none items-baseline gap-3">
+                    <span className={`text-[10px] uppercase tracking-[0.12em] ${status.className}`}>
+                      {status.label}
+                    </span>
+                    {cancellable && (
+                      <button
+                        type="button"
+                        onClick={() => cancel(g.id)}
+                        aria-label="Withdraw invitation"
+                        className="cursor-pointer text-[10px] uppercase tracking-[0.12em] text-whisper hover:text-danger"
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )
+            })
+          )}
+        </div>
+
+        <div className="mt-6 text-[11px] uppercase tracking-[0.18em] text-muted">Invite from {cityLabel}</div>
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={`Search ${cityLabel} members`}
+          className="mt-1.5 w-full border-0 border-b border-line bg-transparent py-2 font-serif text-[15px] text-ink placeholder:text-whisper focus:border-ink focus:outline-none focus:ring-0"
+        />
+        <div className="mt-0.5">
+          {ranked.length === 0 ? (
+            <div className="py-3.5 text-[13px] italic text-whisper">No one by that name in {cityLabel}.</div>
+          ) : (
+            ranked.map(({ m, reason }) => {
+              const invited = invitedIds.has(m.id)
+              return (
+                <div key={m.id} className="flex items-center justify-between gap-3 border-b border-line-faint py-2.5">
+                  <div className="min-w-0">
+                    <div className="text-[15px] text-ink">
+                      {m.full_name || `@${m.instagram_handle}`}{' '}
+                      <span className="text-[12px] text-whisper">@{m.instagram_handle}</span>
+                    </div>
+                    <div className="mt-px text-[11.5px] italic tracking-[0.04em] text-muted">{reason}</div>
+                  </div>
+                  <button
+                    type="button"
+                    disabled={invited}
+                    onClick={() => invite(m.id)}
+                    style={{ borderBottom: `1px solid ${invited ? 'transparent' : 'var(--color-line-strong)'}` }}
+                    className={`flex-none pb-0.5 text-[10px] uppercase tracking-[0.14em] ${
+                      invited ? 'cursor-default text-whisper' : 'cursor-pointer text-ink'
+                    }`}
+                  >
+                    {invited ? 'Invited' : 'Invite'}
+                  </button>
+                </div>
+              )
+            })
+          )}
+        </div>
       </div>
     </>
   )
