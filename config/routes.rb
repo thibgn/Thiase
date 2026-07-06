@@ -18,6 +18,7 @@ Rails.application.routes.draw do
 
   namespace :member do
     resource :profile, only: %i[show edit update]
+    get "experiences", to: "experiences#show", as: :experiences
     resources :invitations, only: %i[new create]
     resources :experience_invitations, only: [] do
       member do

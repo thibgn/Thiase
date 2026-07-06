@@ -6,15 +6,6 @@ module Member
     before_action :set_profile
 
     def show
-      ExperienceInvitation.expire_stale!
-
-      experience_invitations = @profile.experience_invitations
-        .includes(granted_experience: :venue)
-        .where.not(status: "cancelled")
-        .order(date: :asc)
-
-      live, attended = experience_invitations.partition { |i| i.status != "attended" }
-
       render inertia: "member/profile", props: {
         profile: serialize_profile(@profile),
         quota: {
@@ -23,10 +14,7 @@ module Member
           remaining: @profile.remaining_weekly_invitations
         },
         sent_invitations: @profile.sent_invitations.order(created_at: :desc).limit(20)
-          .map { |i| serialize_invitation(i) },
-        experience_invitations: live.map { |i| serialize_experience_invitation(i, for_member: true) },
-        attended_experiences: attended.sort_by(&:date).reverse
-          .map { |i| serialize_experience_invitation(i, for_member: true) }
+          .map { |i| serialize_invitation(i) }
       }
     end
 

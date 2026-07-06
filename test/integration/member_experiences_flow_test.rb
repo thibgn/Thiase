@@ -9,12 +9,12 @@ class MemberExperiencesFlowTest < ActionDispatch::IntegrationTest
     @invitation = ExperienceInvitation.create!(profile: @member, granted_experience: @experience, date: @date)
   end
 
-  test "member accepts and the profile renders with a QR credential" do
+  test "member accepts and the experiences screen renders with a QR credential" do
     patch accept_member_experience_invitation_path(@invitation)
-    assert_redirected_to member_profile_path
+    assert_redirected_to member_experiences_path
     assert_equal "accepted", @invitation.reload.status
 
-    get member_profile_path
+    get member_experiences_path
     assert_response :success
     assert_includes response.body, "verify" # the QR encodes the verify URL
   end

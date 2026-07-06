@@ -36,9 +36,13 @@ export function MemberLayout({ title, children }: { title: string; children: Rea
         </header>
         <FlashBanner />
         <div className="flex-1 pb-12">{children}</div>
-        <footer className="flex items-center justify-center gap-6 border-t border-line py-8">
+        <footer className="flex items-center justify-center gap-5 border-t border-line py-8 sm:gap-6">
           <Link href="/member/profile" className="text-micro uppercase tracking-[0.1em] text-muted hover:text-ink">
             Profile
+          </Link>
+          <span className="text-whisper">·</span>
+          <Link href="/member/experiences" className="text-micro uppercase tracking-[0.1em] text-muted hover:text-ink">
+            Experiences
           </Link>
           <span className="text-whisper">·</span>
           <Link href="/member/invitations/new" className="text-micro uppercase tracking-[0.1em] text-muted hover:text-ink">
