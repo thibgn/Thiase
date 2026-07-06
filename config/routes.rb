@@ -11,9 +11,20 @@ Rails.application.routes.draw do
 
   post "claim", to: "claims#create"
 
+  # The door pass — public, anonymous. GET renders, POST confirms arrival.
+  # No namespace: the guard scans with a phone's camera, not the app.
+  get  "verify/:token", to: "verifications#show", as: :verify
+  post "verify/:token", to: "verifications#confirm"
+
   namespace :member do
     resource :profile, only: %i[show edit update]
     resources :invitations, only: %i[new create]
+    resources :experience_invitations, only: [] do
+      member do
+        patch :accept
+        patch :decline
+      end
+    end
   end
 
   namespace :partner do
@@ -43,6 +54,12 @@ Rails.application.routes.draw do
       member do
         patch :approve
         patch :reject
+      end
+    end
+    get "experiences", to: "experiences#index"
+    resources :experience_invitations, only: %i[create] do
+      member do
+        patch :cancel
       end
     end
   end

@@ -73,6 +73,44 @@ class InertiaController < ApplicationController
     }
   end
 
+  # The canonical shape for an experience invitation. `for_member: true` attaches
+  # the door credential (verify URL + QR) — only ever for the owning member, and
+  # only once the invitation is accepted. Keep in sync with the
+  # `ExperienceInvitation` type in app/frontend/types/index.ts.
+  def serialize_experience_invitation(invitation, for_member: false)
+    experience = invitation.granted_experience
+    venue = experience.venue
+
+    payload = {
+      id: invitation.id,
+      status: invitation.status,
+      date: invitation.date.iso8601,
+      time_slot: experience.time_slot,
+      offers: experience.offers,
+      venue: { id: venue.id, name: venue.name, city: venue.city, kind: venue.kind },
+      checked_in_at: invitation.checked_in_at&.iso8601
+    }
+
+    if for_member && invitation.accepted?
+      url = verify_url(token: invitation.verification_token)
+      payload[:verify_url] = url
+      payload[:qr_svg] = qr_svg(url)
+    end
+
+    payload
+  end
+
+  def qr_svg(url)
+    RQRCode::QRCode.new(url).as_svg(
+      color: "0C0B09",
+      shape_rendering: "crispEdges",
+      module_size: 4,
+      standalone: true,
+      use_path: true,
+      viewbox: true
+    )
+  end
+
   def serialize_invitation(invitation)
     {
       id: invitation.id,

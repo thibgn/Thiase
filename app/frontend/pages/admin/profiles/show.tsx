@@ -1,4 +1,5 @@
-import { Link, useForm } from '@inertiajs/react'
+import { useState } from 'react'
+import { Link, router, useForm } from '@inertiajs/react'
 import { AdminLayout } from '@/components/layouts'
 import {
   Button,
@@ -18,9 +19,14 @@ import {
   FOLLOWERS_RANGE_LABELS,
   PROFILE_STATUS_LABELS,
   INVITATION_STATUS_LABELS,
+  EXPERIENCE_INVITATION_STATUS_LABELS,
+  TIME_SLOT_LABELS,
   formatDate,
+  formatShortDate,
 } from '@/lib/labels'
-import type { Profile, Rank, Invitation } from '@/types'
+import type { Profile, Rank, Invitation, ExperienceInvitation } from '@/types'
+
+type AssignableExperience = { id: number; venue: string; city: string; time_slot: string }
 
 type Props = {
   profile: Profile
@@ -33,6 +39,84 @@ type Props = {
   follower_ranges: string[]
   invitations: Invitation[]
   sent_invitations: Invitation[]
+  experience_invitations: ExperienceInvitation[]
+  assignable_experiences: AssignableExperience[]
+}
+
+function ExperienceHistory({
+  profileId,
+  invitations,
+  assignable,
+}: {
+  profileId: number
+  invitations: ExperienceInvitation[]
+  assignable: AssignableExperience[]
+}) {
+  const [experienceId, setExperienceId] = useState('')
+  const [date, setDate] = useState('')
+
+  function invite(e: React.FormEvent) {
+    e.preventDefault()
+    if (!experienceId || !date) return
+    router.post(
+      '/admin/experience_invitations',
+      { granted_experience_id: experienceId, profile_id: profileId, date, from: 'profile' },
+      { preserveScroll: true, onSuccess: () => setDate('') },
+    )
+  }
+
+  return (
+    <section className="mt-10">
+      <SectionLabel>Experiences</SectionLabel>
+      <div className="mt-3">
+        {invitations.length === 0 ? (
+          <EmptyState>No experiences yet.</EmptyState>
+        ) : (
+          invitations.map((inv) => (
+            <div key={inv.id} className="flex items-baseline justify-between gap-3 border-b border-line py-2.5">
+              <div className="min-w-0">
+                <span className="text-body text-ink">{inv.venue.name}</span>{' '}
+                <span className="text-micro uppercase tracking-[0.1em] text-whisper">
+                  {TIME_SLOT_LABELS[inv.time_slot]}
+                </span>
+                <p className="text-micro text-muted">{formatShortDate(inv.date)}</p>
+              </div>
+              <span className="flex-none text-micro uppercase tracking-[0.1em] text-muted">
+                {EXPERIENCE_INVITATION_STATUS_LABELS[inv.status]}
+              </span>
+            </div>
+          ))
+        )}
+      </div>
+
+      {assignable.length > 0 && (
+        <form onSubmit={invite} className="mt-5 space-y-3 rounded-lg bg-mist p-5">
+          <p className="text-label uppercase tracking-[0.18em] text-muted">Invite to an experience</p>
+          <select
+            value={experienceId}
+            onChange={(e) => setExperienceId(e.target.value)}
+            className="block w-full cursor-pointer border-0 border-b border-line bg-transparent py-2 font-serif text-body-sm text-ink focus:border-ink focus:outline-none focus:ring-0"
+          >
+            <option value="">Choose a slot…</option>
+            {assignable.map((exp) => (
+              <option key={exp.id} value={String(exp.id)}>
+                {exp.venue} — {TIME_SLOT_LABELS[exp.time_slot]} ({CITY_LABELS[exp.city] ?? exp.city})
+              </option>
+            ))}
+          </select>
+          <input
+            type="date"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+            className="block w-full border-0 border-b border-line bg-transparent py-2 font-serif text-body-sm text-ink focus:border-ink focus:outline-none focus:ring-0"
+          />
+          <Button type="submit" variant="quiet" full disabled={!experienceId || !date}>
+            Send invitation
+          </Button>
+        </form>
+      )}
+    </section>
+  )
 }
 
 function InvitationList({ items, empty }: { items: Invitation[]; empty: string }) {
@@ -74,6 +158,8 @@ export default function AdminProfileShow({
   follower_ranges,
   invitations,
   sent_invitations,
+  experience_invitations,
+  assignable_experiences,
 }: Props) {
   const form = useForm({
     full_name: profile.full_name ?? '',
@@ -268,6 +354,11 @@ export default function AdminProfileShow({
               <InvitationList items={sent_invitations} empty="They have not put anyone forward." />
             </div>
           </section>
+          <ExperienceHistory
+            profileId={profile.id}
+            invitations={experience_invitations}
+            assignable={assignable_experiences}
+          />
         </aside>
       </div>
     </AdminLayout>

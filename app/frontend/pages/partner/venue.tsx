@@ -3,8 +3,20 @@ import { Link, router } from '@inertiajs/react'
 import { PartnerLayout } from '@/components/layouts'
 import { Button, ChoiceRow, SectionLabel, Divider, EmptyState } from '@/components/ui'
 import { venueMeta } from '@/components/partner'
-import { TIME_SLOT_LABELS, OFFER_LABELS, DESIRED_PROFILE_LABELS, DAY_LABELS, VENUE_STATUS_LABELS } from '@/lib/labels'
+import {
+  TIME_SLOT_LABELS,
+  OFFER_LABELS,
+  DESIRED_PROFILE_LABELS,
+  DAY_LABELS,
+  VENUE_STATUS_LABELS,
+  formatExperienceDate,
+} from '@/lib/labels'
 import type { Venue, GrantedExperience, TimeSlot, OfferKey, DesiredProfileKey, DayKey } from '@/types'
+
+type GuestRow = { full_name: string | null; instagram_handle: string; rank: string | null }
+type UpcomingGroup = { date: string; time_slot: TimeSlot; accepted: GuestRow[]; pending_count: number }
+type AttendedRow = GuestRow & { date: string; time_slot: TimeSlot; checked_in_at: string }
+type GuestList = { upcoming: UpcomingGroup[]; attended: AttendedRow[] }
 
 const TIME_SLOTS = Object.keys(TIME_SLOT_LABELS) as TimeSlot[]
 const OFFER_KEYS = Object.keys(OFFER_LABELS) as OfferKey[]
@@ -14,6 +26,88 @@ const DAY_KEYS = Object.keys(DAY_LABELS) as DayKey[]
 type Props = {
   venue: Venue & { experiences: GrantedExperience[] }
   expanded_experience_id: number | null
+  guests: GuestList
+}
+
+function guestTime(iso: string): string {
+  return new Date(iso).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+}
+
+function GuestName({ guest }: { guest: GuestRow }) {
+  return (
+    <span className="min-w-0">
+      <span className="text-body text-ink">{guest.full_name || `@${guest.instagram_handle}`}</span>{' '}
+      <span className="text-micro text-whisper">@{guest.instagram_handle}</span>
+      {guest.rank && <span className="ml-2 text-micro uppercase tracking-[0.1em] text-gold">{guest.rank}</span>}
+    </span>
+  )
+}
+
+function GuestList({ guests }: { guests: GuestList }) {
+  const { upcoming, attended } = guests
+  if (upcoming.length === 0 && attended.length === 0) {
+    return (
+      <div className="mt-5">
+        <EmptyState>No one is expected yet. Thiase seats guests as invitations are accepted.</EmptyState>
+      </div>
+    )
+  }
+
+  return (
+    <div className="mt-6 space-y-8">
+      {upcoming.length > 0 && (
+        <div>
+          <p className="text-label uppercase tracking-[0.18em] text-muted">Expected</p>
+          <div className="mt-3 space-y-6">
+            {upcoming.map((group) => (
+              <div key={`${group.date}-${group.time_slot}`}>
+                <div className="flex items-baseline justify-between gap-4 border-b border-line pb-2">
+                  <span className="text-body-sm text-ink">{formatExperienceDate(group.date)}</span>
+                  <span className="text-micro uppercase tracking-[0.14em] text-muted">
+                    {TIME_SLOT_LABELS[group.time_slot]} · {group.accepted.length}
+                    {group.pending_count > 0 ? ` · ${group.pending_count} invited` : ''}
+                  </span>
+                </div>
+                {group.accepted.length === 0 ? (
+                  <p className="py-2.5 text-body-sm italic text-whisper">
+                    {group.pending_count > 0 ? 'Invitations still out.' : 'No one yet.'}
+                  </p>
+                ) : (
+                  group.accepted.map((guest) => (
+                    <div
+                      key={guest.instagram_handle}
+                      className="flex items-baseline justify-between gap-3 border-b border-line-faint py-2.5"
+                    >
+                      <GuestName guest={guest} />
+                    </div>
+                  ))
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {attended.length > 0 && (
+        <div>
+          <p className="text-label uppercase tracking-[0.18em] text-muted">Came</p>
+          <div className="mt-3">
+            {attended.map((guest, i) => (
+              <div
+                key={`${guest.instagram_handle}-${guest.date}-${i}`}
+                className="flex items-baseline justify-between gap-3 border-b border-line-faint py-2.5"
+              >
+                <GuestName guest={guest} />
+                <span className="flex-none text-micro text-whisper">
+                  {formatExperienceDate(guest.date)} · {guestTime(guest.checked_in_at)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  )
 }
 
 function weeklyGranted(exp: GrantedExperience): number {
@@ -238,7 +332,7 @@ function StatusToggle({ status, venueId }: { status: string; venueId: number }) 
   )
 }
 
-export default function VenueDetail({ venue, expanded_experience_id }: Props) {
+export default function VenueDetail({ venue, expanded_experience_id, guests }: Props) {
   const [experiences, setExperiences] = useState<GrantedExperience[]>(venue.experiences)
   const [expanded, setExpanded] = useState<Record<number, boolean>>({})
   const [saving, setSaving] = useState(false)
@@ -325,6 +419,11 @@ export default function VenueDetail({ venue, expanded_experience_id }: Props) {
         <Button onClick={save} processing={saving} className="px-8">
           Save changes
         </Button>
+      </div>
+
+      <div className="mt-14 border-t border-line pt-9">
+        <SectionLabel>Who is coming</SectionLabel>
+        <GuestList guests={guests} />
       </div>
     </PartnerLayout>
   )

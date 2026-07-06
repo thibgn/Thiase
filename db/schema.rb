@@ -10,7 +10,26 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_03_000002) do
+ActiveRecord::Schema[8.1].define(version: 2026_07_06_000001) do
+  create_table "experience_invitations", force: :cascade do |t|
+    t.datetime "checked_in_at"
+    t.datetime "created_at", null: false
+    t.date "date", null: false
+    t.integer "granted_experience_id", null: false
+    t.integer "invited_by_id"
+    t.integer "profile_id", null: false
+    t.string "status", default: "pending", null: false
+    t.datetime "updated_at", null: false
+    t.string "verification_token", null: false
+    t.index ["granted_experience_id", "date"], name: "index_experience_invitations_on_granted_experience_id_and_date"
+    t.index ["granted_experience_id"], name: "index_experience_invitations_on_granted_experience_id"
+    t.index ["invited_by_id"], name: "index_experience_invitations_on_invited_by_id"
+    t.index ["profile_id", "granted_experience_id", "date"], name: "index_experience_invitations_on_profile_slot_date", unique: true
+    t.index ["profile_id"], name: "index_experience_invitations_on_profile_id"
+    t.index ["status"], name: "index_experience_invitations_on_status"
+    t.index ["verification_token"], name: "index_experience_invitations_on_verification_token", unique: true
+  end
+
   create_table "granted_experiences", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.json "desired_profiles", default: [], null: false
@@ -101,6 +120,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_03_000002) do
     t.index ["partner_user_id"], name: "index_venues_on_partner_user_id"
   end
 
+  add_foreign_key "experience_invitations", "granted_experiences"
+  add_foreign_key "experience_invitations", "profiles"
+  add_foreign_key "experience_invitations", "users", column: "invited_by_id"
   add_foreign_key "granted_experiences", "venues"
   add_foreign_key "invitations", "profiles"
   add_foreign_key "invitations", "profiles", column: "invited_by_profile_id"

@@ -18,6 +18,10 @@
   --color-danger: #7a2e24;
   --color-success: #3f5f46;
 
+  /* Very faint intra-group hairlines and washes used by the experience screens. */
+  --color-line-faint: #f0ede8;
+  --color-wash: #fbfaf8;
+
   --text-wordmark: 3rem;
   --text-wordmark--line-height: 1;
   --text-wordmark--letter-spacing: 0.06em;

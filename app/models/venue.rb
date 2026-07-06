@@ -6,6 +6,7 @@ class Venue < ApplicationRecord
 
   has_many :granted_experiences, -> { order(:created_at, :id) },
     dependent: :destroy, inverse_of: :venue
+  has_many :experience_invitations, through: :granted_experiences
 
   validates :name, presence: true
   validates :city, inclusion: { in: Profile::CITIES }

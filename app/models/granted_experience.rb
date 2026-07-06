@@ -6,6 +6,9 @@ class GrantedExperience < ApplicationRecord
 
   belongs_to :venue, inverse_of: :granted_experiences
 
+  # A partner cannot delete a slot that still holds people on future dates.
+  has_many :experience_invitations, dependent: :restrict_with_error
+
   attribute :offers, default: -> { OFFER_KEYS.index_with { false } }
   attribute :people_per_day, default: -> { DAY_KEYS.index_with { 0 } }
 
@@ -25,6 +28,11 @@ class GrantedExperience < ApplicationRecord
 
   def weekly_granted
     people_per_day.values.sum(&:to_i)
+  end
+
+  # Seats granted on a concrete date, derived from the weekly template.
+  def capacity_on(date)
+    people_per_day[DAY_KEYS[(date.wday + 6) % 7]].to_i
   end
 
   private

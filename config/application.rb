@@ -33,7 +33,10 @@ module Thiase
     # These settings can be overridden in specific environments using the files
     # in config/environments, which are processed later.
     #
-    # config.time_zone = "Central Time (US & Canada)"
+    # All enabled cities (Paris, St Tropez, Cannes, Monaco) share this zone.
+    # Experience invitation dates, QR validity windows, and the expiry sweep all
+    # depend on "today at the venue" being computed here rather than in UTC.
+    config.time_zone = "Paris"
     # config.eager_load_paths << Rails.root.join("extras")
   end
 end

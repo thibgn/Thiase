@@ -52,6 +52,17 @@ export const INVITATION_STATUS_LABELS: Record<string, string> = {
   revoked: 'Revoked',
 }
 
+// The two meanings of "invitation" must never share copy — this belongs to the
+// experience flow (a seat at a venue), not onboarding (a handle joining Thiase).
+export const EXPERIENCE_INVITATION_STATUS_LABELS: Record<string, string> = {
+  pending: 'Awaiting your reply',
+  accepted: 'Confirmed',
+  attended: 'Attended',
+  declined: 'Declined',
+  cancelled: 'Withdrawn',
+  expired: 'This evening has filled',
+}
+
 export const VENUE_KIND_LABELS: Record<string, string> = {
   restaurant: 'Restaurant',
   rooftop: 'Rooftop',
@@ -107,4 +118,27 @@ export function formatDate(iso: string | null): string {
     month: 'long',
     year: 'numeric',
   })
+}
+
+// "Thursday 9 July" — the experience-flow date voice (no year, weekday named).
+export function formatExperienceDate(iso: string | null): string {
+  if (!iso) return '—'
+  return new Date(iso).toLocaleDateString('en-GB', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  })
+}
+
+// "9 July" — attended history and compact meta.
+export function formatShortDate(iso: string | null): string {
+  if (!iso) return '—'
+  return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })
+}
+
+// A quiet prose line from the active offers, e.g. "Drink · Entry".
+export function offerSummary(offers: Partial<Record<string, boolean>>): string {
+  const active = Object.keys(OFFER_LABELS).filter((key) => offers[key])
+  if (active.length === 0) return 'An evening on us'
+  return active.map((key) => OFFER_LABELS[key].label).join(' · ')
 }

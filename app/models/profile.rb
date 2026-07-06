@@ -13,6 +13,7 @@ class Profile < ApplicationRecord
   has_many :invitations, dependent: :destroy
   has_many :sent_invitations, class_name: "Invitation",
     foreign_key: :invited_by_profile_id, inverse_of: :invited_by_profile, dependent: :nullify
+  has_many :experience_invitations, dependent: :destroy
 
   normalizes :instagram_handle, with: ->(handle) { handle.to_s.strip.delete_prefix("@").downcase }
   normalizes :email, with: ->(email) { email.to_s.strip.downcase.presence }
@@ -30,6 +31,9 @@ class Profile < ApplicationRecord
 
   scope :by_status, ->(status) { where(status:) if status.present? }
   scope :by_rank, ->(rank_id) { where(rank_id:) if rank_id.present? }
+  scope :active_in_city, ->(city) {
+    where(status: "active").where("ville_principale = :c OR ville_secondaire = :c", c: city)
+  }
 
   def self.claimable_by_handle(handle)
     return nil if handle.blank?

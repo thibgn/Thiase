@@ -65,7 +65,11 @@ module Admin
         languages: Profile::LANGUAGES,
         follower_ranges: Profile::FOLLOWER_RANGES,
         invitations: profile.invitations.order(created_at: :desc).map { |i| serialize_invitation(i) },
-        sent_invitations: profile.sent_invitations.order(created_at: :desc).map { |i| serialize_invitation(i) }
+        sent_invitations: profile.sent_invitations.order(created_at: :desc).map { |i| serialize_invitation(i) },
+        experience_invitations: profile.experience_invitations
+          .includes(granted_experience: :venue).order(date: :desc)
+          .map { |i| serialize_experience_invitation(i) },
+        assignable_experiences: assignable_experiences_for(profile)
       }
     end
 
@@ -80,6 +84,22 @@ module Admin
     end
 
     private
+
+    # Slots the admin can seat this member into, from the member's own cities
+    # (falling back to every enabled city for a member with no city yet).
+    def assignable_experiences_for(profile)
+      cities = [ profile.ville_principale, profile.ville_secondaire ].compact_blank
+      cities = Profile::ENABLED_CITIES if cities.empty?
+
+      GrantedExperience.joins(:venue).where(venues: { city: cities, status: "active" })
+        .includes(:venue).order("venues.name": :asc)
+        .map do |exp|
+          { id: exp.id,
+            venue: exp.venue.name,
+            city: exp.venue.city,
+            time_slot: exp.time_slot }
+        end
+    end
 
     def profile_params
       params.permit(:instagram_handle, :full_name, :phone_number, :email, :ville_principale, :ville_secondaire,

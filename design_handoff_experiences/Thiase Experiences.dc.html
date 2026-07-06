@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0;background:#F0EEE9;font-family:'EB Garamond',Georgia,serif}.dv-turn{padding:40px 44px 32px;border-bottom:1px solid rgba(0,0,0,.08);scroll-margin-top:16px}.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 8px}.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#1a1a1a;color:#fff;border-radius:4px;text-decoration:none}.dv-tname{font:600 13px/1.2 system-ui,sans-serif;color:#1a1a1a}.dv-note{margin:0 0 24px;font:11.5px/1.5 system-ui,sans-serif;color:rgba(0,0,0,.5);max-width:860px}.dv-opts{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;margin-bottom:36px}.dv-opt{flex:none;display:flex;flex-direction:column;gap:9px;scroll-margin-top:16px}.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(0,0,0,.08);color:#1a1a1a;border-radius:5px;text-decoration:none}.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)}.dv-card{max-width:100%;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden}.dv-opt:target .dv-oid{background:#2a78d6;color:#fff}.dv-next{margin:22px 0 0;font:12px/1.5 system-ui,sans-serif;color:rgba(0,0,0,.5)}input::placeholder{color:#A79F95}input:focus{outline:none;border-bottom-color:#0C0B09 !important}</style></helmet>
+
+<section class="dv-turn" id="t4">
+<div class="dv-thd"><a class="dv-tid" href="#t4">4</a><span class="dv-tname">Frictionless door — no login, scan straight to the pass</span></div>
+<p class="dv-note">Anyone on the partner's team scans a guest's QR and lands directly here. It confirms the guest is invited for this venue and slot, one quiet action — Mark arrived, always for one, each guest carries their own card — and that's it. No sign-in, no footer identity, no CTA before the pass. States via the links above the card.</p>
+
+<div class="dv-opts">
+
+<!-- ============================== 4a ============================== -->
+<div class="dv-opt" id="4a">
+<div class="dv-olabel"><a class="dv-oid" href="#4a">4a</a>The pass — scan, confirm, mark arrived, basta</div>
+<div style="display:flex;gap:14px;font:11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)">
+  <button onClick="{{ set4Ok }}" style="appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline">Expected</button>
+  <button onClick="{{ set4Used }}" style="appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline">Already inside</button>
+  <button onClick="{{ set4No }}" style="appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline">Not tonight</button>
+</div>
+<div class="dv-card" data-screen-label="4a Frictionless door pass" style="width:390px;background:#FFFFFF;color:#0C0B09;font-family:'EB Garamond',Georgia,serif">
+
+  <div style="padding:40px 28px 0;text-align:center">
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:22px;letter-spacing:0.06em">Thiase</div>
+    <div style="margin-top:12px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Le Vantage · Golden hour</div>
+    <div style="margin-top:3px;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#A79F95">Thursday 9 July</div>
+    <div style="width:48px;height:1px;background:#DED9D1;margin:22px auto 0"></div>
+  </div>
+
+  <sc-if value="{{ s4IsOk }}" hint-placeholder-val="{{ true }}">
+    <div style="padding:48px 28px 0;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:42px;line-height:1.05">Expected.</div>
+      <div style="width:32px;height:1px;background:#9B7A3E;margin:22px auto 0"></div>
+      <div style="margin-top:28px;font-family:'Playfair Display',serif;font-style:italic;font-size:24px">Marin Olympe</div>
+      <div style="margin-top:3px;font-size:13px;color:#A79F95">@marin.olympe</div>
+      <div style="margin-top:9px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#9B7A3E">Olympe</div>
+      <div style="margin-top:26px;border-top:1px solid #F0EDE8;border-bottom:1px solid #F0EDE8;padding:12px 8px;font-size:14px;font-style:italic;color:#746D64">Drinks and the door</div>
+      <button onClick="{{ onArrive4 }}" style="margin-top:30px;width:100%;min-height:48px;appearance:none;border:0;border-radius:2px;background:#0C0B09;color:#FFFFFF;font-family:'EB Garamond',serif;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer">Mark arrived</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ s4IsIn }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:48px 28px 0;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:42px;line-height:1.05">Inside.</div>
+      <div style="width:32px;height:1px;background:#9B7A3E;margin:22px auto 0"></div>
+      <div style="margin-top:28px;font-family:'Playfair Display',serif;font-style:italic;font-size:24px">Marin Olympe</div>
+      <div style="margin-top:3px;font-size:13px;color:#A79F95">@marin.olympe</div>
+      <div style="margin-top:26px;font-size:14px;font-style:italic;color:#746D64">Marked at 19:44. Good evening.</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ s4IsUsed }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:48px 28px 0;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:42px;line-height:1.05;color:#746D64">Already inside.</div>
+      <div style="width:32px;height:1px;background:#C8BFB4;margin:22px auto 0"></div>
+      <div style="margin-top:28px;font-family:'Playfair Display',serif;font-style:italic;font-size:24px">Marin Olympe</div>
+      <div style="margin-top:3px;font-size:13px;color:#A79F95">@marin.olympe</div>
+      <div style="margin-top:26px;font-size:14px;font-style:italic;color:#746D64">This card was first shown at 19:12.</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ s4IsNo }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:48px 28px 0;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:42px;line-height:1.05;color:#746D64">Not tonight.</div>
+      <div style="width:32px;height:1px;background:#C8BFB4;margin:22px auto 0"></div>
+      <div style="margin-top:28px;font-size:14px;font-style:italic;color:#746D64;max-width:240px;margin-left:auto;margin-right:auto">This card holds nothing for this evening.</div>
+    </div>
+  </sc-if>
+
+  <div style="margin-top:56px;border-top:1px solid #DED9D1;padding:20px 0;text-align:center">
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">By invitation only</span>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "lock <a class="dv-oid" href="#4a">4a</a>" · "soften Not tonight" · "show how Inside reflects back on the admin grid in <a class="dv-oid" href="#1a">1a</a>"</p>
+</section>
+
+<section class="dv-turn" id="t3">
+<div class="dv-thd"><a class="dv-tid" href="#t3">3</a><span class="dv-tname">Refining <a class="dv-oid" href="#2a">2a</a> — anyone can scan, so the card says nothing until the door signs in</span></div>
+<p class="dv-note">The QR resolves to one URL. <a class="dv-oid" href="#3a">3a</a> shows the two layers on that URL — a stranger sees an anonymous holding screen with no name, no venue, no list, and the door signs in to get the verdict. <a class="dv-oid" href="#3b">3b</a> refines the signed-in verdict itself — party size in the action, an undo, a "not yet" hour, and no guest-list link anywhere.</p>
+
+<div class="dv-opts">
+
+<!-- ============================== 3a ============================== -->
+<div class="dv-opt" id="3a">
+<div class="dv-olabel"><a class="dv-oid" href="#3a">3a</a>Two layers on one URL — stranger, then door</div>
+<div style="display:flex;gap:14px;font:11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)">
+  <button onClick="{{ setPublic3 }}" style="appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline">Anyone</button>
+  <button onClick="{{ onDoorSignIn }}" style="appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline">The door, signed in</button>
+</div>
+<div class="dv-card" data-screen-label="3a Scan URL public layer + door layer" style="width:390px;background:#FFFFFF;color:#0C0B09;font-family:'EB Garamond',Georgia,serif">
+
+  <sc-if value="{{ isPublic3 }}" hint-placeholder-val="{{ true }}">
+    <div style="min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 36px">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:30px;letter-spacing:0.06em">Thiase</div>
+      <div style="width:32px;height:1px;background:#C8BFB4;margin:26px auto 0"></div>
+      <p style="margin:28px 0 0;font-size:15px;font-style:italic;color:#746D64;max-width:220px">A member's card. It speaks only at the door.</p>
+      <button onClick="{{ onDoorSignIn }}" style="margin-top:40px;appearance:none;background:none;border:0;border-bottom:1px solid #C8BFB4;padding:0 0 3px;font-family:'EB Garamond',serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64;cursor:pointer" style-hover="color:#0C0B09;border-bottom-color:#0C0B09">I keep the door — sign in</button>
+      <p style="margin:64px 0 0;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">By invitation only</p>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isDoor3 }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:40px 28px 0;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:22px;letter-spacing:0.06em">Thiase</div>
+      <div style="margin-top:12px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Le Vantage — the door</div>
+      <div style="margin-top:3px;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#A79F95">Golden hour · Thursday 9 July</div>
+      <div style="width:48px;height:1px;background:#DED9D1;margin:22px auto 0"></div>
+      <div style="padding:44px 0 0">
+        <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:40px;line-height:1.05">Expected.</div>
+        <div style="width:32px;height:1px;background:#9B7A3E;margin:22px auto 0"></div>
+        <div style="margin-top:26px;font-family:'Playfair Display',serif;font-style:italic;font-size:23px">Marin Olympe</div>
+        <div style="margin-top:3px;font-size:13px;color:#A79F95">@marin.olympe</div>
+        <div style="margin-top:9px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#9B7A3E">Olympe</div>
+        <div style="margin-top:24px;border-top:1px solid #F0EDE8;border-bottom:1px solid #F0EDE8;padding:12px 8px;font-size:14px;font-style:italic;color:#746D64">Drinks and the door, for two</div>
+        <button style="margin-top:28px;width:100%;min-height:44px;appearance:none;border:0;border-radius:2px;background:#0C0B09;color:#FFFFFF;font-family:'EB Garamond',serif;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer">Mark two arrived</button>
+        <div style="margin-top:14px;font-size:11px;font-style:italic;color:#A79F95">Signed in as @aurige.group</div>
+      </div>
+    </div>
+    <div style="margin-top:44px;border-top:1px solid #DED9D1;padding:20px 0;text-align:center">
+      <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Thiase — partners</span>
+    </div>
+  </sc-if>
+</div>
+</div>
+
+<!-- ============================== 3b ============================== -->
+<div class="dv-opt" id="3b">
+<div class="dv-olabel"><a class="dv-oid" href="#3b">3b</a>The verdict, refined — party in the action, undo, "not yet", nothing to browse</div>
+<div style="display:flex;gap:14px;font:11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)">
+  <button onClick="{{ set3Ok }}" style="appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline">Expected</button>
+  <button onClick="{{ set3Early }}" style="appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline">Not yet</button>
+  <button onClick="{{ set3Used }}" style="appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline">Already inside</button>
+  <button onClick="{{ set3No }}" style="appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline">Not tonight</button>
+</div>
+<div class="dv-card" data-screen-label="3b Door verdict refined" style="width:390px;background:#FFFFFF;color:#0C0B09;font-family:'EB Garamond',Georgia,serif">
+
+  <div style="padding:40px 28px 0;text-align:center">
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:22px;letter-spacing:0.06em">Thiase</div>
+    <div style="margin-top:12px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Le Vantage — the door</div>
+    <div style="margin-top:3px;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#A79F95">Golden hour · Thursday 9 July</div>
+    <div style="width:48px;height:1px;background:#DED9D1;margin:22px auto 0"></div>
+  </div>
+
+  <sc-if value="{{ s3IsOk }}" hint-placeholder-val="{{ true }}">
+    <div style="padding:44px 28px 0;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:40px;line-height:1.05">Expected.</div>
+      <div style="width:32px;height:1px;background:#9B7A3E;margin:22px auto 0"></div>
+      <div style="margin-top:26px;font-family:'Playfair Display',serif;font-style:italic;font-size:23px">Marin Olympe</div>
+      <div style="margin-top:3px;font-size:13px;color:#A79F95">@marin.olympe</div>
+      <div style="margin-top:9px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#9B7A3E">Olympe</div>
+      <div style="margin-top:24px;border-top:1px solid #F0EDE8;border-bottom:1px solid #F0EDE8;padding:12px 8px">
+        <div style="font-size:15px">For two</div>
+        <div style="margin-top:2px;font-size:13px;font-style:italic;color:#746D64">Drinks and the door</div>
+      </div>
+      <button onClick="{{ onArrive3 }}" style="margin-top:28px;width:100%;min-height:44px;appearance:none;border:0;border-radius:2px;background:#0C0B09;color:#FFFFFF;font-family:'EB Garamond',serif;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer">Mark two arrived</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ s3IsIn }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:44px 28px 0;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:40px;line-height:1.05">Inside.</div>
+      <div style="width:32px;height:1px;background:#9B7A3E;margin:22px auto 0"></div>
+      <div style="margin-top:26px;font-family:'Playfair Display',serif;font-style:italic;font-size:23px">Marin Olympe</div>
+      <div style="margin-top:3px;font-size:13px;color:#A79F95">@marin.olympe</div>
+      <div style="margin-top:24px;font-size:13px;font-style:italic;color:#746D64">Two marked at 19:44. Good evening.</div>
+      <button onClick="{{ onUndo3 }}" style="margin-top:20px;appearance:none;background:none;border:0;border-bottom:1px solid transparent;padding:0 0 2px;font-family:'EB Garamond',serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#A79F95;cursor:pointer" style-hover="color:#746D64">Undo</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ s3IsEarly }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:44px 28px 0;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:40px;line-height:1.05;color:#746D64">Not yet.</div>
+      <div style="width:32px;height:1px;background:#C8BFB4;margin:22px auto 0"></div>
+      <div style="margin-top:26px;font-family:'Playfair Display',serif;font-style:italic;font-size:23px">Marin Olympe</div>
+      <div style="margin-top:3px;font-size:13px;color:#A79F95">@marin.olympe</div>
+      <div style="margin-top:24px;font-size:14px;font-style:italic;color:#746D64;max-width:240px;margin-left:auto;margin-right:auto">Golden hour begins at 18. It is 16:03.</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ s3IsUsed }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:44px 28px 0;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:40px;line-height:1.05;color:#746D64">Already inside.</div>
+      <div style="width:32px;height:1px;background:#C8BFB4;margin:22px auto 0"></div>
+      <div style="margin-top:26px;font-family:'Playfair Display',serif;font-style:italic;font-size:23px">Marin Olympe</div>
+      <div style="margin-top:3px;font-size:13px;color:#A79F95">@marin.olympe</div>
+      <div style="margin-top:24px;font-size:14px;font-style:italic;color:#746D64;max-width:240px;margin-left:auto;margin-right:auto">This card was first shown at 19:12. If they are at the door again, ask the host.</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ s3IsNo }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:44px 28px 0;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:40px;line-height:1.05;color:#746D64">Not tonight.</div>
+      <div style="width:32px;height:1px;background:#C8BFB4;margin:22px auto 0"></div>
+      <div style="margin-top:26px;font-size:14px;font-style:italic;color:#746D64;max-width:240px;margin-left:auto;margin-right:auto">This card holds nothing for this evening. Direct them to the host.</div>
+    </div>
+  </sc-if>
+
+  <div style="margin-top:48px;border-top:1px solid #DED9D1;padding:20px 0;text-align:center">
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Thiase — partners · signed in as @aurige.group</span>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "combine <a class="dv-oid" href="#3a">3a</a>'s public layer with <a class="dv-oid" href="#3b">3b</a>'s verdicts as one flow" · "rotate the QR so a screenshot dies after a minute" · "design the door sign-in itself"</p>
+</section>
+
+<section class="dv-turn" id="t2">
+<div class="dv-thd"><a class="dv-tid" href="#t2">2</a><span class="dv-tname">The door — what a scanned card shows · "x pending" locked into <a class="dv-oid" href="#1a">1a</a></span></div>
+<p class="dv-note">Partner-side, on a phone at the door of Le Vantage. <a class="dv-oid" href="#2a">2a</a> leads with the verdict — one word before anything else. Use the small links above the card to preview each state, and "Mark arrived" works. <a class="dv-oid" href="#2b">2b</a> keeps the whole evening in view and raises the scanned guest to the top.</p>
+
+<div class="dv-opts">
+
+<!-- ============================== 2a ============================== -->
+<div class="dv-opt" id="2a">
+<div class="dv-olabel"><a class="dv-oid" href="#2a">2a</a>Verdict first — one word, then the guest</div>
+<div style="display:flex;gap:14px;font:11px/1.3 system-ui,sans-serif;color:rgba(0,0,0,.55)">
+  <button onClick="{{ setScanOk }}" style="appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline">Expected</button>
+  <button onClick="{{ setScanUsed }}" style="appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline">Already inside</button>
+  <button onClick="{{ setScanNo }}" style="appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline">Not tonight</button>
+</div>
+<div class="dv-card" data-screen-label="2a Door scan verdict" style="width:390px;background:#FFFFFF;color:#0C0B09;font-family:'EB Garamond',Georgia,serif">
+
+  <div style="padding:40px 28px 0;text-align:center">
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:22px;letter-spacing:0.06em">Thiase</div>
+    <div style="margin-top:12px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Le Vantage — the door</div>
+    <div style="margin-top:3px;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#A79F95">Golden hour · Thursday 9 July</div>
+    <div style="width:48px;height:1px;background:#DED9D1;margin:22px auto 0"></div>
+  </div>
+
+  <sc-if value="{{ scanIsOk }}" hint-placeholder-val="{{ true }}">
+    <div style="padding:44px 28px 0;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:40px;line-height:1.05">Expected.</div>
+      <div style="width:32px;height:1px;background:#9B7A3E;margin:22px auto 0"></div>
+      <div style="margin-top:26px;font-family:'Playfair Display',serif;font-style:italic;font-size:23px">Marin Olympe</div>
+      <div style="margin-top:3px;font-size:13px;color:#A79F95">@marin.olympe</div>
+      <div style="margin-top:9px;font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#9B7A3E">Olympe</div>
+      <div style="margin-top:24px;border-top:1px solid #F0EDE8;border-bottom:1px solid #F0EDE8;padding:12px 8px;font-size:14px;font-style:italic;color:#746D64">Drinks and the door, for two</div>
+      <button onClick="{{ onArrive }}" style="margin-top:28px;width:100%;min-height:44px;appearance:none;border:0;border-radius:2px;background:#0C0B09;color:#FFFFFF;font-family:'EB Garamond',serif;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer">Mark arrived</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ scanIsIn }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:44px 28px 0;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:40px;line-height:1.05">Inside.</div>
+      <div style="width:32px;height:1px;background:#9B7A3E;margin:22px auto 0"></div>
+      <div style="margin-top:26px;font-family:'Playfair Display',serif;font-style:italic;font-size:23px">Marin Olympe</div>
+      <div style="margin-top:3px;font-size:13px;color:#A79F95">@marin.olympe</div>
+      <div style="margin-top:24px;font-size:13px;font-style:italic;color:#746D64">Marked at 19:44. Good evening.</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ scanIsUsed }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:44px 28px 0;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:40px;line-height:1.05;color:#746D64">Already inside.</div>
+      <div style="width:32px;height:1px;background:#C8BFB4;margin:22px auto 0"></div>
+      <div style="margin-top:26px;font-family:'Playfair Display',serif;font-style:italic;font-size:23px">Marin Olympe</div>
+      <div style="margin-top:3px;font-size:13px;color:#A79F95">@marin.olympe</div>
+      <div style="margin-top:24px;font-size:13px;font-style:italic;color:#746D64">This card was first shown at 19:12.</div>
+      <span style="display:inline-block;margin-top:22px;border-bottom:1px solid #C8BFB4;padding-bottom:2px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64;cursor:pointer">See the guest list</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ scanIsNo }}" hint-placeholder-val="{{ false }}">
+    <div style="padding:44px 28px 0;text-align:center">
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:40px;line-height:1.05;color:#746D64">Not tonight.</div>
+      <div style="width:32px;height:1px;background:#C8BFB4;margin:22px auto 0"></div>
+      <div style="margin-top:26px;font-size:14px;font-style:italic;color:#746D64;max-width:240px;margin-left:auto;margin-right:auto">This card holds nothing for this evening. Direct them to the host.</div>
+      <span style="display:inline-block;margin-top:22px;border-bottom:1px solid #C8BFB4;padding-bottom:2px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64;cursor:pointer">See the guest list</span>
+    </div>
+  </sc-if>
+
+  <div style="margin-top:48px;border-top:1px solid #DED9D1;padding:20px 0;text-align:center">
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Thiase — partners</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================== 2b ============================== -->
+<div class="dv-opt" id="2b">
+<div class="dv-olabel"><a class="dv-oid" href="#2b">2b</a>The evening in view — scanned guest raised</div>
+<div class="dv-card" data-screen-label="2b Door scan guest list" style="width:390px;background:#FFFFFF;color:#0C0B09;font-family:'EB Garamond',Georgia,serif;padding:0 24px">
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;padding:36px 0 0">
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:22px;letter-spacing:0.06em">Thiase</div>
+    <span style="font-size:12px;font-style:italic;color:#746D64;padding-bottom:3px">{{ doorCount }}</span>
+  </div>
+  <h1 style="margin:22px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:26px;letter-spacing:0.02em">Tonight</h1>
+  <p style="margin:5px 0 0;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Le Vantage · Golden hour · Thursday 9 July</p>
+
+  <div style="margin-top:22px;border-radius:14px;background:#F7F6F3;padding:20px 22px">
+    <div style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:#9B7A3E">Just scanned</div>
+    <div style="margin-top:10px;font-family:'Playfair Display',serif;font-style:italic;font-size:21px">Marin Olympe</div>
+    <div style="margin-top:2px;font-size:13px;color:#A79F95">@marin.olympe · Olympe</div>
+    <div style="margin-top:8px;font-size:14px;font-style:italic;color:#746D64">Drinks and the door, for two</div>
+    <sc-if value="{{ doorNotConfirmed }}" hint-placeholder-val="{{ true }}">
+      <button onClick="{{ onConfirmDoor }}" style="margin-top:16px;width:100%;min-height:44px;appearance:none;border:0;border-radius:2px;background:#0C0B09;color:#FFFFFF;font-family:'EB Garamond',serif;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer">Confirm arrival</button>
+    </sc-if>
+    <sc-if value="{{ doorConfirmed }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top:16px;border-top:1px solid #E4E0D8;padding-top:12px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#3F5F46">Inside · 19:44</div>
+    </sc-if>
+  </div>
+
+  <div style="margin-top:26px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Guest list</div>
+  <div style="margin-top:2px">
+    <sc-for list="{{ doorGuests }}" as="g" hint-placeholder-count="4">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #F0EDE8;padding:11px 0">
+        <div style="min-width:0"><span style="font-size:15px;color:#0C0B09">{{ g.name }}</span> <span style="font-size:12px;color:#A79F95">{{ g.handle }}</span></div>
+        <span style="flex:none;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:{{ g.color }}">{{ g.status }}</span>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="margin-top:40px;border-top:1px solid #DED9D1;padding:20px 0;text-align:center">
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Thiase — partners</span>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="dv-next">Try next: "merge <a class="dv-oid" href="#2a">2a</a>'s verdict into <a class="dv-oid" href="#2b">2b</a>'s list" · "add a party-size counter to the door" · "show the member side while being scanned"</p>
+</section>
+
+<section class="dv-turn" id="t1">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Experience assignment (admin) + member invitations</span></div>
+<p class="dv-note">Tokens lifted from application.css (ink #0C0B09, line #DED9D1, muted #746D64, whisper #A79F95, gold #9B7A3E). Venues from seeds (Maison Aurige, Le Vantage, Villa Ondine) plus two invented Paris addresses. Week of 6–12 July 2026, Paris wired, other cities visual. Members are fictional. Everything is clickable — cells open the assignment surface, invite is one action per row, accept/decline and the card QR work on the member side.</p>
+
+<div class="dv-opts">
+
+<!-- ============================== 1a ============================== -->
+<div class="dv-opt" id="1a">
+<div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Admin — Experiences tab in the existing shell, panel pushes in from the right</div>
+<div class="dv-card" data-screen-label="1a Admin week grid + side panel" style="width:1440px;background:#FFFFFF;color:#0C0B09;font-family:'EB Garamond',Georgia,serif">
+<div style="display:flex;align-items:stretch">
+
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column;padding:0 40px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;padding:40px 0 24px">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:24px;letter-spacing:0.06em">Thiase</div>
+        <div style="margin-top:8px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:500">Administration</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-bottom:4px">
+        <span style="font-size:14px;color:#746D64">@marin</span>
+        <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#7A2E24;cursor:pointer">Sign out</span>
+      </div>
+    </div>
+    <div style="display:flex;gap:32px;border-bottom:1px solid #DED9D1">
+      <span style="padding-bottom:12px;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64;cursor:pointer">Profiles</span>
+      <span style="padding-bottom:12px;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64;cursor:pointer">Partners</span>
+      <span style="padding-bottom:12px;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64;cursor:pointer">Requests <span style="color:#9B7A3E">2</span></span>
+      <span style="padding-bottom:12px;font-size:14px;letter-spacing:0.14em;text-transform:uppercase;color:#0C0B09;border-bottom:1px solid #0C0B09;margin-bottom:-1px">Experiences</span>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding:32px 0 0">
+      <div>
+        <h1 style="margin:0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:24px;letter-spacing:0.02em">Experiences</h1>
+        <p style="margin:4px 0 0;font-size:14px;color:#746D64">Four addresses are granting this week</p>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:10px;padding-bottom:2px">
+        <span style="font-size:14px;color:#A79F95;cursor:pointer;padding:0 4px">‹</span>
+        <span style="font-size:14px;letter-spacing:0.04em;color:#0C0B09">Week of 6 – 12 July</span>
+        <span style="font-size:14px;color:#A79F95;cursor:pointer;padding:0 4px">›</span>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:24px;margin-top:20px;border-bottom:1px solid #DED9D1">
+      <span style="padding-bottom:10px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#0C0B09;border-bottom:1px solid #0C0B09;margin-bottom:-1px">Paris</span>
+      <span style="padding-bottom:10px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#A79F95;cursor:pointer">St Tropez</span>
+      <span style="padding-bottom:10px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#A79F95;cursor:pointer">Cannes</span>
+      <span style="padding-bottom:10px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#A79F95;cursor:pointer">Monaco</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:200px repeat(7,1fr);margin-top:24px;border-bottom:1px solid #DED9D1">
+      <div></div>
+      <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#0C0B09">Mon 6</div>
+      <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Tue 7</div>
+      <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Wed 8</div>
+      <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Thu 9</div>
+      <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Fri 10</div>
+      <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Sat 11</div>
+      <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Sun 12</div>
+    </div>
+
+    <sc-for list="{{ rows1 }}" as="row" hint-placeholder-count="6">
+      <div style="display:grid;grid-template-columns:200px repeat(7,1fr);border-top:1px solid {{ row.topBorder }}">
+        <div style="padding:13px 12px 11px 0">
+          <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:#0C0B09">{{ row.venue }}</div>
+          <div style="margin-top:2px;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64">{{ row.slot }}</div>
+        </div>
+        <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="7">
+          <button onClick="{{ cell.onClick }}" style="appearance:none;border:0;border-left:1px solid #F0EDE8;background:{{ cell.bg }};box-shadow:{{ cell.shadow }};cursor:{{ cell.cursor }};padding:13px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:1px;font-family:'EB Garamond',Georgia,serif" style-hover="background:#F7F6F3">
+            <span style="font-size:15px;letter-spacing:0.04em;color:{{ cell.fg }}">{{ cell.main }}</span>
+            <span style="font-size:10px;letter-spacing:0.1em;color:#A79F95;font-style:{{ cell.subStyle }};min-height:14px">{{ cell.sub }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-for>
+    <div style="border-top:1px solid #DED9D1"></div>
+    <div style="flex:1"></div>
+    <div style="border-top:1px solid #DED9D1;margin-top:40px;padding:20px 0;text-align:center">
+      <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Thiase — internal</span>
+    </div>
+  </div>
+
+  <sc-if value="{{ panelA }}" hint-placeholder-val="{{ true }}">
+    <div style="width:396px;flex:none;border-left:1px solid #DED9D1;background:#FFFFFF;box-shadow:-24px 0 60px rgba(12,11,9,0.05);padding:32px 30px 28px;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:baseline;justify-content:space-between">
+        <span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Assignment</span>
+        <button onClick="{{ panelA.onClose }}" style="appearance:none;background:none;border:0;font-family:'EB Garamond',serif;font-size:14px;color:#A79F95;cursor:pointer;padding:0" style-hover="color:#0C0B09">✕</button>
+      </div>
+      <div style="margin-top:14px;font-family:'Playfair Display',serif;font-style:italic;font-size:22px;line-height:1.15">{{ panelA.venue }}</div>
+      <div style="margin-top:5px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64">{{ panelA.kindSlot }}</div>
+      <div style="margin-top:2px;font-size:14px;font-style:italic;color:#746D64">{{ panelA.date }}</div>
+      <div style="height:1px;background:#DED9D1;margin:18px 0 14px"></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;gap:16px"><span style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#A79F95;padding-top:2px">Offered</span><span style="font-size:14px;text-align:right">{{ panelA.offers }}</span></div>
+        <div style="display:flex;justify-content:space-between;gap:16px"><span style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#A79F95;padding-top:2px">Hoping for</span><span style="font-size:14px;text-align:right">{{ panelA.hopes }}</span></div>
+      </div>
+      <div style="margin-top:14px;padding:10px 0;border-top:1px solid #F0EDE8;border-bottom:1px solid #F0EDE8;font-size:13px;font-style:italic;color:#746D64">{{ panelA.seats }}</div>
+
+      <div style="margin-top:22px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Guest list</div>
+      <div style="margin-top:4px">
+        <sc-for list="{{ panelA.guests }}" as="g" hint-placeholder-count="3">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #F0EDE8;padding:9px 0">
+            <div style="min-width:0"><span style="font-size:15px;color:#0C0B09">{{ g.name }}</span> <span style="font-size:12px;color:#A79F95">{{ g.handle }}</span></div>
+            <span style="flex:none;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:{{ g.color }}">{{ g.status }}</span>
+          </div>
+        </sc-for>
+        <sc-if value="{{ panelA.noGuests }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:14px 0;font-size:13px;font-style:italic;color:#A79F95">No one yet.</div>
+        </sc-if>
+      </div>
+
+      <div style="margin-top:26px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Invite from Paris</div>
+      <input value="{{ qA }}" onChange="{{ onQA }}" placeholder="Search Paris members" style="width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #DED9D1;background:transparent;padding:9px 0;margin-top:6px;font-family:'EB Garamond',Georgia,serif;font-size:15px;color:#0C0B09">
+      <div style="margin-top:2px">
+        <sc-for list="{{ panelA.members }}" as="m" hint-placeholder-count="5">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #F0EDE8;padding:9px 0">
+            <div style="min-width:0">
+              <div style="font-size:15px;color:#0C0B09">{{ m.name }} <span style="font-size:12px;color:#A79F95">{{ m.handle }}</span></div>
+              <div style="margin-top:1px;font-size:11.5px;letter-spacing:0.04em;font-style:italic;color:#746D64">{{ m.line }}</div>
+            </div>
+            <button onClick="{{ m.onInvite }}" style="flex:none;appearance:none;background:none;border:0;border-bottom:1px solid {{ m.actionBorder }};padding:0 0 2px;font-family:'EB Garamond',serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:{{ m.actionColor }};cursor:{{ m.cursor }}">{{ m.action }}</button>
+          </div>
+        </sc-for>
+        <sc-if value="{{ panelA.noMembers }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:14px 0;font-size:13px;font-style:italic;color:#A79F95">No one by that name in Paris.</div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+</div>
+</div>
+</div>
+
+<!-- ============================== 1b ============================== -->
+<div class="dv-opt" id="1b">
+<div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Admin — standalone programme, assignment expands in place</div>
+<div class="dv-card" data-screen-label="1b Admin programme + inline expansion" style="width:1360px;background:#FFFFFF;color:#0C0B09;font-family:'EB Garamond',Georgia,serif;padding:44px 48px 0">
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:24px;letter-spacing:0.06em">Thiase</div>
+      <div style="margin-top:8px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:500">Experiences</div>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:10px;padding-bottom:2px">
+      <span style="font-size:14px;color:#A79F95;cursor:pointer;padding:0 4px">‹</span>
+      <span style="font-size:14px;letter-spacing:0.04em">Week of 6 – 12 July</span>
+      <span style="font-size:14px;color:#A79F95;cursor:pointer;padding:0 4px">›</span>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:baseline;gap:20px;margin-top:30px">
+    <h1 style="margin:0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:34px;letter-spacing:0.02em">Paris</h1>
+    <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#A79F95;cursor:pointer">St Tropez</span>
+    <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#A79F95;cursor:pointer">Cannes</span>
+    <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:17px;color:#A79F95;cursor:pointer">Monaco</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:220px repeat(7,1fr);margin-top:28px;border-bottom:1px solid #DED9D1">
+    <div></div>
+    <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#0C0B09">Mon 6</div>
+    <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Tue 7</div>
+    <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Wed 8</div>
+    <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Thu 9</div>
+    <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Fri 10</div>
+    <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Sat 11</div>
+    <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Sun 12</div>
+  </div>
+
+  <sc-for list="{{ rows2 }}" as="row" hint-placeholder-count="6">
+    <div style="display:grid;grid-template-columns:220px repeat(7,1fr);border-top:1px solid {{ row.topBorder }}">
+      <div style="padding:13px 12px 11px 0">
+        <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:15px;color:#0C0B09">{{ row.venue }}</div>
+        <div style="margin-top:2px;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64">{{ row.slot }}</div>
+      </div>
+      <sc-for list="{{ row.cells }}" as="cell" hint-placeholder-count="7">
+        <button onClick="{{ cell.onClick }}" style="appearance:none;border:0;border-left:1px solid #F0EDE8;background:{{ cell.bg }};box-shadow:{{ cell.shadow }};cursor:{{ cell.cursor }};padding:13px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:1px;font-family:'EB Garamond',Georgia,serif" style-hover="background:#F7F6F3">
+          <span style="font-size:15px;letter-spacing:0.04em;color:{{ cell.fg }}">{{ cell.main }}</span>
+          <span style="font-size:10px;letter-spacing:0.1em;color:#A79F95;font-style:{{ cell.subStyle }};min-height:14px">{{ cell.sub }}</span>
+        </button>
+      </sc-for>
+    </div>
+    <sc-if value="{{ row.band }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#F7F6F3;border-top:1px solid #DED9D1;padding:26px 30px 28px;display:grid;grid-template-columns:280px 1fr 1.1fr;gap:44px">
+        <div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between">
+            <span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Assignment</span>
+            <button onClick="{{ row.band.onClose }}" style="appearance:none;background:none;border:0;font-family:'EB Garamond',serif;font-size:14px;color:#A79F95;cursor:pointer;padding:0" style-hover="color:#0C0B09">✕</button>
+          </div>
+          <div style="margin-top:12px;font-family:'Playfair Display',serif;font-style:italic;font-size:21px;line-height:1.15">{{ row.band.venue }}</div>
+          <div style="margin-top:4px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64">{{ row.band.kindSlot }}</div>
+          <div style="margin-top:2px;font-size:14px;font-style:italic;color:#746D64">{{ row.band.date }}</div>
+          <div style="margin-top:16px;display:flex;flex-direction:column;gap:7px">
+            <div><span style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#A79F95">Offered</span><div style="font-size:14px;margin-top:1px">{{ row.band.offers }}</div></div>
+            <div><span style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#A79F95">Hoping for</span><div style="font-size:14px;margin-top:1px">{{ row.band.hopes }}</div></div>
+          </div>
+          <div style="margin-top:14px;padding-top:10px;border-top:1px solid #E4E0D8;font-size:13px;font-style:italic;color:#746D64">{{ row.band.seats }}</div>
+        </div>
+        <div>
+          <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Guest list</div>
+          <div style="margin-top:4px">
+            <sc-for list="{{ row.band.guests }}" as="g" hint-placeholder-count="3">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #E4E0D8;padding:9px 0">
+                <div style="min-width:0"><span style="font-size:15px;color:#0C0B09">{{ g.name }}</span> <span style="font-size:12px;color:#A79F95">{{ g.handle }}</span></div>
+                <span style="flex:none;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:{{ g.color }}">{{ g.status }}</span>
+              </div>
+            </sc-for>
+            <sc-if value="{{ row.band.noGuests }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:14px 0;font-size:13px;font-style:italic;color:#A79F95">No one yet.</div>
+            </sc-if>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Invite from Paris</div>
+          <input value="{{ qB }}" onChange="{{ onQB }}" placeholder="Search Paris members" style="width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #DED9D1;background:transparent;padding:9px 0;margin-top:4px;font-family:'EB Garamond',Georgia,serif;font-size:15px;color:#0C0B09">
+          <sc-for list="{{ row.band.membersShort }}" as="m" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #E4E0D8;padding:9px 0">
+              <div style="min-width:0">
+                <div style="font-size:15px;color:#0C0B09">{{ m.name }} <span style="font-size:12px;color:#A79F95">{{ m.handle }}</span></div>
+                <div style="margin-top:1px;font-size:11.5px;letter-spacing:0.04em;font-style:italic;color:#746D64">{{ m.line }}</div>
+              </div>
+              <button onClick="{{ m.onInvite }}" style="flex:none;appearance:none;background:none;border:0;border-bottom:1px solid {{ m.actionBorder }};padding:0 0 2px;font-family:'EB Garamond',serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:{{ m.actionColor }};cursor:{{ m.cursor }}">{{ m.action }}</button>
+            </div>
+          </sc-for>
+          <div style="padding:8px 0 0;font-size:11px;font-style:italic;color:#A79F95">{{ row.band.moreLine }}</div>
+        </div>
+      </div>
+    </sc-if>
+  </sc-for>
+  <div style="border-top:1px solid #DED9D1"></div>
+  <div style="border-top:1px solid #DED9D1;margin-top:44px;padding:20px 0;text-align:center">
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Thiase — internal</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================== 1c ============================== -->
+<div class="dv-opt" id="1c">
+<div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Admin — the week by moment, slots as rows, overlay assignment · click a venue</div>
+<div class="dv-card" data-screen-label="1c Admin moments grid + overlay" style="width:1240px;background:#FFFFFF;color:#0C0B09;font-family:'EB Garamond',Georgia,serif;padding:44px 48px 0;position:relative">
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:24px;letter-spacing:0.06em">Thiase</div>
+      <div style="margin-top:8px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:500">Experiences — Paris</div>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:10px;padding-bottom:2px">
+      <span style="font-size:14px;color:#A79F95;cursor:pointer;padding:0 4px">‹</span>
+      <span style="font-size:14px;letter-spacing:0.04em">6 – 12 July</span>
+      <span style="font-size:14px;color:#A79F95;cursor:pointer;padding:0 4px">›</span>
+    </div>
+  </div>
+  <h1 style="margin:26px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:28px;letter-spacing:0.02em">The week, by moment</h1>
+  <p style="margin:4px 0 0;font-size:14px;font-style:italic;color:#746D64">Every address granting a given hour, side by side</p>
+
+  <div style="display:grid;grid-template-columns:150px repeat(7,1fr);margin-top:26px;border-bottom:1px solid #DED9D1">
+    <div></div>
+    <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#0C0B09">Mon 6</div>
+    <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Tue 7</div>
+    <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Wed 8</div>
+    <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Thu 9</div>
+    <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Fri 10</div>
+    <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Sat 11</div>
+    <div style="padding:0 0 10px;text-align:center;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#746D64">Sun 12</div>
+  </div>
+
+  <sc-for list="{{ moments }}" as="mrow" hint-placeholder-count="6">
+    <div style="display:grid;grid-template-columns:150px repeat(7,1fr);border-top:1px solid #F0EDE8;min-height:56px">
+      <div style="padding:12px 12px 12px 0">
+        <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:15px">{{ mrow.slot }}</div>
+        <div style="margin-top:2px;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#A79F95">{{ mrow.hours }}</div>
+      </div>
+      <sc-for list="{{ mrow.cells }}" as="mcell" hint-placeholder-count="7">
+        <div style="border-left:1px solid #F0EDE8;padding:8px 6px;display:flex;flex-direction:column;gap:4px;justify-content:center">
+          <sc-for list="{{ mcell.chips }}" as="chip" hint-placeholder-count="1">
+            <button onClick="{{ chip.onClick }}" style="appearance:none;background:{{ chip.bg }};border:1px solid {{ chip.border }};border-radius:2px;padding:5px 8px;display:flex;align-items:baseline;justify-content:space-between;gap:6px;cursor:pointer;font-family:'EB Garamond',Georgia,serif" style-hover="border-color:#0C0B09">
+              <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:12.5px;color:{{ chip.fg }}">{{ chip.venue }}</span>
+              <span style="font-size:11.5px;letter-spacing:0.04em;color:{{ chip.fg }}">{{ chip.count }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </sc-for>
+  <div style="border-top:1px solid #DED9D1"></div>
+  <div style="border-top:1px solid #DED9D1;margin-top:44px;padding:20px 0;text-align:center">
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Thiase — internal</span>
+  </div>
+
+  <sc-if value="{{ panelC }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;background:rgba(247,246,243,0.72);display:flex;align-items:center;justify-content:center;padding:40px">
+      <div style="width:460px;background:#FFFFFF;border:1px solid #DED9D1;box-shadow:0 18px 60px rgba(12,11,9,0.10);padding:30px 32px 26px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between">
+          <span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Assignment</span>
+          <button onClick="{{ panelC.onClose }}" style="appearance:none;background:none;border:0;font-family:'EB Garamond',serif;font-size:14px;color:#A79F95;cursor:pointer;padding:0" style-hover="color:#0C0B09">✕</button>
+        </div>
+        <div style="margin-top:12px;font-family:'Playfair Display',serif;font-style:italic;font-size:22px;line-height:1.15">{{ panelC.venue }}</div>
+        <div style="margin-top:4px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64">{{ panelC.kindSlot }}</div>
+        <div style="margin-top:2px;font-size:14px;font-style:italic;color:#746D64">{{ panelC.date }}</div>
+        <div style="margin-top:14px;padding:10px 0;border-top:1px solid #F0EDE8;border-bottom:1px solid #F0EDE8;display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;justify-content:space-between;gap:16px"><span style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#A79F95;padding-top:2px">Offered</span><span style="font-size:14px;text-align:right">{{ panelC.offers }}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:16px"><span style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#A79F95;padding-top:2px">Hoping for</span><span style="font-size:14px;text-align:right">{{ panelC.hopes }}</span></div>
+          <div style="font-size:13px;font-style:italic;color:#746D64">{{ panelC.seats }}</div>
+        </div>
+        <div style="margin-top:16px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Guest list</div>
+        <sc-for list="{{ panelC.guests }}" as="g" hint-placeholder-count="2">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #F0EDE8;padding:8px 0">
+            <div style="min-width:0"><span style="font-size:14px;color:#0C0B09">{{ g.name }}</span> <span style="font-size:12px;color:#A79F95">{{ g.handle }}</span></div>
+            <span style="flex:none;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:{{ g.color }}">{{ g.status }}</span>
+          </div>
+        </sc-for>
+        <sc-if value="{{ panelC.noGuests }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:10px 0;font-size:13px;font-style:italic;color:#A79F95">No one yet.</div>
+        </sc-if>
+        <div style="margin-top:18px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Invite from Paris</div>
+        <input value="{{ qC }}" onChange="{{ onQC }}" placeholder="Search Paris members" style="width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #DED9D1;background:transparent;padding:8px 0;margin-top:4px;font-family:'EB Garamond',Georgia,serif;font-size:15px;color:#0C0B09">
+        <sc-for list="{{ panelC.membersShort }}" as="m" hint-placeholder-count="3">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #F0EDE8;padding:8px 0">
+            <div style="min-width:0">
+              <div style="font-size:14px;color:#0C0B09">{{ m.name }} <span style="font-size:12px;color:#A79F95">{{ m.handle }}</span></div>
+              <div style="margin-top:1px;font-size:11px;letter-spacing:0.04em;font-style:italic;color:#746D64">{{ m.line }}</div>
+            </div>
+            <button onClick="{{ m.onInvite }}" style="flex:none;appearance:none;background:none;border:0;border-bottom:1px solid {{ m.actionBorder }};padding:0 0 2px;font-family:'EB Garamond',serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:{{ m.actionColor }};cursor:{{ m.cursor }}">{{ m.action }}</button>
+          </div>
+        </sc-for>
+        <div style="padding:8px 0 0;font-size:11px;font-style:italic;color:#A79F95">{{ panelC.moreLine }}</div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</div>
+
+</div>
+
+<div class="dv-opts">
+
+<!-- ============================== 1d ============================== -->
+<div class="dv-opt" id="1d">
+<div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Member — experiences as a section on the existing profile</div>
+<div class="dv-card" data-screen-label="1d Member profile with experiences section" style="width:420px;background:#FFFFFF;color:#0C0B09;font-family:'EB Garamond',Georgia,serif;padding:0 24px">
+
+  <div style="padding:48px 0 32px;text-align:center">
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:36px;letter-spacing:0.06em;line-height:1.08">Thiase</div>
+    <div style="width:48px;height:1px;background:#C8BFB4;margin:24px auto 0"></div>
+  </div>
+
+  <div style="text-align:center">
+    <div style="font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:500">Member</div>
+    <h1 style="margin:12px 0 0;font-family:'Playfair Display',serif;font-style:italic;font-weight:400;font-size:34px;letter-spacing:0.02em;line-height:1.08">Marin Olympe</h1>
+    <p style="margin:4px 0 0;font-size:14px;color:#746D64">@marin.olympe</p>
+  </div>
+
+  <div style="margin-top:32px;border-radius:14px;background:#F7F6F3;padding:28px 24px;text-align:center">
+    <div style="font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:500">Your rank</div>
+    <div style="margin-top:12px;font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:#9B7A3E">Olympe</div>
+    <p style="margin:8px auto 0;max-width:280px;font-size:14px;font-style:italic;color:#746D64">Untouchable. The visible summit.</p>
+    <div style="margin-top:28px;text-align:left">
+      <div style="font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:500">Perks now</div>
+      <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px">
+        <span style="border:1px solid #9B7A3E;color:#9B7A3E;background:rgba(155,122,62,0.08);padding:4px 10px;font-size:10px;letter-spacing:0.1em;text-transform:uppercase">Restaurant</span>
+        <span style="border:1px solid #9B7A3E;color:#9B7A3E;background:rgba(155,122,62,0.08);padding:4px 10px;font-size:10px;letter-spacing:0.1em;text-transform:uppercase">Brunch</span>
+        <span style="border:1px solid #9B7A3E;color:#9B7A3E;background:rgba(155,122,62,0.08);padding:4px 10px;font-size:10px;letter-spacing:0.1em;text-transform:uppercase">Club</span>
+        <span style="border:1px solid #9B7A3E;color:#9B7A3E;background:rgba(155,122,62,0.08);padding:4px 10px;font-size:10px;letter-spacing:0.1em;text-transform:uppercase">Festival</span>
+        <span style="border:1px solid #9B7A3E;color:#9B7A3E;background:rgba(155,122,62,0.08);padding:4px 10px;font-size:10px;letter-spacing:0.1em;text-transform:uppercase">Private</span>
+        <span style="border:1px solid #9B7A3E;color:#9B7A3E;background:rgba(155,122,62,0.08);padding:4px 10px;font-size:10px;letter-spacing:0.1em;text-transform:uppercase">DJ Booth</span>
+      </div>
+      <div style="margin-top:16px;border-top:1px solid #E4E0D8;border-bottom:1px solid #E4E0D8;padding:12px 0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:#746D64">
+        <p style="margin:0"><span style="color:#0C0B09">Invitations</span> Unlimited</p>
+        <p style="margin:0"><span style="color:#0C0B09">Charis</span> Annual retreat, birthday venue, travel, Charis Safety Fund access</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px">
+    <div style="font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:500">Experiences</div>
+    <p style="margin:8px 0 0;font-size:14px;font-style:italic;color:#746D64">Where you are expected.</p>
+    <div style="margin-top:14px;display:flex;flex-direction:column;gap:14px">
+      <sc-for list="{{ memD.cards }}" as="card" hint-placeholder-count="4">
+        <sc-if value="{{ card.isPending }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid #DED9D1;border-radius:14px;padding:20px 22px;background:#FFFFFF">
+            <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64">{{ card.meta }}</div>
+            <div style="margin-top:6px;font-family:'Playfair Display',serif;font-style:italic;font-size:21px">{{ card.venue }}</div>
+            <div style="margin-top:5px;font-size:14px;font-style:italic;color:#746D64">{{ card.offer }}</div>
+            <div style="display:flex;gap:28px;margin-top:16px;border-top:1px solid #F0EDE8;padding-top:13px">
+              <button onClick="{{ card.onAccept }}" style="appearance:none;background:none;border:0;border-bottom:1px solid #0C0B09;padding:0 0 2px;font-family:'EB Garamond',serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#0C0B09;cursor:pointer">Accept</button>
+              <button onClick="{{ card.onDecline }}" style="appearance:none;background:none;border:0;border-bottom:1px solid transparent;padding:0 0 2px;font-family:'EB Garamond',serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#A79F95;cursor:pointer" style-hover="color:#746D64">Decline</button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ card.isAccepted }}" hint-placeholder-val="{{ false }}">
+          <div style="border-radius:14px;background:#0C0B09;color:#FFFFFF;padding:22px 24px 18px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between">
+              <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:15px;letter-spacing:0.06em">Thiase</span>
+              <span style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#D8C7A0">Member</span>
+            </div>
+            <div style="height:1px;background:rgba(255,255,255,0.14);margin:14px 0 16px"></div>
+            <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:22px">{{ card.venue }}</div>
+            <div style="margin-top:5px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.55)">{{ card.meta }}</div>
+            <div style="margin-top:7px;font-size:13px;font-style:italic;color:rgba(255,255,255,0.7)">{{ card.offer }}</div>
+            <sc-if value="{{ card.qrOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 0 4px;border-top:1px solid rgba(255,255,255,0.14)">
+                <div style="background:#FFFFFF;border-radius:6px;padding:8px;line-height:0">{{ qrImg }}</div>
+                <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.45)">Shown once at the door</div>
+              </div>
+            </sc-if>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:16px;border-top:1px solid rgba(255,255,255,0.14);padding-top:13px">
+              <div><div style="font-size:14px">Marin Olympe</div><div style="font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.45)">@marin.olympe</div></div>
+              <button onClick="{{ card.onQr }}" style="appearance:none;background:none;border:0;border-bottom:1px solid #D8C7A0;padding:0 0 2px;font-family:'EB Garamond',serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#D8C7A0;cursor:pointer">{{ card.qrLabel }}</button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ card.isDeclined }}" hint-placeholder-val="{{ false }}">
+          <div style="border-top:1px solid #EDEAE4;border-bottom:1px solid #EDEAE4;padding:13px 2px;font-size:13px;font-style:italic;color:#A79F95">{{ card.venue }} — declined. Another evening perhaps.</div>
+        </sc-if>
+        <sc-if value="{{ card.isMissed }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid #EDEAE4;border-radius:14px;padding:16px 22px;background:#FBFAF8">
+            <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#A79F95">{{ card.meta }}</div>
+            <div style="margin-top:5px;font-size:13.5px;font-style:italic;color:#746D64">{{ card.missText }}</div>
+          </div>
+        </sc-if>
+      </sc-for>
+    </div>
+    <div style="margin-top:26px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Attended</div>
+    <div style="margin-top:2px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #F0EDE8;padding:10px 0">
+        <div><span style="font-size:15px">Maison Aurige</span> <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Dinner</span></div>
+        <span style="font-size:12px;color:#A79F95">12 June</span>
+      </div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #F0EDE8;padding:10px 0">
+        <div><span style="font-size:15px">Le Vantage</span> <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Night</span></div>
+        <span style="font-size:12px;color:#A79F95">29 May</span>
+      </div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #F0EDE8;padding:10px 0">
+        <div><span style="font-size:15px">Hôtel Sévigné</span> <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Morning</span></div>
+        <span style="font-size:12px;color:#A79F95">3 May</span>
+      </div>
+    </div>
+    <p style="margin:12px 0 0;font-size:13px;font-style:italic;color:#746D64">Nine evenings this season. The circle remembers.</p>
+  </div>
+
+  <div style="margin-top:40px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <div style="font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:500">Details</div>
+      <span style="border:1px solid #C8BFB4;padding:6px 12px;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#746D64;cursor:pointer">Edit</span>
+    </div>
+    <div style="margin-top:12px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #DED9D1;padding:12px 0"><span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Ville principale</span><span style="font-size:15px;text-align:right">Paris</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #DED9D1;padding:12px 0"><span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Ville secondaire</span><span style="font-size:15px;font-style:italic;color:#746D64;text-align:right">Optional — not shared</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #DED9D1;padding:12px 0"><span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Email</span><span style="font-size:15px;text-align:right">marin@thiase.com</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #DED9D1;padding:12px 0"><span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Phone</span><span style="font-size:15px;font-style:italic;color:#746D64;text-align:right">Optional — not shared</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #DED9D1;padding:12px 0"><span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Followers</span><span style="font-size:15px;text-align:right">10K – 50K</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #DED9D1;padding:12px 0"><span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Languages</span><span style="font-size:15px;text-align:right">French · English</span></div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #DED9D1;padding:12px 0"><span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Experiences</span><span style="font-size:15px;text-align:right">Club · Private · DJ booth</span></div>
+    </div>
+  </div>
+
+  <div style="margin-top:40px">
+    <div style="font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:500">Inner circle</div>
+    <p style="margin:8px 0 0;font-size:14px;font-style:italic;color:#746D64">Unlimited invitations.</p>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #DED9D1;padding:12px 0;margin-top:4px">
+      <div>
+        <p style="margin:0;font-size:15px">@lou.menade</p>
+        <p style="margin:2px 0 0;font-size:11px;letter-spacing:0.06em;color:#A79F95">Requested 28 June</p>
+      </div>
+      <span style="border:1px solid #9B7A3E;color:#9B7A3E;background:rgba(155,122,62,0.08);border-radius:14px;padding:4px 10px;font-size:10px;letter-spacing:0.1em;text-transform:uppercase">Awaiting review</span>
+    </div>
+    <div style="margin-top:26px">
+      <p style="margin:0 0 12px;text-align:center;font-size:14px;font-style:italic;color:#746D64">Invite someone into your circle for review.</p>
+      <button style="width:100%;min-height:44px;appearance:none;border:0;border-radius:2px;background:#0C0B09;color:#FFFFFF;font-family:'EB Garamond',serif;font-size:13px;letter-spacing:0.14em;text-transform:uppercase;cursor:pointer">Put someone forward</button>
+    </div>
+  </div>
+
+  <div style="height:1px;background:#DED9D1;margin-top:48px"></div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:20px;padding:30px 0 34px">
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#746D64;cursor:pointer">Profile</span>
+    <span style="color:#A79F95">·</span>
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#746D64;cursor:pointer">Invite</span>
+    <span style="color:#A79F95">·</span>
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#7A2E24;cursor:pointer">Sign out</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================== 1e ============================== -->
+<div class="dv-opt" id="1e">
+<div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Member — a dedicated experiences screen</div>
+<div class="dv-card" data-screen-label="1e Member experiences screen" style="width:420px;background:#FFFFFF;color:#0C0B09;font-family:'EB Garamond',Georgia,serif;padding:0 24px">
+
+  <div style="padding:48px 0 32px;text-align:center">
+    <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:36px;letter-spacing:0.06em;line-height:1.08">Thiase</div>
+    <div style="width:48px;height:1px;background:#C8BFB4;margin:24px auto 0"></div>
+  </div>
+
+  <div style="text-align:center">
+    <div style="font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:500">Experiences</div>
+    <p style="margin:10px auto 0;max-width:280px;font-size:14px;font-style:italic;color:#746D64">Where you are expected.</p>
+  </div>
+
+  <div style="margin-top:36px">
+    <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Invitations</div>
+    <div style="margin-top:12px;display:flex;flex-direction:column;gap:14px">
+      <sc-for list="{{ memE.cards }}" as="card" hint-placeholder-count="4">
+        <sc-if value="{{ card.isPending }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid #DED9D1;border-radius:14px;padding:20px 22px;background:#FFFFFF">
+            <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64">{{ card.meta }}</div>
+            <div style="margin-top:6px;font-family:'Playfair Display',serif;font-style:italic;font-size:21px">{{ card.venue }}</div>
+            <div style="margin-top:5px;font-size:14px;font-style:italic;color:#746D64">{{ card.offer }}</div>
+            <div style="display:flex;gap:28px;margin-top:16px;border-top:1px solid #F0EDE8;padding-top:13px">
+              <button onClick="{{ card.onAccept }}" style="appearance:none;background:none;border:0;border-bottom:1px solid #0C0B09;padding:0 0 2px;font-family:'EB Garamond',serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#0C0B09;cursor:pointer">Accept</button>
+              <button onClick="{{ card.onDecline }}" style="appearance:none;background:none;border:0;border-bottom:1px solid transparent;padding:0 0 2px;font-family:'EB Garamond',serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#A79F95;cursor:pointer" style-hover="color:#746D64">Decline</button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ card.isAccepted }}" hint-placeholder-val="{{ false }}">
+          <div style="border-radius:14px;background:#0C0B09;color:#FFFFFF;padding:22px 24px 18px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between">
+              <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:15px;letter-spacing:0.06em">Thiase</span>
+              <span style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#D8C7A0">Member</span>
+            </div>
+            <div style="height:1px;background:rgba(255,255,255,0.14);margin:14px 0 16px"></div>
+            <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:22px">{{ card.venue }}</div>
+            <div style="margin-top:5px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.55)">{{ card.meta }}</div>
+            <div style="margin-top:7px;font-size:13px;font-style:italic;color:rgba(255,255,255,0.7)">{{ card.offer }}</div>
+            <sc-if value="{{ card.qrOpen }}" hint-placeholder-val="{{ false }}">
+              <div style="margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 0 4px;border-top:1px solid rgba(255,255,255,0.14)">
+                <div style="background:#FFFFFF;border-radius:6px;padding:8px;line-height:0">{{ qrImg }}</div>
+                <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.45)">Shown once at the door</div>
+              </div>
+            </sc-if>
+            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:16px;border-top:1px solid rgba(255,255,255,0.14);padding-top:13px">
+              <div><div style="font-size:14px">Marin Olympe</div><div style="font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.45)">@marin.olympe</div></div>
+              <button onClick="{{ card.onQr }}" style="appearance:none;background:none;border:0;border-bottom:1px solid #D8C7A0;padding:0 0 2px;font-family:'EB Garamond',serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#D8C7A0;cursor:pointer">{{ card.qrLabel }}</button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ card.isDeclined }}" hint-placeholder-val="{{ false }}">
+          <div style="border-top:1px solid #EDEAE4;border-bottom:1px solid #EDEAE4;padding:13px 2px;font-size:13px;font-style:italic;color:#A79F95">{{ card.venue }} — declined. Another evening perhaps.</div>
+        </sc-if>
+        <sc-if value="{{ card.isMissed }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid #EDEAE4;border-radius:14px;padding:16px 22px;background:#FBFAF8">
+            <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#A79F95">{{ card.meta }}</div>
+            <div style="margin-top:5px;font-size:13.5px;font-style:italic;color:#746D64">{{ card.missText }}</div>
+          </div>
+        </sc-if>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="margin-top:38px">
+    <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Attended</div>
+    <div style="margin-top:2px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #F0EDE8;padding:10px 0">
+        <div><span style="font-size:15px">Maison Aurige</span> <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Dinner</span></div>
+        <span style="font-size:12px;color:#A79F95">12 June</span>
+      </div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #F0EDE8;padding:10px 0">
+        <div><span style="font-size:15px">Le Vantage</span> <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Night</span></div>
+        <span style="font-size:12px;color:#A79F95">29 May</span>
+      </div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #F0EDE8;padding:10px 0">
+        <div><span style="font-size:15px">Hôtel Sévigné</span> <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Morning</span></div>
+        <span style="font-size:12px;color:#A79F95">3 May</span>
+      </div>
+    </div>
+    <p style="margin:12px 0 0;font-size:13px;font-style:italic;color:#746D64">Nine evenings this season. The circle remembers.</p>
+  </div>
+
+  <div style="height:1px;background:#DED9D1;margin-top:44px"></div>
+  <div style="display:flex;align-items:center;justify-content:center;gap:20px;padding:30px 0 34px">
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#746D64;cursor:pointer">Profile</span>
+    <span style="color:#A79F95">·</span>
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#0C0B09;cursor:pointer">Experiences</span>
+    <span style="color:#A79F95">·</span>
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#746D64;cursor:pointer">Invite</span>
+    <span style="color:#A79F95">·</span>
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#7A2E24;cursor:pointer">Sign out</span>
+  </div>
+</div>
+</div>
+
+<!-- ============================== 1f ============================== -->
+<div class="dv-opt" id="1f">
+<div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>Member — desktop, the week at a wider table</div>
+<div class="dv-card" data-screen-label="1f Member experiences desktop" style="width:960px;background:#FFFFFF;color:#0C0B09;font-family:'EB Garamond',Georgia,serif;padding:0 56px">
+
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;padding:40px 0 24px;border-bottom:1px solid #DED9D1">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:24px;letter-spacing:0.06em">Thiase</div>
+      <div style="margin-top:8px;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;font-weight:500">Experiences</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-bottom:4px">
+      <span style="font-size:14px;color:#746D64">@marin.olympe</span>
+      <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#7A2E24;cursor:pointer">Sign out</span>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 360px;gap:56px;padding:36px 0 48px">
+    <div>
+      <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Invitations</div>
+      <p style="margin:8px 0 0;font-size:14px;font-style:italic;color:#746D64">This week holds a place for you.</p>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{ memF.cards }}" as="card" hint-placeholder-count="4">
+          <sc-if value="{{ card.isPending }}" hint-placeholder-val="{{ false }}">
+            <div style="border:1px solid #DED9D1;border-radius:14px;padding:20px 24px;background:#FFFFFF;display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+              <div>
+                <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64">{{ card.meta }}</div>
+                <div style="margin-top:6px;font-family:'Playfair Display',serif;font-style:italic;font-size:21px">{{ card.venue }}</div>
+                <div style="margin-top:5px;font-size:14px;font-style:italic;color:#746D64">{{ card.offer }}</div>
+              </div>
+              <div style="display:flex;gap:24px;flex:none;padding-bottom:2px">
+                <button onClick="{{ card.onAccept }}" style="appearance:none;background:none;border:0;border-bottom:1px solid #0C0B09;padding:0 0 2px;font-family:'EB Garamond',serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#0C0B09;cursor:pointer">Accept</button>
+                <button onClick="{{ card.onDecline }}" style="appearance:none;background:none;border:0;border-bottom:1px solid transparent;padding:0 0 2px;font-family:'EB Garamond',serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#A79F95;cursor:pointer" style-hover="color:#746D64">Decline</button>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ card.isAccepted }}" hint-placeholder-val="{{ false }}">
+            <div style="border:1px solid #DED9D1;border-radius:14px;padding:20px 24px;background:#F7F6F3;display:flex;align-items:flex-end;justify-content:space-between;gap:24px">
+              <div>
+                <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#746D64">{{ card.meta }}</div>
+                <div style="margin-top:6px;font-family:'Playfair Display',serif;font-style:italic;font-size:21px">{{ card.venue }}</div>
+                <div style="margin-top:5px;font-size:14px;font-style:italic;color:#746D64">{{ card.offer }}</div>
+              </div>
+              <span style="flex:none;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#9B7A3E;padding-bottom:4px">On your card</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ card.isDeclined }}" hint-placeholder-val="{{ false }}">
+            <div style="border-top:1px solid #EDEAE4;border-bottom:1px solid #EDEAE4;padding:13px 2px;font-size:13px;font-style:italic;color:#A79F95">{{ card.venue }} — declined. Another evening perhaps.</div>
+          </sc-if>
+          <sc-if value="{{ card.isMissed }}" hint-placeholder-val="{{ false }}">
+            <div style="border:1px solid #EDEAE4;border-radius:14px;padding:16px 24px;background:#FBFAF8">
+              <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#A79F95">{{ card.meta }}</div>
+              <div style="margin-top:5px;font-size:13.5px;font-style:italic;color:#746D64">{{ card.missText }}</div>
+            </div>
+          </sc-if>
+        </sc-for>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Your card</div>
+      <div style="margin-top:14px;border-radius:14px;background:#0C0B09;color:#FFFFFF;padding:22px 24px 18px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between">
+          <span style="font-family:'Playfair Display',serif;font-style:italic;font-size:15px;letter-spacing:0.06em">Thiase</span>
+          <span style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#D8C7A0">Member</span>
+        </div>
+        <div style="height:1px;background:rgba(255,255,255,0.14);margin:14px 0 16px"></div>
+        <div style="font-family:'Playfair Display',serif;font-style:italic;font-size:22px">Maison Aurige</div>
+        <div style="margin-top:5px;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.55)">Dinner · Wednesday 8 July</div>
+        <div style="margin-top:7px;font-size:13px;font-style:italic;color:rgba(255,255,255,0.7)">A table, menu offered</div>
+        <sc-if value="{{ memF.staticQrOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 0 4px;border-top:1px solid rgba(255,255,255,0.14)">
+            <div style="background:#FFFFFF;border-radius:6px;padding:8px;line-height:0">{{ qrImg }}</div>
+            <div style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.45)">Shown once at the door</div>
+          </div>
+        </sc-if>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:16px;border-top:1px solid rgba(255,255,255,0.14);padding-top:13px">
+          <div><div style="font-size:14px">Marin Olympe</div><div style="font-size:11px;letter-spacing:0.08em;color:rgba(255,255,255,0.45)">@marin.olympe</div></div>
+          <button onClick="{{ memF.onStaticQr }}" style="appearance:none;background:none;border:0;border-bottom:1px solid #D8C7A0;padding:0 0 2px;font-family:'EB Garamond',serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#D8C7A0;cursor:pointer">{{ memF.staticQrLabel }}</button>
+        </div>
+      </div>
+
+      <div style="margin-top:32px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#746D64">Attended</div>
+      <div style="margin-top:2px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #F0EDE8;padding:10px 0">
+          <div><span style="font-size:15px">Maison Aurige</span> <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Dinner</span></div>
+          <span style="font-size:12px;color:#A79F95">12 June</span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #F0EDE8;padding:10px 0">
+          <div><span style="font-size:15px">Le Vantage</span> <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Night</span></div>
+          <span style="font-size:12px;color:#A79F95">29 May</span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid #F0EDE8;padding:10px 0">
+          <div><span style="font-size:15px">Hôtel Sévigné</span> <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">Morning</span></div>
+          <span style="font-size:12px;color:#A79F95">3 May</span>
+        </div>
+      </div>
+      <p style="margin:12px 0 0;font-size:13px;font-style:italic;color:#746D64">Nine evenings this season. The circle remembers.</p>
+    </div>
+  </div>
+
+  <div style="border-top:1px solid #DED9D1;padding:22px 0;text-align:center">
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#A79F95">By invitation only</span>
+  </div>
+</div>
+</div>
+
+</div>
+
+<p class="dv-next">Try next: "make <a class="dv-oid" href="#1a">1a</a>'s panel a floating overlay" · "bring <a class="dv-oid" href="#1c">1c</a>'s moment rows into <a class="dv-oid" href="#1a">1a</a>" · "riff on the member card from <a class="dv-oid" href="#1e">1e</a>" · "new directions"</p>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showPending&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Admin grid&quot;},&quot;fullCellCopy&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;complet&quot;,&quot;numbers&quot;],&quot;default&quot;:&quot;complet&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Admin grid&quot;}}">
+class Component extends DCLogic {
+  DAYS = [
+    { k: 'mon' }, { k: 'tue' }, { k: 'wed' }, { k: 'thu' }, { k: 'fri' }, { k: 'sat' }, { k: 'sun' },
+  ];
+  DAY_FULL = {
+    mon: 'Monday 6 July', tue: 'Tuesday 7 July', wed: 'Wednesday 8 July', thu: 'Thursday 9 July',
+    fri: 'Friday 10 July', sat: 'Saturday 11 July', sun: 'Sunday 12 July',
+  };
+  ROWS = [
+    { venue: 'Maison Aurige', short: 'Aurige', kind: 'Restaurant', slot: 'Lunch', offers: 'Food', hopes: 'Regularity', hopeTags: ['regularity'], first: true,
+      days: { wed: { cap: 2, acc: 2, pen: 0 }, fri: { cap: 2, acc: 1, pen: 1 } } },
+    { venue: 'Maison Aurige', short: 'Aurige', kind: 'Restaurant', slot: 'Dinner', offers: 'Food · Drink', hopes: 'International · Premium', hopeTags: ['international', 'premium'],
+      days: { tue: { cap: 2, acc: 1, pen: 1 }, wed: { cap: 2, acc: 2, pen: 0 }, thu: { cap: 4, acc: 2, pen: 3 } } },
+    { venue: 'Le Vantage', short: 'Vantage', kind: 'Rooftop', slot: 'Golden hour', offers: 'Drink · Entry', hopes: 'International · Social proof', hopeTags: ['international', 'social_proof'], first: true,
+      days: { thu: { cap: 4, acc: 2, pen: 2, dec: 1 }, fri: { cap: 6, acc: 6, pen: 0 }, sat: { cap: 6, acc: 3, pen: 4 } } },
+    { venue: 'Le Vantage', short: 'Vantage', kind: 'Rooftop', slot: 'Night', offers: 'Entry · Transport', hopes: 'Premium · Discretion', hopeTags: ['premium', 'discretion'],
+      days: { fri: { cap: 6, acc: 4, pen: 3 }, sat: { cap: 8, acc: 8, pen: 0 } } },
+    { venue: 'Hôtel Sévigné', short: 'Sévigné', kind: 'Hotel', slot: 'Morning', offers: 'Food', hopes: 'Discretion', hopeTags: ['discretion'], first: true,
+      days: { sat: { cap: 2, acc: 0, pen: 1 }, sun: { cap: 2, acc: 0, pen: 0 } } },
+    { venue: "L'Almanach", short: 'Almanach', kind: 'Restaurant', slot: 'Dinner', offers: 'Food · Drink', hopes: 'Premium · Discretion', hopeTags: ['premium', 'discretion'], first: true,
+      days: { mon: { cap: 2, acc: 2, pen: 0 }, thu: { cap: 2, acc: 1, pen: 0 }, sat: { cap: 4, acc: 2, pen: 2 } } },
+  ];
+  SLOTS = [
+    { name: 'Morning', hours: '8 — 11' }, { name: 'Lunch', hours: '12 — 15' }, { name: 'Afternoon', hours: '15 — 18' },
+    { name: 'Golden hour', hours: '18 — 20' }, { name: 'Dinner', hours: '20 — 23' }, { name: 'Night', hours: '23 —' },
+  ];
+  MEMBERS = [
+    { n: 'Perle Anthème', h: 'perle.anthm', rank: 'Olympe', tags: ['premium', 'discretion'], line: 'Premium · rarely declines' },
+    { n: 'Léonore Vasseur', h: 'leonore.vsr', rank: 'Renegades', tags: ['international', 'social_proof'], line: 'International · a following that carries' },
+    { n: 'Maud Estival', h: 'maud.estival', rank: 'Renegades', tags: ['premium', 'social_proof'], line: 'Prefers golden hour · Paris and Monaco' },
+    { n: 'Sacha Delmas', h: 'sacha.dlm', rank: 'Thyades', tags: ['social_proof', 'regularity'], line: 'Returns often · prefers rooftops' },
+    { n: 'Anouk Ferrand', h: 'anouk.frd', rank: 'Thyades', tags: ['discretion', 'regularity'], line: 'Prefers restaurants · present, never performing' },
+    { n: 'Jules Ardant', h: 'jules.ard', rank: 'Thyades', tags: ['regularity'], line: 'Paris always · reliable' },
+    { n: 'Nino Castellane', h: 'nino.cst', rank: 'Ménades', tags: ['international'], line: 'New this season · multilingual' },
+    { n: 'Côme Laroche', h: 'come.lrc', rank: 'Ménades', tags: ['discretion'], line: 'Quiet tables · early evenings' },
+  ];
+  GUESTS = [
+    { n: 'Colette Marchal', h: 'colette.mar' }, { n: 'Basile Vernet', h: 'basile.vrn' }, { n: 'Élia Fontan', h: 'elia.fontan' },
+    { n: 'Octave Rey', h: 'octave.rey' }, { n: 'Louve Chastain', h: 'louve.chn' }, { n: 'Marguerite Adler', h: 'marg.adler' },
+    { n: 'Aurèle Duras', h: 'aurele.drs' }, { n: 'Isaure Bellay', h: 'isaure.bly' }, { n: 'Félix Ombrage', h: 'felix.omb' },
+    { n: 'Nadia Alessi', h: 'nadia.alessi' },
+  ];
+  CARDS = [
+    { id: 'vantage', kind: 'invite', venue: 'Le Vantage', slot: 'Golden hour', date: 'Thursday 9 July', offer: 'Drinks and the door, for two' },
+    { id: 'almanach', kind: 'invite', venue: "L'Almanach", slot: 'Dinner', date: 'Saturday 11 July', offer: 'A table, menu offered' },
+    { id: 'aurige', kind: 'accepted', venue: 'Maison Aurige', slot: 'Dinner', date: 'Wednesday 8 July', offer: 'A table, menu offered' },
+    { id: 'ondine', kind: 'missed', venue: 'Villa Ondine', slot: 'Afternoon', date: 'Sunday 12 July',
+      missText: 'Villa Ondine filled before you answered. Another evening will come.' },
+  ];
+
+  state = {
+    selA: { row: 2, day: 'thu' }, qA: '', invA: {},
+    expB: { row: 1, day: 'thu' }, qB: '', invB: {},
+    selC: null, qC: '', invC: {},
+    mem: { d: {}, e: {}, f: {} },
+    qr: {},
+    scanA: 'ok',
+    doorConfirmed: false,
+    viewer3: 'public',
+    scan3: 'ok',
+    scan4: 'ok',
+  };
+
+  buildGrid(selKey, invKey) {
+    const sel = this.state[selKey];
+    const inv = this.state[invKey];
+    const showPending = this.props.showPending ?? true;
+    const fullCopy = this.props.fullCellCopy ?? 'complet';
+    return this.ROWS.map((row, ri) => {
+      const cells = this.DAYS.map((day) => {
+        const d = row.days[day.k];
+        const key = ri + '-' + day.k;
+        if (!d) {
+          return { main: '—', sub: ' ', subStyle: 'normal', fg: '#DBD5CC', bg: 'transparent', shadow: 'none', cursor: 'default', onClick: () => {} };
+        }
+        const extra = (inv[key] || []).length;
+        const pen = d.pen + extra;
+        const full = d.acc >= d.cap;
+        const selected = !!sel && sel.row === ri && sel.day === day.k;
+        return {
+          main: d.acc + ' / ' + d.cap,
+          sub: full ? (fullCopy === 'complet' ? 'complet' : ' ') : (showPending && pen > 0 ? pen + ' pending' : ' '),
+          subStyle: full ? 'italic' : 'normal',
+          fg: full ? '#A79F95' : '#0C0B09',
+          bg: selected ? '#F7F6F3' : 'transparent',
+          shadow: selected ? 'inset 0 0 0 1px #C8BFB4' : 'none',
+          cursor: 'pointer',
+          onClick: () => this.setState(selected ? { [selKey]: null } : { [selKey]: { row: ri, day: day.k } }),
+        };
+      });
+      return { venue: row.venue, slot: row.slot, topBorder: row.first ? '#DED9D1' : '#F0EDE8', cells };
+    });
+  }
+
+  buildPanel(ri, dayK, invKey, qKey, selKey) {
+    const row = this.ROWS[ri];
+    const d = row.days[dayK] || { cap: 0, acc: 0, pen: 0 };
+    const key = ri + '-' + dayK;
+    const invited = this.state[invKey][key] || [];
+    const q = this.state[qKey].toLowerCase();
+    const full = d.acc >= d.cap;
+    const pen = d.pen + invited.length;
+
+    const guests = [];
+    let gi = 0;
+    for (let i = 0; i < d.acc; i++) guests.push(this.mkGuest(this.GUESTS[gi++], 'Accepted', '#3F5F46'));
+    for (let i = 0; i < d.pen; i++) guests.push(this.mkGuest(this.GUESTS[gi++], 'Invited', '#9B7A3E'));
+    for (let i = 0; i < (d.dec || 0); i++) guests.push(this.mkGuest(this.GUESTS[gi++], 'Declined', '#A79F95'));
+    invited.forEach((h) => {
+      const m = this.MEMBERS.find((mm) => mm.h === h);
+      if (m) guests.push({ name: m.n, handle: '@' + m.h, status: 'Invited', color: '#9B7A3E' });
+    });
+
+    const score = (m) => m.tags.filter((t) => row.hopeTags.includes(t)).length;
+    const members = this.MEMBERS
+      .filter((m) => !q || (m.n + ' ' + m.h + ' ' + m.line).toLowerCase().includes(q))
+      .map((m, i) => ({ m, i, s: score(m) }))
+      .sort((a, b) => b.s - a.s || a.i - b.i)
+      .map(({ m }) => {
+        const isInv = invited.includes(m.h);
+        return {
+          name: m.n, handle: '@' + m.h, line: m.rank + ' · ' + m.line,
+          action: isInv ? 'Invited' : 'Invite',
+          actionColor: isInv ? '#A79F95' : '#0C0B09',
+          actionBorder: isInv ? 'transparent' : '#C8BFB4',
+          cursor: isInv ? 'default' : 'pointer',
+          onInvite: isInv ? () => {} : () => this.setState((s) => ({
+            [invKey]: { ...s[invKey], [key]: [...(s[invKey][key] || []), m.h] },
+          })),
+        };
+      });
+
+    return {
+      venue: row.venue,
+      kindSlot: row.kind + ' · ' + row.slot,
+      date: this.DAY_FULL[dayK],
+      offers: row.offers,
+      hopes: row.hopes,
+      seats: full
+        ? 'Complet — ' + d.acc + ' of ' + d.cap + ' seats taken'
+        : d.acc + ' of ' + d.cap + ' seats accepted' + (pen > 0 ? ' · ' + pen + ' invited' : ''),
+      guests,
+      noGuests: guests.length === 0,
+      members,
+      membersShort: members.slice(0, 5),
+      moreLine: members.length > 5 ? 'and ' + (members.length - 5) + ' more in Paris' : ' ',
+      noMembers: members.length === 0,
+      onClose: () => this.setState({ [selKey]: null }),
+    };
+  }
+
+  mkGuest(g, status, color) {
+    return { name: g.n, handle: '@' + g.h, status, color };
+  }
+
+  buildMoments() {
+    const sel = this.state.selC;
+    return this.SLOTS.map((slot) => ({
+      slot: slot.name,
+      hours: slot.hours,
+      cells: this.DAYS.map((day) => {
+        const chips = [];
+        this.ROWS.forEach((row, ri) => {
+          if (row.slot !== slot.name) return;
+          const d = row.days[day.k];
+          if (!d) return;
+          const full = d.acc >= d.cap;
+          const selected = !!sel && sel.row === ri && sel.day === day.k;
+          chips.push({
+            venue: row.short,
+            count: d.acc + '/' + d.cap,
+            fg: full ? '#A79F95' : '#0C0B09',
+            border: selected ? '#0C0B09' : (full ? '#EDEAE4' : '#DED9D1'),
+            bg: selected ? '#F7F6F3' : '#FFFFFF',
+            onClick: () => this.setState({ selC: { row: ri, day: day.k } }),
+          });
+        });
+        return { chips };
+      }),
+    }));
+  }
+
+  memberVals(optKey) {
+    const st = this.state.mem[optKey];
+    const cards = this.CARDS.map((c) => {
+      const status = st[c.id] || (c.kind === 'accepted' ? 'accepted' : c.kind === 'missed' ? 'missed' : 'pending');
+      const qrKey = optKey + c.id;
+      return {
+        id: c.id,
+        venue: c.venue,
+        offer: c.offer || ' ',
+        missText: c.missText || ' ',
+        meta: c.slot + ' · ' + c.date,
+        isPending: status === 'pending',
+        isAccepted: status === 'accepted',
+        isDeclined: status === 'declined',
+        isMissed: status === 'missed',
+        qrOpen: !!this.state.qr[qrKey],
+        qrLabel: this.state.qr[qrKey] ? 'Put away' : 'Present at the door',
+        onAccept: () => this.setState((s) => ({ mem: { ...s.mem, [optKey]: { ...s.mem[optKey], [c.id]: 'accepted' } } })),
+        onDecline: () => this.setState((s) => ({ mem: { ...s.mem, [optKey]: { ...s.mem[optKey], [c.id]: 'declined' } } })),
+        onQr: () => this.setState((s) => ({ qr: { ...s.qr, [qrKey]: !s.qr[qrKey] } })),
+      };
+    });
+    const staticKey = optKey + 'static';
+    return {
+      cards,
+      staticQrOpen: !!this.state.qr[staticKey],
+      staticQrLabel: this.state.qr[staticKey] ? 'Put away' : 'Present at the door',
+      onStaticQr: () => this.setState((s) => ({ qr: { ...s.qr, [staticKey]: !s.qr[staticKey] } })),
+    };
+  }
+
+  qr() {
+    if (this._qr) return this._qr;
+    const N = 25, cell = 4, pad = 8;
+    let seed = 20260706;
+    const rnd = () => {
+      seed = (seed * 1103515245 + 12345) % 2147483648;
+      return seed / 2147483648;
+    };
+    const size = N * cell + pad * 2;
+    const inFinder = (x, y) => (x < 8 && y < 8) || (x >= N - 8 && y < 8) || (x < 8 && y >= N - 8);
+    let rects = '';
+    for (let y = 0; y < N; y++) {
+      for (let x = 0; x < N; x++) {
+        if (inFinder(x, y)) continue;
+        if (rnd() < 0.44) rects += '<rect x="' + (pad + x * cell) + '" y="' + (pad + y * cell) + '" width="' + cell + '" height="' + cell + '"/>';
+      }
+    }
+    const f = (fx, fy) =>
+      '<rect x="' + (pad + fx * cell) + '" y="' + (pad + fy * cell) + '" width="' + (7 * cell) + '" height="' + (7 * cell) + '"/>' +
+      '<rect x="' + (pad + (fx + 1) * cell) + '" y="' + (pad + (fy + 1) * cell) + '" width="' + (5 * cell) + '" height="' + (5 * cell) + '" fill="#FFFFFF"/>' +
+      '<rect x="' + (pad + (fx + 2) * cell) + '" y="' + (pad + (fy + 2) * cell) + '" width="' + (3 * cell) + '" height="' + (3 * cell) + '" fill="#0C0B09"/>';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '"><rect width="' + size + '" height="' + size + '" fill="#FFFFFF"/><g fill="#0C0B09">' + rects + f(0, 0) + f(N - 7, 0) + f(0, N - 7) + '</g></svg>';
+    this._qr = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    return this._qr;
+  }
+
+  renderVals() {
+    const { selA, expB, selC } = this.state;
+    return {
+      rows1: this.buildGrid('selA', 'invA'),
+      panelA: selA ? this.buildPanel(selA.row, selA.day, 'invA', 'qA', 'selA') : false,
+      qA: this.state.qA,
+      onQA: (e) => this.setState({ qA: e.target.value }),
+      rows2: this.buildGrid('expB', 'invB').map((row, ri) => ({
+        ...row,
+        band: expB && expB.row === ri ? this.buildPanel(expB.row, expB.day, 'invB', 'qB', 'expB') : false,
+      })),
+      qB: this.state.qB,
+      onQB: (e) => this.setState({ qB: e.target.value }),
+      moments: this.buildMoments(),
+      panelC: selC ? this.buildPanel(selC.row, selC.day, 'invC', 'qC', 'selC') : false,
+      qC: this.state.qC,
+      onQC: (e) => this.setState({ qC: e.target.value }),
+      memD: this.memberVals('d'),
+      memE: this.memberVals('e'),
+      memF: this.memberVals('f'),
+      qrImg: React.createElement('img', { src: this.qr(), alt: 'Entry code', style: { width: 116, height: 116, display: 'block' } }),
+      scanIsOk: this.state.scanA === 'ok',
+      scanIsIn: this.state.scanA === 'in',
+      scanIsUsed: this.state.scanA === 'used',
+      scanIsNo: this.state.scanA === 'no',
+      setScanOk: () => this.setState({ scanA: 'ok' }),
+      setScanUsed: () => this.setState({ scanA: 'used' }),
+      setScanNo: () => this.setState({ scanA: 'no' }),
+      onArrive: () => this.setState({ scanA: 'in' }),
+      doorConfirmed: this.state.doorConfirmed,
+      doorNotConfirmed: !this.state.doorConfirmed,
+      onConfirmDoor: () => this.setState({ doorConfirmed: true }),
+      doorCount: (this.state.doorConfirmed ? '3' : '2') + ' of 6 inside',
+      s4IsOk: this.state.scan4 === 'ok',
+      s4IsIn: this.state.scan4 === 'in',
+      s4IsUsed: this.state.scan4 === 'used',
+      s4IsNo: this.state.scan4 === 'no',
+      s4IsEarly: this.state.scan4 === 'early',
+      set4Ok: () => this.setState({ scan4: 'ok' }),
+      set4Used: () => this.setState({ scan4: 'used' }),
+      set4No: () => this.setState({ scan4: 'no' }),
+      set4Early: () => this.setState({ scan4: 'early' }),
+      onArrive4: () => this.setState({ scan4: 'in' }),
+      isPublic3: this.state.viewer3 === 'public',
+      isDoor3: this.state.viewer3 === 'door',
+      setPublic3: () => this.setState({ viewer3: 'public' }),
+      onDoorSignIn: () => this.setState({ viewer3: 'door' }),
+      s3IsOk: this.state.scan3 === 'ok',
+      s3IsIn: this.state.scan3 === 'in',
+      s3IsUsed: this.state.scan3 === 'used',
+      s3IsNo: this.state.scan3 === 'no',
+      s3IsEarly: this.state.scan3 === 'early',
+      set3Ok: () => this.setState({ scan3: 'ok' }),
+      set3Used: () => this.setState({ scan3: 'used' }),
+      set3No: () => this.setState({ scan3: 'no' }),
+      set3Early: () => this.setState({ scan3: 'early' }),
+      onArrive3: () => this.setState({ scan3: 'in' }),
+      onUndo3: () => this.setState({ scan3: 'ok' }),
+      doorGuests: [
+        { name: 'Colette Marchal', handle: '@colette.mar', status: 'Inside · 19:12', color: '#3F5F46' },
+        { name: 'Basile Vernet', handle: '@basile.vrn', status: 'Expected', color: '#746D64' },
+        { name: 'Élia Fontan', handle: '@elia.fontan', status: 'Expected', color: '#746D64' },
+        { name: 'Octave Rey', handle: '@octave.rey', status: 'Inside · 19:31', color: '#3F5F46' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

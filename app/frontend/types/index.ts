@@ -89,6 +89,27 @@ export type Venue = {
   experiences?: GrantedExperience[]
 }
 
+export type ExperienceInvitationStatus =
+  | 'pending'
+  | 'accepted'
+  | 'attended'
+  | 'declined'
+  | 'cancelled'
+  | 'expired'
+
+export type ExperienceInvitation = {
+  id: number
+  status: ExperienceInvitationStatus
+  date: string
+  time_slot: TimeSlot
+  offers: Partial<Record<OfferKey, boolean>>
+  venue: { id: number; name: string; city: string; kind: VenueKind }
+  checked_in_at: string | null
+  // Attached only for the owning member on an accepted invitation.
+  verify_url?: string
+  qr_svg?: string
+}
+
 export type Auth = {
   user: { id: number; instagram_handle: string; role: 'admin' | 'profile' | 'partner' }
   profile: { id: number; full_name: string | null; instagram_handle: string } | null

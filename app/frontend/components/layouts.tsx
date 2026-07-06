@@ -128,11 +128,13 @@ export function AdminLayout({
   title,
   active,
   pendingCount,
+  wide,
   children,
 }: {
   title: string
-  active: 'profiles' | 'invitations' | 'partners'
+  active: 'profiles' | 'invitations' | 'partners' | 'experiences'
   pendingCount?: number
+  wide?: boolean
   children: ReactNode
 }) {
   const { auth } = usePage<SharedProps>().props
@@ -144,7 +146,7 @@ export function AdminLayout({
   return (
     <>
       <Head title={`${title} · Thiase`} />
-      <main className="mx-auto flex min-h-screen w-full max-w-[1080px] flex-col px-6">
+      <main className={`mx-auto flex min-h-screen w-full flex-col px-6 ${wide ? 'max-w-[1400px]' : 'max-w-[1080px]'}`}>
         <header className="flex items-end justify-between pt-10 pb-6">
           <div>
             <Link href="/admin/profiles" aria-label="Thiase administration">
@@ -173,6 +175,9 @@ export function AdminLayout({
             {typeof pendingCount === 'number' && pendingCount > 0 && (
               <span className="ml-2 text-gold">{pendingCount}</span>
             )}
+          </Link>
+          <Link href="/admin/experiences" className={tab(active === 'experiences')}>
+            Experiences
           </Link>
         </nav>
         <div className="flex-1 py-8">

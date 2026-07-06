@@ -111,6 +111,46 @@ end
   )
 end
 
+# Demo experience invitations for the seeded member, across every status, so all
+# the new screens (member card, week grid, partner guest list, door pass) have
+# live data. These are pure demo records — recreated on each run and dated
+# relative to today so the credential and its QR stay inside a valid window.
+if member_profile
+  member_profile.experience_invitations.destroy_all
+
+  aurige = Venue.find_by(partner_user: partner, name: "Maison Aurige")
+  vantage = Venue.find_by(partner_user: partner, name: "Le Vantage")
+  next_dow = ->(wday) { Date.current + ((wday - Date.current.wday) % 7) }
+
+  demo_experience_invitations = [
+    { experience: aurige&.granted_experiences&.find_by(time_slot: "dinner"),
+      date: next_dow.call(4), status: "accepted" },
+    { experience: vantage&.granted_experiences&.find_by(time_slot: "golden_hour"),
+      date: next_dow.call(5), status: "pending" },
+    { experience: vantage&.granted_experiences&.find_by(time_slot: "night"),
+      date: next_dow.call(6), status: "declined" },
+    { experience: aurige&.granted_experiences&.find_by(time_slot: "dinner"),
+      date: next_dow.call(4) - 7, status: "attended",
+      checked_in_at: (next_dow.call(4) - 7).in_time_zone.change(hour: 20, min: 30) },
+    { experience: aurige&.granted_experiences&.find_by(time_slot: "lunch"),
+      date: next_dow.call(3) - 7, status: "expired" }
+  ]
+
+  demo_experience_invitations.each do |attrs|
+    experience = attrs[:experience]
+    next unless experience
+
+    ExperienceInvitation.create!(
+      profile: member_profile,
+      granted_experience: experience,
+      date: attrs[:date],
+      status: attrs[:status],
+      checked_in_at: attrs[:checked_in_at],
+      invited_by: admin
+    )
+  end
+end
+
 puts "Seeded #{Rank.count} ranks, #{User.count} users, #{Profile.count} profiles, #{Invitation.count} invitations, #{Venue.count} venues."
 puts "Admin login:  marin / #{admin_password == 'password' ? 'password' : '(from SEED_ADMIN_PASSWORD)'}"
 puts "Member login: thib / #{member_password == 'password' ? 'password' : '(from SEED_MEMBER_PASSWORD)'}"
