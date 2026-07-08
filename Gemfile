@@ -53,6 +53,6 @@ end
 gem "inertia_rails", "~> 3.21"
 
 # Server-side QR codes for experience door passes [https://github.com/whomwah/rqrcode]
-gem "rqrcode", "~> 2.2"
+gem "rqrcode", "~> 3.2"
 
 gem "vite_rails", "~> 3.11"
