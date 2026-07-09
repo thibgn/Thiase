@@ -147,14 +147,12 @@ export function AdminLayout({
   title,
   active,
   pendingCount,
-  wide,
   aside,
   children,
 }: {
   title: string
   active: 'profiles' | 'invitations' | 'partners' | 'experiences'
   pendingCount?: number
-  wide?: boolean
   aside?: ReactNode
   children: ReactNode
 }) {
@@ -167,7 +165,7 @@ export function AdminLayout({
   return (
     <>
       <Head title={`${title} · Thiase`} />
-      <div className={`mx-auto flex min-h-screen w-full items-stretch ${wide ? 'max-w-[1440px]' : 'max-w-[1080px]'}`}>
+      <div className={"mx-auto flex min-h-screen w-full max-w-[1080px] items-stretch"}>
         <main className="flex min-w-0 flex-1 flex-col px-6">
           <header className="flex items-end justify-between pt-10 pb-6">
             <div>

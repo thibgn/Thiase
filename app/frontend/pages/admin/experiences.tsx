@@ -18,8 +18,8 @@ import type { DesiredProfileKey, OfferKey, TimeSlot } from '@/types'
 // - The assignment panel is no longer rendered inside the content area. It is
 //   passed to AdminLayout as `aside`, making it a full-height sibling of the
 //   whole page (header → footer, flush right), exactly as drawn in 1a.
-// - The page passes `wide` so the shell is always 1440px: the frame doesn't
-//   jump when the panel opens; only the grid reflows (push, not overlay).
+// - The shell uses the standard 1080px width; the grid reflows (push, not
+//   overlay) when the assignment panel opens.
 // - Mobile: the week grid lives in its own overflow-x-auto container
 //   (min-width 544px, columns 96px + 7 × minmax(64px, 1fr)) with the venue
 //   column pinned (sticky left, paper background). Day headers stay on one
@@ -107,7 +107,6 @@ export default function AdminExperiences(props: Props) {
       title="Experiences"
       active="experiences"
       pendingCount={props.pending_invitations_count}
-      wide
       aside={
         activeRow && selected ? (
           <AssignmentPanel
@@ -157,7 +156,7 @@ export default function AdminExperiences(props: Props) {
       </div>
 
       {/* City tabs — scroll sideways rather than widening the page */}
-      <div className="mt-5 flex gap-5 overflow-x-auto border-b border-line sm:gap-6">
+      <div className="mt-5 flex gap-5 overflow-x-auto overflow-y-hidden border-b border-line sm:gap-6">
         {cities.map((c) => {
           const current = c === city
           return (
