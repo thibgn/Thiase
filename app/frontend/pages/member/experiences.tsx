@@ -66,7 +66,7 @@ function MemberCard({ inv, holder }: { inv: ExperienceInvitation; holder: Holder
 
       {open && inv.qr_svg && (
         <div className="mt-[18px] flex flex-col items-center gap-2 border-t border-white/15 pb-1 pt-4">
-          <div className="rounded-md bg-paper p-2 [&>svg]:block [&>svg]:h-[116px] [&>svg]:w-[116px]">
+          <div className="rounded-md bg-paper p-2 [&_svg]:block [&_svg]:h-[116px] [&_svg]:w-[116px]">
             <div dangerouslySetInnerHTML={{ __html: inv.qr_svg }} />
           </div>
           <div className="text-[10px] uppercase tracking-[0.14em] text-white/45">Shown once at the door</div>
