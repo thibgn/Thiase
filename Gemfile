@@ -50,7 +50,7 @@ group :test do
   gem "selenium-webdriver"
 end
 
-gem "inertia_rails", "~> 3.21"
+gem "inertia_rails", "~> 3.22"
 
 # Server-side QR codes for experience door passes [https://github.com/whomwah/rqrcode]
 gem "rqrcode", "~> 2.2"
